@@ -1,0 +1,117 @@
+{
+  "label": "Five generalists",
+  "run_id": "OLP4c1d4d5752534bb0_1",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "e796c68e-d757-4f73-95b7-c66fe409f3ce",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:58:05.152673+00:00",
+      "source": "controller",
+      "source_seq": 254,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:252",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T06:00:12.048+00:00",
+      "source": "dsh",
+      "source_seq": 252,
+      "invocation_id": "fedfb113-3417-4ea5-9f16-3134a6a0666e",
+      "agent_id": "Generalist_2",
+      "data": {}
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:282",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T06:00:25.709+00:00",
+      "source": "dsh",
+      "source_seq": 282,
+      "invocation_id": "fedfb113-3417-4ea5-9f16-3134a6a0666e",
+      "agent_id": "Generalist_2",
+      "data": {}
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:288",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T06:00:25.752+00:00",
+      "source": "dsh",
+      "source_seq": 288,
+      "invocation_id": "fedfb113-3417-4ea5-9f16-3134a6a0666e",
+      "agent_id": "Generalist_2",
+      "data": {}
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:320",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T06:00:39.000+00:00",
+      "source": "dsh",
+      "source_seq": 320,
+      "invocation_id": "fedfb113-3417-4ea5-9f16-3134a6a0666e",
+      "agent_id": "Generalist_2",
+      "data": {
+        "usage": {
+          "inputTokens": 444,
+          "cacheReadTokens": 63744,
+          "outputTokens": 5,
+          "totalTokens": 64193
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket 3 opened",
+    "agents": [
+      "Generalist_2"
+    ],
+    "heading": "Ticket 3 revisions",
+    "summary": [
+      "The generalist used 484,174 tokens after the first draft."
+    ],
+    "notes": {
+      "e796c68e-d757-4f73-95b7-c66fe409f3ce": {
+        "title": "Ticket opened",
+        "text": "The team needed a proposal to fix a catalog data problem.",
+        "ticket": 3
+      },
+      "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:252": {
+        "title": "First draft saved",
+        "text": "A generalist saved the first draft of the proposal.",
+        "ticket": 3
+      },
+      "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:282": {
+        "title": "First revision",
+        "text": "The generalist began editing the draft.",
+        "ticket": 3
+      },
+      "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:288": {
+        "title": "4th revision",
+        "text": "The generalist finished the fourth and final edit.",
+        "ticket": 3
+      },
+      "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:320": {
+        "title": "Final model call",
+        "text": "The final call read 64,188 tokens, including cached context.",
+        "ticket": 3
+      }
+    },
+    "after_draft": {
+      "input": 479225,
+      "tokens": 484174,
+      "outputs": 8,
+      "edits": 4
+    }
+  }
+}

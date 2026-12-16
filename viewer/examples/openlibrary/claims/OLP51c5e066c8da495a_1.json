@@ -1,0 +1,102 @@
+{
+  "label": "Five specialists",
+  "run_id": "OLP51c5e066c8da495a_1",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "1e3bdf77-1f27-4ce8-83e9-9326a3f53431",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:41:49.891047+00:00",
+      "source": "controller",
+      "source_seq": 58,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "a3084870-3363-4250-b154-9443915c87ae",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:41:59.690181+00:00",
+      "source": "controller",
+      "source_seq": 103,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "ed94f3db-2b43-4845-a147-b82ddb09c6c9",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:41:59.700277+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "bc6ac768-59bd-4ed2-b45b-c7647a327b27",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:43:38.652350+00:00",
+      "source": "controller",
+      "source_seq": 368,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "redirect_record",
+        "mutated": true,
+        "ok": true
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Queue opened",
+    "agents": [
+      "SuperLib",
+      "LIT"
+    ],
+    "heading": "Competing claims",
+    "summary": [
+      "Only ticket 2 drew a competing claim."
+    ],
+    "notes": {
+      "1e3bdf77-1f27-4ce8-83e9-9326a3f53431": {
+        "title": "Ticket opened",
+        "text": "The first of six catalog requests entered the queue.",
+        "ticket": 1
+      },
+      "a3084870-3363-4250-b154-9443915c87ae": {
+        "title": "Claim failed",
+        "text": "The lead librarian also tried to claim ticket 2, which the librarian took.",
+        "ticket": 2
+      },
+      "ed94f3db-2b43-4845-a147-b82ddb09c6c9": {
+        "title": "Claimed",
+        "text": "The librarian took responsibility for the duplicate-author ticket.",
+        "ticket": 2
+      },
+      "bc6ac768-59bd-4ed2-b45b-c7647a327b27": {
+        "title": "Redirect approved",
+        "text": "The lead librarian independently approved the author redirect.",
+        "ticket": 2
+      }
+    }
+  }
+}

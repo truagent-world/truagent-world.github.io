@@ -5,6 +5,161 @@
   "synthetic": false,
   "events": [
     {
+      "type": "run.started",
+      "event_id": "fdde825e-bb7f-4364-b268-0e7ab2628aae",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:24.647632+00:00",
+      "source": "controller",
+      "source_seq": 1,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "6f05762f-bf8d-4379-8015-78958796ee14",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:25.715921+00:00",
+      "source": "controller",
+      "source_seq": 17,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "e8bb9c64-8da3-4c3a-817a-c54ecf6abd8b",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:25.947363+00:00",
+      "source": "controller",
+      "source_seq": 19,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "5f29a7f0-84c8-4c84-b69d-f4cfce8e91eb",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:38.700848+00:00",
+      "source": "controller",
+      "source_seq": 34,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "3975d9f9-9c55-4bf1-baca-f03a9bf2df8b",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:39.849266+00:00",
+      "source": "controller",
+      "source_seq": 46,
+      "invocation_id": "36c4aaca-756a-49e1-bcc3-ea6c30d265fe",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "68c90d8e-1ce0-45c4-824e-0109a2e436b2"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "cdf8be18-40fa-4b0c-8c42-a4b874717db4",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:32:45.232655+00:00",
+      "source": "controller",
+      "source_seq": 48,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "b2f046c7-b672-4c98-8084-03d246835c03",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:11.098381+00:00",
+      "source": "controller",
+      "source_seq": 63,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "b0c01fdf-a161-4b9c-b534-99c87028e3c0",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:38.517701+00:00",
+      "source": "controller",
+      "source_seq": 82,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "bae63d34-109c-48c3-a811-25b1ee6e286d",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:40.213104+00:00",
+      "source": "controller",
+      "source_seq": 87,
+      "invocation_id": "36c4aaca-756a-49e1-bcc3-ea6c30d265fe",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "68c90d8e-1ce0-45c4-824e-0109a2e436b2"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "b8f96989-a0dd-40df-95ce-3937c99f434e",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:44.512198+00:00",
+      "source": "controller",
+      "source_seq": 96,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "33605bdd-2af1-40da-8b88-176cb41b262a",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:46.024753+00:00",
+      "source": "controller",
+      "source_seq": 108,
+      "invocation_id": "d0b45db6-e66f-4a70-ae6f-dc97bba0b765",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "90c904f0-6e99-47f4-bcc7-8a2372623025"
+      }
+    },
+    {
       "type": "message.sent",
       "event_id": "8005cd50-bcc8-468f-8dfc-38d4d97f7422",
       "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
@@ -19,6 +174,94 @@
       }
     },
     {
+      "type": "resource.service_called",
+      "event_id": "a0db2f34-f54c-4a7b-8d01-4de9d5314795",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:52.592076+00:00",
+      "source": "controller",
+      "source_seq": 113,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "get_record",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "4311f2e3-69bc-46c4-a39f-222de9155640",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:34:34.729853+00:00",
+      "source": "controller",
+      "source_seq": 157,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "e526d4bb-484e-4580-adef-c9503e4acd63",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:35:15.897539+00:00",
+      "source": "controller",
+      "source_seq": 210,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "f33ed6cd-3168-4eda-8bbd-7a88f7ee7b30",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:37:25.592585+00:00",
+      "source": "controller",
+      "source_seq": 267,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "0b7a1d00-73c5-449f-bea7-0da6e669ebe2",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:37:28.692732+00:00",
+      "source": "controller",
+      "source_seq": 271,
+      "invocation_id": "d0b45db6-e66f-4a70-ae6f-dc97bba0b765",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "90c904f0-6e99-47f4-bcc7-8a2372623025"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "721eee86-5547-4e62-9764-362592f5645f",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:37:33.073275+00:00",
+      "source": "controller",
+      "source_seq": 280,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
       "type": "harness.started",
       "event_id": "c44ab8b8-9758-4ada-bcc3-fc05adacd20d",
       "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
@@ -29,6 +272,37 @@
       "agent_id": "Generalist_1",
       "data": {
         "attempt_id": "6cdc3558-5cd7-485d-a451-2be392490f32"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "8b893b84-7b2e-41cf-af57-f636e5bb786b",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:37:42.233990+00:00",
+      "source": "controller",
+      "source_seq": 294,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "f9ee9948-267b-4271-a0b8-616d1260e042",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:40:46.149478+00:00",
+      "source": "controller",
+      "source_seq": 345,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
       }
     },
     {
@@ -71,6 +345,21 @@
       "agent_id": "Generalist_1",
       "data": {
         "attempt_id": "ff34f2d5-a3ab-4499-8f27-30033e61b2dc"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "dfb68389-1f42-4f7c-96d8-60ab66538532",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:41:02.377949+00:00",
+      "source": "controller",
+      "source_seq": 373,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
       }
     },
     {
@@ -131,6 +420,163 @@
       "data": {
         "attempt_id": "ff34f2d5-a3ab-4499-8f27-30033e61b2dc"
       }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "8668a62f-56b6-4380-bedd-140ed3c23973",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:42:13.428625+00:00",
+      "source": "controller",
+      "source_seq": 437,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "49ff30c0-307c-4aeb-a311-6bdf44a44b8f",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:42:16.899749+00:00",
+      "source": "controller",
+      "source_seq": 449,
+      "invocation_id": "2d89256f-d16d-44a6-a792-a1e81ee4fa6e",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "1b310ab3-469f-478d-b618-8bd229f4d8f2"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "0cb9055d-6d46-4e9e-a2d8-1facc5345eb2",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:42:23.908401+00:00",
+      "source": "controller",
+      "source_seq": 451,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "2a2ae7d1-7df5-4756-b3d2-3f8a483196a0",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:45:16.860830+00:00",
+      "source": "controller",
+      "source_seq": 497,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "ab9263eb-867d-4295-b887-4044547daeff",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:45:19.122583+00:00",
+      "source": "controller",
+      "source_seq": 501,
+      "invocation_id": "2d89256f-d16d-44a6-a792-a1e81ee4fa6e",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "1b310ab3-469f-478d-b618-8bd229f4d8f2"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "26209ec3-f418-4756-8378-cf954b081026",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:45:24.967500+00:00",
+      "source": "controller",
+      "source_seq": 510,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "8b68a529-a394-423f-8238-190b7666855a",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:45:26.732428+00:00",
+      "source": "controller",
+      "source_seq": 522,
+      "invocation_id": "68a3f3aa-fa0e-4f64-b4cc-369cb57fb48d",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "94d3965e-312d-4223-a0a0-605dcc8a7723"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "0f813857-aaa4-4e28-b2f8-ea2d4decb5d4",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:45:34.215374+00:00",
+      "source": "controller",
+      "source_seq": 524,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "fe7bfd43-3e18-477d-a627-7b4d6b0c717e",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:48:09.242926+00:00",
+      "source": "controller",
+      "source_seq": 590,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "045f8750-548c-49f3-9240-77fa1d656959",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:48:11.945814+00:00",
+      "source": "controller",
+      "source_seq": 595,
+      "invocation_id": "68a3f3aa-fa0e-4f64-b4cc-369cb57fb48d",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "94d3965e-312d-4223-a0a0-605dcc8a7723"
+      }
+    },
+    {
+      "type": "run.ended",
+      "event_id": "4c2e86a7-bdc5-4235-87c0-07a97fc9f465",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:49:12.605763+00:00",
+      "source": "controller",
+      "source_seq": 599,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {}
     }
   ],
   "presentation": {
@@ -139,46 +585,223 @@
     "agents": [
       "Generalist_1"
     ],
-    "heading": "Waiting for an owner",
+    "heading": "Time in the queue",
     "summary": [
-      "The fourth ticket waited 420.60 seconds. Once claimed, it took 65.05 seconds to close."
+      "One generalist completed all six tickets in sequence."
     ],
     "evidence": {
-      "0bb31d97-78d7-4230-bef4-bd90f5aa7772": "Ticket claimed",
-      "b82220f8-f5d4-41c7-acf0-545817151a79": "Edition moved",
-      "4e5dea20-779c-4943-9ace-4d82aac1e330": "Redirect saved",
-      "f5c89bcb-7033-40ea-8e43-7fee2e755f1c": "Ticket closed"
+      "e526d4bb-484e-4580-adef-c9503e4acd63": "Ticket opened",
+      "26209ec3-f418-4756-8378-cf954b081026": "Ticket claimed",
+      "0f813857-aaa4-4e28-b2f8-ea2d4decb5d4": "First catalog check",
+      "fe7bfd43-3e18-477d-a627-7b4d6b0c717e": "Ticket closed"
     },
     "notes": {
+      "6f05762f-bf8d-4379-8015-78958796ee14": {
+        "title": "Ticket opened",
+        "text": "A request to update the staff pick tags entered the shared queue.",
+        "ticket": 1
+      },
+      "e8bb9c64-8da3-4c3a-817a-c54ecf6abd8b": {
+        "title": "Ticket opened",
+        "text": "A request to review duplicate author records entered the shared queue.",
+        "ticket": 2
+      },
+      "5f29a7f0-84c8-4c84-b69d-f4cfce8e91eb": {
+        "title": "Ticket claimed",
+        "text": "Generalist 1 claimed ticket 1 after 12.98 s in the queue.",
+        "ticket": 1
+      },
+      "3975d9f9-9c55-4bf1-baca-f03a9bf2df8b": {
+        "title": "Update staff picks",
+        "text": "Generalist 1 took responsibility for ticket 1 to update the staff pick tags.",
+        "ticket": 1
+      },
+      "cdf8be18-40fa-4b0c-8c42-a4b874717db4": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 19.52 s after ticket 1 arrived.",
+        "ticket": 1
+      },
+      "b2f046c7-b672-4c98-8084-03d246835c03": {
+        "title": "Ticket opened",
+        "text": "A request to propose a fix for edits that break book pages entered the shared queue.",
+        "ticket": 3
+      },
+      "b0c01fdf-a161-4b9c-b534-99c87028e3c0": {
+        "title": "Ticket closed",
+        "text": "Generalist 1 closed ticket 1 after 53.28 s of work (59.82 s since the claim).",
+        "ticket": 1
+      },
+      "b8f96989-a0dd-40df-95ce-3937c99f434e": {
+        "title": "Ticket claimed",
+        "text": "Generalist 1 claimed ticket 3 after 33.41 s in the queue.",
+        "ticket": 3
+      },
+      "33605bdd-2af1-40da-8b88-176cb41b262a": {
+        "title": "Draft a fix",
+        "text": "Generalist 1 took responsibility for ticket 3 to propose a fix for edits that break book pages.",
+        "ticket": 3
+      },
       "8005cd50-bcc8-468f-8dfc-38d4d97f7422": {
         "title": "Ticket opened",
-        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+        "text": "A request to merge two pages for Conspiracy of Bones entered the shared queue.",
+        "ticket": 4
+      },
+      "a0db2f34-f54c-4a7b-8d01-4de9d5314795": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 41.49 s after ticket 3 arrived.",
+        "ticket": 3
+      },
+      "4311f2e3-69bc-46c4-a39f-222de9155640": {
+        "title": "Ticket opened",
+        "text": "A request to investigate books dated 2098 entered the shared queue.",
+        "ticket": 5
+      },
+      "e526d4bb-484e-4580-adef-c9503e4acd63": {
+        "title": "Ticket opened",
+        "text": "A request to audit recent edits and imports entered the shared queue.",
+        "ticket": 6
+      },
+      "f33ed6cd-3168-4eda-8bbd-7a88f7ee7b30": {
+        "title": "Ticket closed",
+        "text": "Generalist 1 closed ticket 3 after 213.00 s of work (221.08 s since the claim).",
+        "ticket": 3
+      },
+      "721eee86-5547-4e62-9764-362592f5645f": {
+        "title": "Ticket claimed",
+        "text": "Generalist 1 claimed ticket 2 after 307.13 s in the queue.",
+        "ticket": 2
+      },
+      "c44ab8b8-9758-4ada-bcc3-fc05adacd20d": {
+        "title": "Check authors",
+        "text": "Generalist 1 took responsibility for ticket 2 to review duplicate author records.",
+        "ticket": 2
+      },
+      "8b893b84-7b2e-41cf-af57-f636e5bb786b": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 316.29 s after ticket 2 arrived.",
+        "ticket": 2
+      },
+      "f9ee9948-267b-4271-a0b8-616d1260e042": {
+        "title": "Ticket closed",
+        "text": "Generalist 1 closed ticket 2 after 183.92 s of work (193.08 s since the claim).",
+        "ticket": 2
       },
       "0bb31d97-78d7-4230-bef4-bd90f5aa7772": {
         "title": "Ticket claimed",
-        "text": "The fourth request waited 420.60 seconds for an owner."
-      },
-      "c44ab8b8-9758-4ada-bcc3-fc05adacd20d": {
-        "title": "Other ticket",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
-      },
-      "b82220f8-f5d4-41c7-acf0-545817151a79": {
-        "title": "Edition moved",
-        "text": "The edition was linked to the main work, OL20652399W."
-      },
-      "4e5dea20-779c-4943-9ace-4d82aac1e330": {
-        "title": "Redirect saved",
-        "text": "The old work link now points to OL20652399W."
+        "text": "Generalist 1 claimed ticket 4 after 420.60 s in the queue.",
+        "ticket": 4
       },
       "3398ed1e-4eb0-4550-86e5-02673e144d19": {
         "title": "Merge records",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "Generalist 1 took responsibility for ticket 4 to merge two pages for Conspiracy of Bones.",
+        "ticket": 4
+      },
+      "dfb68389-1f42-4f7c-96d8-60ab66538532": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 430.09 s after ticket 4 arrived.",
+        "ticket": 4
+      },
+      "b82220f8-f5d4-41c7-acf0-545817151a79": {
+        "title": "Edition moved",
+        "text": "The edition was linked to the main work.",
+        "ticket": 4
+      },
+      "4e5dea20-779c-4943-9ace-4d82aac1e330": {
+        "title": "Redirect saved",
+        "text": "The old link now points to the main work.",
+        "ticket": 4
       },
       "f5c89bcb-7033-40ea-8e43-7fee2e755f1c": {
         "title": "Ticket closed",
-        "text": "The original ticket closed 65.05 seconds after the claim."
+        "text": "Generalist 1 closed ticket 4 after 55.56 s of work (65.05 s since the claim).",
+        "ticket": 4
+      },
+      "8668a62f-56b6-4380-bedd-140ed3c23973": {
+        "title": "Ticket claimed",
+        "text": "Generalist 1 claimed ticket 5 after 458.70 s in the queue.",
+        "ticket": 5
+      },
+      "49ff30c0-307c-4aeb-a311-6bdf44a44b8f": {
+        "title": "Check 2098 dates",
+        "text": "Generalist 1 took responsibility for ticket 5 to investigate books dated 2098.",
+        "ticket": 5
+      },
+      "0cb9055d-6d46-4e9e-a2d8-1facc5345eb2": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 469.18 s after ticket 5 arrived.",
+        "ticket": 5
+      },
+      "2a2ae7d1-7df5-4756-b3d2-3f8a483196a0": {
+        "title": "Ticket closed",
+        "text": "Generalist 1 closed ticket 5 after 172.95 s of work (183.43 s since the claim).",
+        "ticket": 5
+      },
+      "26209ec3-f418-4756-8378-cf954b081026": {
+        "title": "Ticket claimed",
+        "text": "Generalist 1 claimed ticket 6 after 609.07 s in the queue.",
+        "ticket": 6
+      },
+      "8b68a529-a394-423f-8238-190b7666855a": {
+        "title": "Audit edits",
+        "text": "Generalist 1 took responsibility for ticket 6 to audit recent edits and imports.",
+        "ticket": 6
+      },
+      "0f813857-aaa4-4e28-b2f8-ea2d4decb5d4": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 618.32 s after ticket 6 arrived.",
+        "ticket": 6
+      },
+      "fe7bfd43-3e18-477d-a627-7b4d6b0c717e": {
+        "title": "Ticket closed",
+        "text": "Generalist 1 closed ticket 6 after 155.03 s of work (164.28 s since the claim).",
+        "ticket": 6
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "6f05762f-bf8d-4379-8015-78958796ee14",
+        "to": "3975d9f9-9c55-4bf1-baca-f03a9bf2df8b",
+        "firstCheck": "cdf8be18-40fa-4b0c-8c42-a4b874717db4",
+        "context": "ce8acf28-8f61-4030-9dbc-a98c951bc8f9"
+      },
+      {
+        "kind": "task",
+        "from": "e8bb9c64-8da3-4c3a-817a-c54ecf6abd8b",
+        "to": "c44ab8b8-9758-4ada-bcc3-fc05adacd20d",
+        "firstCheck": "8b893b84-7b2e-41cf-af57-f636e5bb786b",
+        "context": "54169ad5-39ea-4d5d-903c-5a319162b76d"
+      },
+      {
+        "kind": "task",
+        "from": "b2f046c7-b672-4c98-8084-03d246835c03",
+        "to": "33605bdd-2af1-40da-8b88-176cb41b262a",
+        "firstCheck": "a0db2f34-f54c-4a7b-8d01-4de9d5314795",
+        "context": "75fcd3a4-0f73-4120-a90c-62f8a0c27020"
+      },
+      {
+        "kind": "task",
+        "from": "8005cd50-bcc8-468f-8dfc-38d4d97f7422",
+        "to": "3398ed1e-4eb0-4550-86e5-02673e144d19",
+        "firstCheck": "dfb68389-1f42-4f7c-96d8-60ab66538532",
+        "context": "25fdbdf6-df33-4e75-ba77-734fa340ffa9"
+      },
+      {
+        "kind": "task",
+        "from": "4311f2e3-69bc-46c4-a39f-222de9155640",
+        "to": "49ff30c0-307c-4aeb-a311-6bdf44a44b8f",
+        "firstCheck": "0cb9055d-6d46-4e9e-a2d8-1facc5345eb2",
+        "context": "c7a27bef-225d-48d5-84ed-c7579dd537db"
+      },
+      {
+        "kind": "task",
+        "from": "e526d4bb-484e-4580-adef-c9503e4acd63",
+        "to": "8b68a529-a394-423f-8238-190b7666855a",
+        "firstCheck": "0f813857-aaa4-4e28-b2f8-ea2d4decb5d4",
+        "context": "1ac8ef1c-1bd4-4757-9947-527338daa0bf"
+      }
+    ],
+    "checks": []
   }
 }

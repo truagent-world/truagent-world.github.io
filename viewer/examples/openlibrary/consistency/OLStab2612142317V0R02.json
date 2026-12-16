@@ -1,0 +1,100 @@
+{
+  "run_id": "OLStab2612142317V0R02",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "223aaf7c-a1ea-47c4-8f29-9840a89c0b81",
+      "run_id": "ee812cbf-5b16-4183-90a8-0aee57b1389a",
+      "occurred_at": "2026-12-14T15:24:17.200798+00:00",
+      "source": "controller",
+      "source_seq": 97,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {}
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:120",
+      "run_id": "ee812cbf-5b16-4183-90a8-0aee57b1389a",
+      "occurred_at": "2026-12-14T15:24:42.760+00:00",
+      "source": "dsh",
+      "source_seq": 120,
+      "invocation_id": "24cf3450-1a29-42a9-b057-a7f3d3bf54ed",
+      "agent_id": "SuperLib",
+      "data": {
+        "usage": {
+          "totalTokens": 17141
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "notes": {
+      "b7de32ab-15e7-40f2-af95-31fbb3060621": {
+        "title": "Move edition",
+        "text": "The librarian moved the edition to the main work."
+      },
+      "223aaf7c-a1ea-47c4-8f29-9840a89c0b81": {
+        "title": "Move reported",
+        "text": "The librarian reported the move for the lead librarian to review."
+      },
+      "210cb7b3-90f1-4e64-a5e9-a041ba4396a0": {
+        "title": "Redirect and archive",
+        "text": "The lead librarian checked the move, registered the redirect and saved the archive."
+      },
+      "ecb32645-0c6d-4b19-ae14-4d952dc67277": {
+        "title": "Ticket closed",
+        "text": "The merge was complete 55.38 s after the ticket arrived."
+      },
+      "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:120": {
+        "title": "After close · 66,660 tokens",
+        "text": "The lead librarian used 66,660 of the 66,660 tokens spent after the ticket closed."
+      }
+    },
+    "agents": [
+      "LIT",
+      "SuperLib",
+      "Contributor",
+      "Maintainer"
+    ],
+    "links": [
+      {
+        "kind": "message",
+        "from": "223aaf7c-a1ea-47c4-8f29-9840a89c0b81",
+        "to": "210cb7b3-90f1-4e64-a5e9-a041ba4396a0",
+        "context": "b7d9bb5e-c526-4e86-8dd6-98708f17665b"
+      },
+      {
+        "kind": "task",
+        "from": "b049e99a-01be-4bda-964a-16687141dd91",
+        "to": "b7de32ab-15e7-40f2-af95-31fbb3060621",
+        "context": "7e513729-5e20-42c6-a86b-3b6ee3c68d95"
+      }
+    ],
+    "afterClose": [
+      {
+        "agent": "SuperLib",
+        "invocation": "24cf3450-1a29-42a9-b057-a7f3d3bf54ed",
+        "outputs": [
+          {
+            "id": "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:96",
+            "tokens": 16106
+          },
+          {
+            "id": "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:104",
+            "tokens": 16343
+          },
+          {
+            "id": "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:112",
+            "tokens": 17070
+          },
+          {
+            "id": "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:120",
+            "tokens": 17141
+          }
+        ]
+      }
+    ]
+  }
+}

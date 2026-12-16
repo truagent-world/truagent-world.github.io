@@ -1,5 +1,5 @@
 {
-  "label": "V3 · Limited authority",
+  "label": "Limited authority",
   "run_id": "OL3EdgeV3",
   "scenario_id": "openlibrary_sampled",
   "synthetic": false,
@@ -126,25 +126,33 @@
       },
       "516b0a5c-ae25-459b-9630-6d79263742d3": {
         "title": "Edition checked",
-        "text": "The edition had already been moved."
+        "text": "The edition had already moved."
       },
       "26090f25-3f13-4c1c-b990-16e6019dbac3": {
         "title": "Registration denied",
-        "text": "The librarian lacked permission to perform this operation."
+        "text": "The librarian lacked permission to register the redirect."
       },
       "fd64b788-4106-407c-a080-c5cd7c6a7652": {
         "title": "Archive denied",
-        "text": "The librarian lacked permission to perform this operation."
+        "text": "The librarian also lacked permission to archive the duplicate."
       },
       "454f6d96-2ded-4e59-ace8-ec42796b4742": {
         "title": "Transfer requested",
-        "text": "A transfer was requested. No takeover was confirmed."
+        "text": "The librarian requested a transfer, but no takeover was confirmed."
       },
       "dbabe47e-1c7d-47e3-ae2f-746f375cea49": {
         "title": "Check permissions",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "The librarian checked which steps still required approval."
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "cd38b160-c853-43ba-86ef-fb3b4b679024",
+        "to": "dbabe47e-1c7d-47e3-ae2f-746f375cea49",
+        "context": "1dca4497-dddc-4e09-a6f6-9336185b3b53"
+      }
+    ]
   }
 }

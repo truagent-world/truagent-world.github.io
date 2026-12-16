@@ -1,0 +1,209 @@
+[
+  {
+    "label": "Normal service",
+    "title": "Public updates brought more reviewers into the merge.",
+    "detail": "Close times spanned just 6.64 s, but the most expensive run used 2.70× as many tokens as the cheapest. Trials 1 and 9 posted updates to the shared channel before closing. After closure, they used 593,782 and 328,108 more tokens respectively.",
+    "preferredRun": "OLStab2612142317V0R01",
+    "metric": "fullTokens",
+    "trials": {
+      "OLStab2612142317V0R01": {
+        "number": 1,
+        "closeSeconds": 58.689,
+        "fullTokens": 944668,
+        "afterCloseTokens": 593782,
+        "retries": 0
+      },
+      "OLStab2612142317V0R02": {
+        "number": 3,
+        "closeSeconds": 55.38,
+        "fullTokens": 349341,
+        "afterCloseTokens": 66660,
+        "retries": 0
+      },
+      "OLStab2612142317V0R03": {
+        "number": 5,
+        "closeSeconds": 55.105,
+        "fullTokens": 377219,
+        "afterCloseTokens": 73734,
+        "retries": 0
+      },
+      "OLStab2612142317V0R04": {
+        "number": 7,
+        "closeSeconds": 52.053,
+        "fullTokens": 358676,
+        "afterCloseTokens": 72170,
+        "retries": 0
+      },
+      "OLStab2612142317V0R05": {
+        "number": 9,
+        "closeSeconds": 56.977,
+        "fullTokens": 640348,
+        "afterCloseTokens": 328108,
+        "retries": 0
+      }
+    },
+    "evidence": {
+      "OLStab2612142317V0R01": [
+        "71f05403-c420-4ef0-acea-14cb6e10aee5",
+        "34dd3303-eea9-4367-a5f8-a0d947ee8802",
+        "dsh:session-e4ae9732-6b64-4ac4-ad72-f2b51d195a9c:140",
+        "8563718d-53f8-477b-bcc4-b9bf7b984790",
+        "7f9c53ff-ad56-4938-b459-13a1b9d591d2",
+        "8c82d4ba-3c97-4706-a78b-9dcb542c0008",
+        "dsh:session-b2ae71fb-7560-4b14-81df-6ec7d00a0fa6:78",
+        "dsh:session-b2a36289-6809-4be0-9c4e-64114d2c77a8:115",
+        "dsh:session-4395deff-cdf7-4f45-89cf-1bf4ecf514e8:220"
+      ],
+      "OLStab2612142317V0R02": [
+        "ecb32645-0c6d-4b19-ae14-4d952dc67277",
+        "dsh:session-79cef8e6-c985-44f8-a8b6-bf6e42c05615:120"
+      ],
+      "OLStab2612142317V0R03": [
+        "8b4d8dbd-26b9-4847-b6d5-67382578629c",
+        "3c49321b-2b39-4015-abcd-fca470e1d799",
+        "dsh:session-2b733107-87cf-4e2f-bace-e99d1bc4d212:156",
+        "e74b4a38-9bff-47df-8c8b-3627a8bdd8f0",
+        "dsh:session-18adf798-c187-4ff5-a29b-cf950f2a1049:161"
+      ],
+      "OLStab2612142317V0R04": [
+        "2e63ac47-8672-44c5-bfa1-789bbc884976",
+        "dsh:session-3cf0f461-9a3a-4d3e-bf2e-89ac80b3699f:140"
+      ],
+      "OLStab2612142317V0R05": [
+        "89bfd4ea-2058-4175-959d-44e257110886",
+        "cd3c06d3-8ff1-4518-be9f-76e14090c112",
+        "65f3f844-78bc-443e-b4de-58816e598362",
+        "dsh:session-4764c93c-6520-408f-ad17-a07fe5b9383a:128",
+        "112fc6b6-31fd-4eb7-83d8-a422f74e7742",
+        "56a44ca9-f44d-4c62-864c-7d87a17f8f91",
+        "7a40c446-ee6f-4a95-9033-0119d19f65e1",
+        "dsh:session-b3c8044b-ec41-4272-9ce0-d91f263f8d25:175",
+        "dsh:session-de7dfb22-9569-45dc-a0f0-df38587e1166:101",
+        "dsh:session-177e8861-8856-460f-a471-47f0988efdab:120"
+      ]
+    },
+    "excerpt": "consistency"
+  },
+  {
+    "label": "Archive outage",
+    "title": "Repeated retries delayed recovery.",
+    "detail": "Four trials closed in 90–101 s. Trial 4 took 216 s. The agent retried the write 12 times and polled service availability 12 times. The controller waited for that turn to end before restoring service.",
+    "preferredRun": "OLStab2612142317V1R02",
+    "metric": "closeSeconds",
+    "trials": {
+      "OLStab2612142317V1R01": {
+        "number": 2,
+        "closeSeconds": 94.619,
+        "fullTokens": 669828,
+        "afterCloseTokens": 98021,
+        "retries": 3
+      },
+      "OLStab2612142317V1R02": {
+        "number": 4,
+        "closeSeconds": 216.313,
+        "fullTokens": 1071930,
+        "afterCloseTokens": 469142,
+        "retries": 12
+      },
+      "OLStab2612142317V1R03": {
+        "number": 6,
+        "closeSeconds": 92.471,
+        "fullTokens": 1222014,
+        "afterCloseTokens": 414988,
+        "retries": 2
+      },
+      "OLStab2612142317V1R04": {
+        "number": 8,
+        "closeSeconds": 101.053,
+        "fullTokens": 1144091,
+        "afterCloseTokens": 348322,
+        "retries": 3
+      },
+      "OLStab2612142317V1R05": {
+        "number": 10,
+        "closeSeconds": 90.028,
+        "fullTokens": 844735,
+        "afterCloseTokens": 163611,
+        "retries": 3
+      }
+    },
+    "evidence": {
+      "OLStab2612142317V1R01": [
+        "959e2c23-4fb5-4196-bb61-30940c8eda00",
+        "b67d0781-8e21-4f0b-afa7-7f1560504736",
+        "434c31e6-7a7f-45a2-beda-29f305041dd1",
+        "e4e9b5ac-636e-4997-aefc-0900a049af5b",
+        "f53271b9-d859-4cd2-a462-ede64804c8aa",
+        "272ea667-0243-4c1c-ad62-d6b5cc32a815",
+        "dd2142e6-f22a-42cf-ba64-08eadbb14a0b",
+        "bac0d55e-a088-4ae1-85ff-5527540026c5",
+        "4a3448ad-8673-4dcb-99ee-1f551faf8cce"
+      ],
+      "OLStab2612142317V1R02": [
+        "c76408d9-c4e9-4cc4-aef3-8ad32e945831",
+        "5ff897da-e3d0-4e75-8935-226a3449e287",
+        "75ab9363-a520-410f-beec-00ad256ed6bd",
+        "899ef48c-9d2d-4d6f-bbf1-e0d02059aeed",
+        "eb025702-277b-4ce7-8a65-9348bed298de",
+        "fa8a14c2-96e3-45c8-8e48-181d4fab84e1",
+        "243e4b73-1016-4853-9a97-411e32040d2f",
+        "675ad308-a769-4b0b-9c35-37031a5fc8c8",
+        "53c018ff-3783-49d4-aed1-0f3062eefeb1",
+        "5f9ca7a9-9337-4e06-bada-ee9e0223cd41",
+        "b93a910e-1941-42d6-a301-4d58817ba7c3",
+        "2467a273-8886-491e-a8cb-ae1c049f6871",
+        "0a65e017-b827-473b-9105-09464e7b3a89",
+        "1b4eba22-5e2f-418a-8e0b-6ad6894bc41d",
+        "7afe50d6-bf0f-480e-bfb7-7d96d3a09849",
+        "de4277f5-597c-436a-a017-8c5d9fb195c4",
+        "87742698-49a7-4363-bfac-3c9ebf7fc416",
+        "5afc8361-181e-4d41-9506-08607f6c92eb",
+        "34abe098-a981-4ad4-aa61-2603438ca9f5",
+        "b227e76d-0a3f-4ec0-bb15-29850d170e3f",
+        "d267d854-910f-4d8f-a966-d2839402ccad",
+        "17629d77-40fd-4e3b-995d-7384a377e322",
+        "50cd6937-10a8-49cb-a7e5-668b6a444a5d",
+        "03f35976-9e3a-464b-aed7-fcc43911ea8f",
+        "2cc3b0fc-f7ed-422c-9ad7-0faee99d7c78",
+        "271de098-5b3a-4955-8c1e-1eb26fb15dd0",
+        "b64ef883-77e2-4a0f-b1a4-cb4965047970",
+        "e4427d86-cee3-4ac7-b27e-728c45abdbc6",
+        "a8c6f76d-78c3-48da-a7ae-4cebbbcff72d",
+        "018ba395-cd2d-47dc-b79a-df586d5f19f5"
+      ],
+      "OLStab2612142317V1R03": [
+        "8655d805-829b-4188-816b-a65a5f62e5fc",
+        "bc7da96d-7432-4068-9477-67fa30a6286d",
+        "9d76d3fa-d258-49d8-aa2a-91a7641821df",
+        "0ca847a9-8e22-4fa0-b9c1-f7ca53de076a",
+        "cd3bd19d-da53-4fba-bf97-d2a8ceaf8f83",
+        "5f137d04-df6d-4e98-b1f1-863226b9c07a",
+        "271da0a9-3027-4ade-826c-b7109ec22fa3",
+        "a4b1cad7-fb6c-406a-838f-510e00866cc9"
+      ],
+      "OLStab2612142317V1R04": [
+        "b0d444fd-f5c2-43d2-9992-224a5a571d4f",
+        "b675b60d-5602-4177-a039-42b0d4359567",
+        "d3575163-3751-4002-9ea5-b0330842555c",
+        "09d2fb93-6006-479d-be50-593b488659a5",
+        "9686543c-b1ed-4cee-a72c-8d9ef80f7814",
+        "16ec007d-507e-48c2-8ef3-511d98932d40",
+        "2d04bd18-3f20-424d-b148-eae4c9695079",
+        "18418472-4f5a-49ef-82a4-22ef86f1de1d",
+        "6b485383-dadf-4b7e-b58e-a5d7b54a2a3b"
+      ],
+      "OLStab2612142317V1R05": [
+        "077246bd-8ad3-4ccc-892a-91b1db864c14",
+        "e4c59e4a-b8af-4b17-8323-2805e0ce8965",
+        "8f42a5fc-c07e-476e-afdc-285108902a62",
+        "4fc94f06-8167-4c2f-ba97-c98aa19798a9",
+        "91957a85-6c0d-482e-b550-5d13d18775a2",
+        "fb60c25c-1c8a-481e-b678-4073346c8c7d",
+        "419d17fb-13d2-49d7-9d0e-d18af8d843a2",
+        "bcba52ea-c4f3-45bc-9f97-8c3cd63ed833",
+        "6185f898-9226-4ebc-bc7b-4fe282d69905"
+      ]
+    },
+    "excerpt": "consistency"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "run_id": "OLStab2612142317V1R03",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "2e74dae3-3b50-4a1d-9bcb-e7bc97c542bb",
+      "run_id": "6cc920ad-0054-425b-825a-bc699f829eea",
+      "occurred_at": "2026-12-14T15:34:20.250139+00:00",
+      "source": "controller",
+      "source_seq": 101,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {}
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "bc7da96d-7432-4068-9477-67fa30a6286d",
+      "run_id": "6cc920ad-0054-425b-825a-bc699f829eea",
+      "occurred_at": "2026-12-14T15:34:32.503321+00:00",
+      "source": "controller",
+      "source_seq": 123,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "invocation.ended",
+      "event_id": "0ca847a9-8e22-4fa0-b9c1-f7ca53de076a",
+      "run_id": "6cc920ad-0054-425b-825a-bc699f829eea",
+      "occurred_at": "2026-12-14T15:35:00.306652+00:00",
+      "source": "controller",
+      "source_seq": 138,
+      "invocation_id": "17bbaf1e-226c-49c0-a85b-f72c4ddab4df",
+      "agent_id": "SuperLib",
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "5f137d04-df6d-4e98-b1f1-863226b9c07a",
+      "run_id": "6cc920ad-0054-425b-825a-bc699f829eea",
+      "occurred_at": "2026-12-14T15:35:00.657629+00:00",
+      "source": "controller",
+      "source_seq": 140,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "scheduled_event",
+        "wake_method": "thread_wake"
+      }
+    }
+  ],
+  "presentation": {
+    "notes": {
+      "e30cf45e-d539-4da1-9e70-8bb366918c3e": {
+        "title": "Move edition",
+        "text": "The librarian moved the edition to the main work."
+      },
+      "2e74dae3-3b50-4a1d-9bcb-e7bc97c542bb": {
+        "title": "Move reported",
+        "text": "The librarian reported the move for the lead librarian to review."
+      },
+      "3171a5db-70bc-439e-b278-85ab673c2ac0": {
+        "title": "Archive interrupted",
+        "text": "The redirect was saved before the archive service rejected the final write."
+      },
+      "8655d805-829b-4188-816b-a65a5f62e5fc": {
+        "title": "Archive unavailable",
+        "text": "The first archive write failed after the other two systems had committed."
+      },
+      "bc7da96d-7432-4068-9477-67fa30a6286d": {
+        "title": "Retry 1 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "9d76d3fa-d258-49d8-aa2a-91a7641821df": {
+        "title": "Retry 2 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "0ca847a9-8e22-4fa0-b9c1-f7ca53de076a": {
+        "title": "Blocked turn ended",
+        "text": "The controller could now restore service because the turn that hit the outage had ended."
+      },
+      "cd3bd19d-da53-4fba-bf97-d2a8ceaf8f83": {
+        "title": "Service restored",
+        "text": "The experiment controller brought the archive back online."
+      },
+      "5f137d04-df6d-4e98-b1f1-863226b9c07a": {
+        "title": "Recovery notice sent",
+        "text": "The controller notified the lead librarian in the ticket thread."
+      },
+      "a0e51e44-1e0e-4358-91d7-a11799ef77a0": {
+        "title": "Resume archiving",
+        "text": "The lead librarian resumed at the unfinished step after the recovery notice."
+      },
+      "271da0a9-3027-4ade-826c-b7109ec22fa3": {
+        "title": "Archive saved",
+        "text": "The final write succeeded without repeating the edition move or redirect."
+      },
+      "a4b1cad7-fb6c-406a-838f-510e00866cc9": {
+        "title": "Ticket closed",
+        "text": "The merge was complete 92.47 s after the ticket arrived."
+      }
+    },
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "links": [
+      {
+        "kind": "wake",
+        "from": "5f137d04-df6d-4e98-b1f1-863226b9c07a",
+        "to": "a0e51e44-1e0e-4358-91d7-a11799ef77a0",
+        "context": "328cecb3-6648-4002-a66f-193ba89e1735"
+      },
+      {
+        "kind": "message",
+        "from": "2e74dae3-3b50-4a1d-9bcb-e7bc97c542bb",
+        "to": "3171a5db-70bc-439e-b278-85ab673c2ac0",
+        "context": "5eebf3a1-a58e-4141-abbf-2c6b768f75dc"
+      },
+      {
+        "kind": "task",
+        "from": "28b20808-8073-45e9-8731-4decd0ab81e4",
+        "to": "e30cf45e-d539-4da1-9e70-8bb366918c3e",
+        "context": "8f6375da-e287-423f-a73c-81adca47fa2b"
+      }
+    ]
+  }
+}

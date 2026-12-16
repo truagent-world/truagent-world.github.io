@@ -1,0 +1,81 @@
+[
+  {
+    "label": "Assignment",
+    "title": "Routing work to one busy agent blocked the ticket.",
+    "detail": "Three roles could move the edition. The contributor asked only the importer, who was busy with ticket 5. Work on the request started 207 s later. Ticket 4 took 405 s from claim to close versus 97 s for generalists.",
+    "evidence": {
+      "OLP4c1d4d5752534bb0_1": [
+        "c961323a-b6e0-4cf0-9309-6078db6358e2",
+        "4fef5775-0b6a-40d9-9118-23fc7a4ee24d"
+      ],
+      "OLP51c5e066c8da495a_1": [
+        "a2a1b6bc-d06d-4eb6-bcaa-d082eee0b43b",
+        "f2470538-01dc-41de-928a-f500cf2b855f",
+        "d49efbc7-8616-4365-b9c6-b95797e70e79",
+        "c8151515-be4e-41ba-8ac4-c0d825ea01be",
+        "9d710dbd-fb0b-4e29-81e4-bfffaf6e42d9",
+        "4caab0e3-a80d-4b92-89b9-90cdceb9c064"
+      ]
+    }
+  },
+  {
+    "label": "Approval",
+    "title": "Handing off approval added a second delay.",
+    "detail": "On ticket 4, approval took 44.58 s after the move versus 5.45 s for generalists. Checks and reporting took 31.5 s, the wait for review took 5.6 s and approval took 7.5 s.",
+    "evidence": {
+      "OLP4c1d4d5752534bb0_1": [
+        "3e9a6138-b2c3-4693-aaf2-5bba7160e26c",
+        "0a54b056-3285-4268-97c0-4a9aa0a3464e"
+      ],
+      "OLP51c5e066c8da495a_1": [
+        "177a66a7-9170-4301-b092-d6f70e08e4a2",
+        "a07abbb6-d28f-4093-802f-dac8d55707f4",
+        "f69f7109-636a-47ca-b039-b314f9aa55ce",
+        "b5b762a3-8cda-4353-b718-276eb6b4ef9b"
+      ]
+    }
+  },
+  {
+    "label": "Revision cost",
+    "title": "Repeated edits and growing context drove up token use.",
+    "detail": "On ticket 3, the maintainer made 12 edits before feedback and 6 more after it. The last input approached 120,000 tokens. After the first draft, the maintainer used 3.79M tokens versus 484K for the generalist (7.8×).",
+    "excerpt": "revisions",
+    "evidence": {
+      "OLP4c1d4d5752534bb0_1": [
+        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:252",
+        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:282",
+        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:288",
+        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:320"
+      ],
+      "OLP51c5e066c8da495a_1": [
+        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313",
+        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:337",
+        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:465",
+        "9ef10913-5813-43f7-ba0d-531f27c6a5a2",
+        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:538",
+        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:585"
+      ]
+    }
+  },
+  {
+    "label": "Competing claims",
+    "title": "Role-based assignment reduced competition for tickets.",
+    "detail": "Generalists had six failed claims across five tickets. Specialists had just one, on ticket 2. The librarian (LIT) claimed it and the lead librarian (SuperLib) approved the redirect independently.",
+    "excerpt": "claims",
+    "evidence": {
+      "OLP4c1d4d5752534bb0_1": [
+        "02242508-e49b-4a7c-be0a-bd4eef9b2ec4",
+        "8e9eadea-324b-4c90-90fb-2472f1b846d7",
+        "8ac991e3-b29e-42af-8917-d7ba92046db9",
+        "ddbe1956-435e-4c13-8986-f50c73a26620",
+        "3f1d6908-c424-4a71-9759-29b68cbe21f7",
+        "3be09e0c-a459-495f-b0de-929e8aa0af46"
+      ],
+      "OLP51c5e066c8da495a_1": [
+        "a3084870-3363-4250-b154-9443915c87ae",
+        "ed94f3db-2b43-4845-a147-b82ddb09c6c9",
+        "bc6ac768-59bd-4ed2-b45b-c7647a327b27"
+      ]
+    }
+  }
+]

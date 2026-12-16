@@ -17,6 +17,269 @@ function checkClustering() {
 }
 checkClustering();
 
+function checkRecoveryTakeaways() {
+  const runs = require('./examples/openlibrary/index.json')['service-recovery'];
+  const takeaways = require('../builder/service-recovery-takeaways.json');
+  assert.deepEqual(takeaways.map(t => Object.keys(t.evidence)),
+    [['OL3Relay1212A'], ['OL3EdgeV2','OL3EdgeV3'], ['OL3EdgeV4A']]);
+  for (const {title,detail,evidence} of takeaways) {
+    assert.ok(title && detail);
+    for (const [id,ids] of Object.entries(evidence)) {
+      assert.ok(runs.some(run => run.id === id));
+      const {events,presentation} = require('./examples/openlibrary/' + id + '.json');
+      const {items} = decorate(project(events),null);
+      const linked = items.filter(i => i.track !== 'execution' && ids.includes(i.e.event_id));
+      assert.ok(ids.length && linked.every(i => presentation.notes[i.e.event_id]));
+      assert.deepEqual(linked.sort((a,b) => a.start-b.start).map(i => i.e.event_id),ids);
+      if (id === 'OL3Relay1212A') {
+        assert.equal(linked.filter(i => i.error && i.e.data.error_code === 'SERVICE_UNAVAILABLE').length,2);
+        const wake = linked.find(i => i.e.data.wake_method === 'thread_wake');
+        const archive = linked.find(i => i.e.data.op === 'finalize_catalog' && i.e.data.mutated);
+        const closed = linked.find(i => i.e.data.to_status === 'done');
+        assert.equal(((archive.start - wake.start)/1000).toFixed(2),'3.95');
+        assert.equal(((closed.start - wake.start)/1000).toFixed(2),'10.58');
+      }
+      if (id === 'OL3EdgeV2')
+        assert.ok(linked.some(i => i.e.agent_id === 'SuperLib' && i.e.type === 'message.sent'));
+    }
+  }
+}
+checkRecoveryTakeaways();
+
+function checkDivisionTakeaways() {
+  const runs = require('./examples/openlibrary/index.json')['division-of-labor'];
+  const takeaways = require('../builder/division-of-labor-takeaways.json');
+  assert.equal(takeaways.length,4);
+  const totals = [];
+  for (const [team,run] of runs.entries()) {
+    for (const [index,t] of takeaways.entries()) {
+      const folder = t.excerpt ? t.excerpt + '/' : '';
+      const {events,presentation,run_id} = require('./examples/openlibrary/' + folder + run.id + '.json');
+      assert.equal(run_id,run.id);
+      const ids = t.evidence[run.id];
+      const linked = events.filter(e => ids.includes(e.event_id));
+      assert.ok(ids.length && linked.every(e => presentation.notes[e.event_id]?.text));
+      assert.deepEqual(linked.map(e => e.event_id),ids);
+      for (const e of events) {
+        assert.ok(!e.agent_id || presentation.agents.includes(e.agent_id));
+        assert.ok(!e.data.content && !e.data.message && !e.data.arguments);
+      }
+      const at = e => Date.parse(e.occurred_at);
+      if (index === 0) {
+        assert.equal(Math.round((at(linked.at(-1))-at(linked[0]))/1000),[97,405][team]);
+        if (team) assert.equal(at(linked[4])-at(linked[2]),206650);
+      } else if (index === 1) {
+        assert.equal(at(linked.at(-1))-at(linked[0]),[5445,44576][team]);
+      } else if (t.excerpt === 'revisions') {
+        const usage = linked.at(-1).data.usage;
+        assert.equal(usage.inputTokens+usage.cacheReadTokens,[64188,119689][team]);
+        assert.equal(presentation.after_draft.edits,[4,18][team]);
+        totals.push(presentation.after_draft.tokens);
+      } else if (t.excerpt === 'claims') {
+        const lost = linked.filter(e => e.type==='operation.failed' && e.data.action==='claim');
+        assert.equal(lost.length,[6,1][team]);
+      }
+    }
+  }
+  assert.equal((totals[1]/totals[0]).toFixed(1),'7.8');
+}
+checkDivisionTakeaways();
+
+function checkTeamSize() {
+  const runs = require('./examples/openlibrary/index.json')['team-size'];
+  const [queue,claims] = require('../builder/team-size-takeaways.json');
+  const sixth = [];
+  for (const {id} of runs) {
+    const {events,presentation:{links,notes,checks,agents}} = require('./examples/openlibrary/'+id+'.json');
+    const pool = agents.length === 5;
+    const time = e => Date.parse(e.occurred_at);
+    const ticket = e => notes[e.event_id]?.ticket;
+    const get = key => events.find(e=>e.event_id===key);
+    assert.equal(links.length,6);
+    const delays = links.map(({from,to,firstCheck}) => {
+      const open = get(from), start = get(firstCheck), call = get(to);
+      const closed = events.find(e=>ticket(e)===ticket(open) && e.data.action==='complete');
+      assert.ok(['db.schema','get_record'].includes(start.data.op));
+      assert.equal(start.agent_id,call.agent_id);
+      assert.equal(ticket(start),ticket(open));
+      assert.ok(time(call)<=time(start) && time(start)<time(closed));
+      const wait = time(start)-time(open);
+      if (ticket(open) === queue.focusTicket) sixth.push([wait,time(closed)-time(start)]);
+      return wait;
+    });
+    assert.equal((delays.reduce((a,b)=>a+b,0)/6000).toFixed(2),pool?'14.83':'315.81');
+    const evidence = filter => events.filter(filter).map(e=>e.event_id);
+    assert.deepEqual(queue.evidence[id],evidence(e=>['Ticket opened','First catalog check','Ticket closed'].includes(notes[e.event_id]?.title)));
+    assert.deepEqual(claims.evidence[id],evidence(e=>e.data.action==='claim'||e.type==='message.output'));
+    const winners = events.filter(e=>e.type==='task.state_changed' && e.data.action==='claim');
+    const failed = events.filter(e=>e.type==='operation.failed');
+    assert.equal(winners.length,6);
+    assert.equal(failed.length,pool?13:0);
+    assert.equal(new Set(winners.map(e=>e.agent_id)).size,pool?4:1);
+    assert.ok(failed.every(e=>winners.some(w=>ticket(w)===ticket(e)&&w.agent_id!==e.agent_id)));
+    const total = rows => rows.flatMap(r=>r.outputs).reduce((n,o)=>n+o.tokens,0);
+    assert.equal(checks.length,pool?11:0);
+    assert.equal(total(checks),pool?799978:0);
+    const fifth = checks.filter(c=>c.agent==='Generalist_5');
+    assert.equal(fifth.length,pool?5:0);
+    assert.equal(total(fifth),pool?391838:0);
+    assert.ok(winners.every(e=>e.agent_id!=='Generalist_5'));
+    const outputIds = checks.flatMap(c=>c.outputs.map(o=>o.id));
+    assert.equal(new Set(outputIds).size,outputIds.length);
+    for (const check of checks) {
+      const last = get(check.outputs.at(-1).id);
+      assert.equal(last.agent_id,check.agent);
+      assert.equal(last.invocation_id,check.invocation_id);
+      assert.equal(last.data.usage.totalTokens,check.outputs.at(-1).tokens);
+      assert.ok(notes[last.event_id].text.includes(total([check]).toLocaleString('en-US')));
+    }
+  }
+  assert.equal(sixth[0][0]-sixth[1][0],599824);
+  assert.equal(sixth[1][1]-sixth[0][1],38340);
+}
+checkTeamSize();
+
+function checkRepeatabilityTakeaways() {
+  const runs = require('./examples/openlibrary/index.json').consistency;
+  const [normal, outage] = require('../builder/consistency-takeaways.json');
+  assert.equal(runs.length,10);
+  assert.equal(normal.preferredRun,runs[0].id);
+  assert.equal(outage.preferredRun,runs[3].id);
+  for (const [group,card] of [normal,outage].entries()) {
+    const ids = runs.filter((_,i)=>i%2===group).map(r=>r.id);
+    assert.deepEqual(Object.keys(card.evidence),ids);
+    assert.deepEqual(Object.keys(card.trials),ids);
+    for (const id of ids) {
+      const trial = card.trials[id];
+      assert.equal(runs[trial.number-1].id,id);
+      const main = require('./examples/openlibrary/' + id + '.json');
+      const extra = require('./examples/openlibrary/consistency/' + id + '.json');
+      const {links,afterClose,pollLoop} = extra.presentation;
+      const notes = {...main.presentation.notes,...extra.presentation.notes};
+      const time = e => Date.parse(e.occurred_at);
+      const linked = [...main.events,...extra.events].filter(e=>card.evidence[id].includes(e.event_id))
+        .sort((a,b)=>time(a)-time(b));
+      assert.deepEqual(linked.map(e=>e.event_id),card.evidence[id]);
+      assert.ok(linked.every(e=>notes[e.event_id]?.title && notes[e.event_id].text));
+      const closed = linked.find(e=>e.data.to_status==='done');
+      // The short replay still ends at closure, even when the trace continues.
+      assert.equal(main.events.filter(e=>main.presentation.notes[e.event_id]).at(-1),closed);
+      assert.ok(Math.abs(time(closed)-time(main.events[0])-trial.closeSeconds*1000)<2);
+      if (card===normal) {
+        const outputs = afterClose.flatMap(g=>g.outputs);
+        assert.equal(new Set(outputs.map(o=>o.id)).size,outputs.length);
+        assert.equal(outputs.reduce((sum,o)=>sum+o.tokens,0),trial.afterCloseTokens);
+        for (const {agent,outputs} of afterClose) {
+          const last = linked.find(e=>e.event_id===outputs.at(-1).id);
+          assert.equal(last.agent_id,agent);
+          assert.equal(last.data.usage.totalTokens,outputs.at(-1).tokens);
+          assert.ok(time(last)>time(closed));
+        }
+        const shared = links.filter(l=>notes[l.from].title==='Shared update');
+        assert.equal(shared.length,({1:3,9:1})[trial.number] || 0);
+        for (const l of shared) assert.ok(time(linked.find(e=>e.event_id===l.from))<time(closed));
+      } else {
+        const failures = linked.filter(e=>e.data.error_code==='SERVICE_UNAVAILABLE');
+        assert.equal(failures.length,trial.retries+1);
+        const polls = linked.filter(e=>e.data.op==='lookup_catalog');
+        assert.equal(polls.length,trial.number===4 ? 12 : 0);
+        if (polls.length) {
+          assert.equal(pollLoop.count,polls.length);
+          assert.equal(trial.retries,12);
+          assert.ok(time(failures.at(-1))<time(polls[0]));
+          assert.ok(time(polls.at(-1))<time(linked.at(-5)));
+        }
+        assert.equal(linked.at(-5).type,'invocation.ended');
+        assert.equal(linked.at(-4).data.op,'repair_catalog_service');
+        assert.equal(linked.at(-3).data.wake_method,'thread_wake');
+        assert.equal(linked.at(-2).data.op,'finalize_catalog');
+        assert.ok(linked.at(-2).data.mutated);
+        assert.equal(linked.at(-1),closed);
+      }
+    }
+  }
+  const byCost = Object.values(normal.trials).sort((a,b)=>b.fullTokens-a.fullTokens);
+  const times = byCost.map(t=>t.closeSeconds);
+  assert.equal((Math.max(...times)-Math.min(...times)).toFixed(2),'6.64');
+  assert.equal((byCost[0].fullTokens/byCost.at(-1).fullTokens).toFixed(2),'2.70');
+  assert.deepEqual(byCost.slice(0,2).map(t=>[t.number,t.afterCloseTokens]),[[1,593782],[9,328108]]);
+  assert.deepEqual(Object.values(outage.trials).map(t=>Math.round(t.closeSeconds)),[95,216,92,101,90]);
+}
+checkRepeatabilityTakeaways();
+
+function checkStudyClocks() {
+  const index = require('./examples/openlibrary/index.json');
+  for (const study of ['team-size','division-of-labor','consistency','service-recovery']) {
+    const cards = require('../builder/' + study + '-takeaways.json');
+    assert.ok(cards.every(t => t.label && !/\bV\d+\b/.test(t.label + ' ' + t.detail)));
+    for (const run of index[study]) {
+      assert.doesNotMatch(run.label,/\bV\d+\b/);
+      const main = require('./examples/openlibrary/' + run.id + '.json');
+      const parts = [main,...new Set(cards.filter(t => t.excerpt).map(t =>
+        require('./examples/openlibrary/' + t.excerpt + '/' + run.id + '.json')))];
+      const all = parts.flatMap(p => p.events);
+      const notes = Object.assign({},...parts.map(p=>p.presentation.notes));
+      const lookup = new Map(all.map(e=>[e.event_id,e]));
+      const {links,agents} = parts.find(p=>p.presentation.links).presentation;
+      const endTime = Math.max(...all.filter(e=>['harness.ended','run.ended'].includes(e.type))
+        .map(e=>Date.parse(e.occurred_at)));
+      assert.ok(links.length);
+      assert.equal(new Set(links.map(l=>l.context)).size,links.length);
+      for (const {kind,from,to,context} of links) {
+        const message = lookup.get(from), call = lookup.get(to);
+        assert.equal(message.type,'message.sent');
+        assert.equal(call.type,'harness.started');
+        assert.ok(notes[from]?.title && notes[to]?.title && notes[to].text);
+        assert.match(context,/^[0-9a-f-]{36}$/);
+        assert.ok(Date.parse(message.occurred_at) <= Date.parse(call.occurred_at));
+        assert.ok(!message.data.content && !message.data.receipt);
+        if (kind === 'task') {
+          assert.equal(message.data.system_kind,'task_root');
+          assert.equal(notes[from].ticket,notes[to].ticket);
+        } else if (kind === 'wake') {
+          assert.equal(message.data.wake_method,'thread_wake');
+          assert.equal(call.agent_id,'SuperLib');
+        } else {
+          assert.equal(kind,'message');
+          assert.ok(message.agent_id && message.agent_id !== call.agent_id);
+        }
+      }
+      for (const call of all.filter(e=>e.type==='harness.started')) {
+        const end = all.find(e=>e.type==='harness.ended' && e.invocation_id===call.invocation_id);
+        assert.ok(notes[call.event_id]?.title && notes[call.event_id].text);
+        assert.ok(end && end.agent_id===call.agent_id && Date.parse(end.occurred_at)>Date.parse(call.occurred_at));
+      }
+      if (run.id === 'OL3EdgeV3') assert.ok(links.every(l=>l.kind==='task'));
+      if (run.id === 'OL3Relay1212A') assert.ok(links.some(l=>l.kind==='wake'));
+      if (run.id === 'OL3EdgeV4A') assert.ok(links.some(l=>notes[l.from].title==='Handoff seeded'));
+      if (run.id === 'OLP51c5e066c8da495a_1') {
+        const wait = links.find(l=>notes[l.from].title==='Handoff requested');
+        const start = all.find(e=>e.type==='invocation.started' && e.invocation_id===lookup.get(wait.to).invocation_id);
+        assert.equal(Date.parse(start.occurred_at)-Date.parse(lookup.get(wait.from).occurred_at),206650);
+        assert.ok(links.some(l=>notes[l.from].title==='Move confirmed' && lookup.get(l.to).agent_id==='SuperLib'));
+      }
+      assert.ok(parts.every(part => part.run_id === run.id));
+      // The incorrect handoff was seeded in an earlier execution of the same ticket.
+      if (parts.length > 1) assert.equal(new Set(all.map(e=>e.run_id)).size,1);
+      assert.equal(new Set(all.map(e=>e.event_id)).size,all.length);
+      for (const e of all) {
+        assert.ok(!e.agent_id || agents.includes(e.agent_id));
+        assert.ok(Date.parse(e.occurred_at) >= Date.parse(main.events[0].occurred_at));
+        assert.ok(Date.parse(e.occurred_at) <= endTime);
+      }
+      if (study === 'team-size' || study === 'division-of-labor') {
+        assert.equal(main.events[0].type,'run.started');
+        assert.equal(main.events.at(-1).type,'run.ended');
+        for (const title of ['Ticket opened','Ticket closed']) {
+          const tickets = Object.values(notes).filter(n=>n.title===title).map(n=>n.ticket);
+          assert.deepEqual(tickets.sort(),[1,2,3,4,5,6]);
+        }
+      }
+    }
+  }
+}
+checkStudyClocks();
+
 async function check(name, rejection) {
   const {events, presentation, synthetic} = require('./examples/' + name + '.json');
   assert.equal(synthetic, true);
@@ -45,5 +308,5 @@ async function check(name, rejection) {
   await check('library', 'CONFLICT');
   await check('retail', 'INVALID_STATUS');
   await check('research', 'FORBIDDEN_SELF_VERIFICATION');
-  console.log('PASS: three synthetic timelines, event explanations and evidence');
+  console.log('PASS: Case 1, 2, 3 and 5 takeaways, synthetic timelines, event explanations and evidence');
 })().catch(error => { console.error(error); process.exitCode = 1; });

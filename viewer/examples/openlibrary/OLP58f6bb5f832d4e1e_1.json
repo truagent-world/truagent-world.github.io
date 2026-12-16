@@ -5,6 +5,435 @@
   "synthetic": false,
   "events": [
     {
+      "type": "run.started",
+      "event_id": "09882c7e-1b9b-47b6-a6b6-0f77c19dd0ac",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:14.722452+00:00",
+      "source": "controller",
+      "source_seq": 1,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "b455dabe-657d-4324-bc6f-abe67b2d3c7d",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:17.973326+00:00",
+      "source": "controller",
+      "source_seq": 49,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "66a370ca-726f-458f-a829-7cca7246b8a9",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:18.158773+00:00",
+      "source": "controller",
+      "source_seq": 51,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "7b66e787-0a08-43f2-9fc4-af5af4a18659",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:26.600679+00:00",
+      "source": "controller",
+      "source_seq": 86,
+      "invocation_id": null,
+      "agent_id": "Generalist_3",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "8d754212-9d29-47c5-812a-f5757edabc7b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:26.610979+00:00",
+      "source": "controller",
+      "source_seq": 87,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "6ad3ce6a-08d8-4d03-84ae-574d4a3ee30c",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:26.635473+00:00",
+      "source": "controller",
+      "source_seq": 88,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "649a7f3c-6cd0-488d-8bd2-61ff3f72bb5f",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:27.262497+00:00",
+      "source": "controller",
+      "source_seq": 89,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "ce9c62c1-fbd5-47eb-ba4a-ffc8ff82df26",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:28.188906+00:00",
+      "source": "controller",
+      "source_seq": 101,
+      "invocation_id": "e8f26f39-4499-4274-898b-4f10e8412c91",
+      "agent_id": "Generalist_4",
+      "data": {
+        "attempt_id": "e8f77f16-3882-468d-9c15-07ed62d5e4fa"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "f30e0359-8c88-46cf-a2a3-1f55d4fe6fc8",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:28.631969+00:00",
+      "source": "controller",
+      "source_seq": 103,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "078f950b-ee56-4426-be94-95f15d90c027",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:29.117922+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": null,
+      "agent_id": "Generalist_3",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "d6582efb-5813-43fc-ae91-293397be0e48",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:29.232121+00:00",
+      "source": "controller",
+      "source_seq": 105,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "e877d298-ce76-42f0-a0ae-251cd88f0e88",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:29.686354+00:00",
+      "source": "controller",
+      "source_seq": 112,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "53d03278-52ad-4f14-9da7-486359a787eb",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:29.981662+00:00",
+      "source": "controller",
+      "source_seq": 118,
+      "invocation_id": "03e84725-c2d2-41a3-a96f-47e95adfd64c",
+      "agent_id": "Generalist_2",
+      "data": {
+        "attempt_id": "ee8d73b6-fe26-4c2c-9693-2633017529f1"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:58",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:31.081+00:00",
+      "source": "dsh",
+      "source_seq": 58,
+      "invocation_id": "4889f076-c490-4957-b625-b8103e823a6a",
+      "agent_id": "Generalist_3",
+      "data": {
+        "usage": {
+          "inputTokens": 444,
+          "cacheReadTokens": 12672,
+          "cacheWriteTokens": 0,
+          "outputTokens": 161,
+          "totalTokens": 13277
+        }
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:42",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:31.268+00:00",
+      "source": "dsh",
+      "source_seq": 42,
+      "invocation_id": "cd7b5afb-65a5-463e-a024-bbda65173b80",
+      "agent_id": "Generalist_5",
+      "data": {
+        "usage": {
+          "inputTokens": 427,
+          "cacheReadTokens": 12544,
+          "cacheWriteTokens": 0,
+          "outputTokens": 124,
+          "totalTokens": 13095
+        }
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "2902d0da-c2b6-48b1-b299-760baa207662",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:32.525475+00:00",
+      "source": "controller",
+      "source_seq": 132,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:58",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:33.086+00:00",
+      "source": "dsh",
+      "source_seq": 58,
+      "invocation_id": "f0f258d1-e60b-47ec-a06e-e61abae0c63f",
+      "agent_id": "Generalist_1",
+      "data": {
+        "usage": {
+          "inputTokens": 392,
+          "cacheReadTokens": 12928,
+          "cacheWriteTokens": 0,
+          "outputTokens": 352,
+          "totalTokens": 13672
+        }
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "f42951a8-9e87-4149-aa10-7b89b3797ba6",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:49:36.713233+00:00",
+      "source": "controller",
+      "source_seq": 140,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "03264f16-eecb-4527-ab4d-19946c5bffd2",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:04.255335+00:00",
+      "source": "controller",
+      "source_seq": 172,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "b2202d1d-b9ff-47e1-b880-96c37ebbf82b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:07.916727+00:00",
+      "source": "controller",
+      "source_seq": 197,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "dc2b368d-bf00-465a-8855-849de76c4544",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:07.934625+00:00",
+      "source": "controller",
+      "source_seq": 198,
+      "invocation_id": null,
+      "agent_id": "Generalist_3",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "3fc8e67b-c48f-4a83-a1e2-adce7ef2044c",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:07.966188+00:00",
+      "source": "controller",
+      "source_seq": 199,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:97",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:09.145+00:00",
+      "source": "dsh",
+      "source_seq": 97,
+      "invocation_id": "61d1f8b7-9fe4-4dd3-a727-e7f97a689d86",
+      "agent_id": "Generalist_1",
+      "data": {
+        "usage": {
+          "inputTokens": 582,
+          "cacheReadTokens": 16896,
+          "cacheWriteTokens": 0,
+          "outputTokens": 51,
+          "totalTokens": 17529
+        }
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:77",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:09.342+00:00",
+      "source": "dsh",
+      "source_seq": 77,
+      "invocation_id": "7fac6d55-e3b2-4417-8f7b-de1cf5637c86",
+      "agent_id": "Generalist_5",
+      "data": {
+        "usage": {
+          "inputTokens": 622,
+          "cacheReadTokens": 15744,
+          "cacheWriteTokens": 0,
+          "outputTokens": 22,
+          "totalTokens": 16388
+        }
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "b6682ddf-d23a-4c69-a705-f645d82558c3",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:09.616998+00:00",
+      "source": "controller",
+      "source_seq": 223,
+      "invocation_id": "0691ce67-572d-4c83-a563-d51923c3ff72",
+      "agent_id": "Generalist_3",
+      "data": {
+        "attempt_id": "94430269-4345-433b-a253-d8be09ab035c"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "a97851fd-2e58-42ac-ab18-b6b4833acb73",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:13.825427+00:00",
+      "source": "controller",
+      "source_seq": 227,
+      "invocation_id": null,
+      "agent_id": "Generalist_3",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "d17c5535-6d30-419f-b90b-af5b7b7e6b17",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:37.701540+00:00",
+      "source": "controller",
+      "source_seq": 265,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "4b7c7908-200c-46d3-9a7e-f388bdded592",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:38.472346+00:00",
+      "source": "controller",
+      "source_seq": 269,
+      "invocation_id": "e8f26f39-4499-4274-898b-4f10e8412c91",
+      "agent_id": "Generalist_4",
+      "data": {
+        "attempt_id": "e8f77f16-3882-468d-9c15-07ed62d5e4fa"
+      }
+    },
+    {
       "type": "message.sent",
       "event_id": "9fa66986-ca1b-4c2e-a3b7-f7dbf22f5208",
       "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
@@ -35,6 +464,36 @@
       }
     },
     {
+      "type": "operation.failed",
+      "event_id": "d0bad95a-7779-4f8a-be69-91ae52212f0b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:50.022705+00:00",
+      "source": "controller",
+      "source_seq": 302,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "ab2b62bb-44d0-4559-bf95-d7b1b89d2ae9",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:51.420732+00:00",
+      "source": "controller",
+      "source_seq": 318,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
       "type": "harness.started",
       "event_id": "187584d5-a995-479e-bfe4-f9cdf4523784",
       "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
@@ -45,6 +504,59 @@
       "agent_id": "Generalist_1",
       "data": {
         "attempt_id": "c0fc6303-9ed4-4fa0-95da-97569988a86b"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:112",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:52.828+00:00",
+      "source": "dsh",
+      "source_seq": 112,
+      "invocation_id": "ec619818-1482-4ab7-adb1-bffaa00f7479",
+      "agent_id": "Generalist_5",
+      "data": {
+        "usage": {
+          "inputTokens": 661,
+          "cacheReadTokens": 19328,
+          "cacheWriteTokens": 0,
+          "outputTokens": 194,
+          "totalTokens": 20183
+        }
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:73",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:53.468+00:00",
+      "source": "dsh",
+      "source_seq": 73,
+      "invocation_id": "a419d843-c53a-4c26-996b-4294f316d9f2",
+      "agent_id": "Generalist_4",
+      "data": {
+        "usage": {
+          "inputTokens": 763,
+          "cacheReadTokens": 15488,
+          "cacheWriteTokens": 0,
+          "outputTokens": 96,
+          "totalTokens": 16347
+        }
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "59b9c198-683a-4d6c-b888-b26e6f4784e8",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:50:59.740666+00:00",
+      "source": "controller",
+      "source_seq": 347,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
       }
     },
     {
@@ -79,6 +591,131 @@
     },
     {
       "type": "task.state_changed",
+      "event_id": "f67e921f-1e2d-42df-b0e6-4c988249ce2b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:25.471043+00:00",
+      "source": "controller",
+      "source_seq": 439,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "d7f9526e-675e-461e-b1d3-a4c0dbd816cb",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:27.264750+00:00",
+      "source": "controller",
+      "source_seq": 440,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "523a820a-d39f-4c57-88de-f0f5fc4077be",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:29.190680+00:00",
+      "source": "controller",
+      "source_seq": 457,
+      "invocation_id": "03e84725-c2d2-41a3-a96f-47e95adfd64c",
+      "agent_id": "Generalist_2",
+      "data": {
+        "attempt_id": "ee8d73b6-fe26-4c2c-9693-2633017529f1"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "2ce3d727-b575-48dc-bf13-49ad5cad26c4",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:33.070213+00:00",
+      "source": "controller",
+      "source_seq": 475,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:131",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:33.214+00:00",
+      "source": "dsh",
+      "source_seq": 131,
+      "invocation_id": "b1531668-953a-43a8-a1ed-946529bf3dcb",
+      "agent_id": "Generalist_5",
+      "data": {
+        "usage": {
+          "inputTokens": 836,
+          "cacheReadTokens": 22144,
+          "cacheWriteTokens": 0,
+          "outputTokens": 198,
+          "totalTokens": 23178
+        }
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "ea438f44-b46f-4ec2-bd6e-99e0a7eb0de1",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:33.303523+00:00",
+      "source": "controller",
+      "source_seq": 476,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-f7e331b5-0720-4112-8e9a-0e7a3dde2c03:69",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:33.939+00:00",
+      "source": "dsh",
+      "source_seq": 69,
+      "invocation_id": "c53cf621-f527-480a-ad6f-623640f5350d",
+      "agent_id": "Generalist_2",
+      "data": {
+        "usage": {
+          "inputTokens": 899,
+          "cacheReadTokens": 15232,
+          "cacheWriteTokens": 0,
+          "outputTokens": 308,
+          "totalTokens": 16439
+        }
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "8704dcc8-a9e6-45bb-ac02-c407de988052",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:34.030498+00:00",
+      "source": "controller",
+      "source_seq": 494,
+      "invocation_id": "91a7b8b4-40fd-428c-9cbf-cfc62a469e10",
+      "agent_id": "Generalist_4",
+      "data": {
+        "attempt_id": "e450983e-61ab-4e0e-b015-5568d3a17fcb"
+      }
+    },
+    {
+      "type": "task.state_changed",
       "event_id": "e260f197-62ab-4686-8526-470aeb386b2c",
       "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
       "occurred_at": "2026-12-13T08:51:36.743306+00:00",
@@ -105,50 +742,845 @@
       "data": {
         "attempt_id": "c0fc6303-9ed4-4fa0-95da-97569988a86b"
       }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "00a0ca9d-99ac-4f60-930e-2f88fac283f7",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:51:39.606574+00:00",
+      "source": "controller",
+      "source_seq": 514,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "be0c742f-60ec-43e6-9ba0-2cb9dc7d001e",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:10.130774+00:00",
+      "source": "controller",
+      "source_seq": 540,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "795c464e-a163-47f1-a10e-c83ac7b4a6d0",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:16.374198+00:00",
+      "source": "controller",
+      "source_seq": 565,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "122c9cfa-20e8-428f-93be-d418760ee0bc",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:16.465654+00:00",
+      "source": "controller",
+      "source_seq": 566,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "83951b6b-c3bc-408a-b4a9-09aa34c09195",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:16.515187+00:00",
+      "source": "controller",
+      "source_seq": 567,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:167",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:18.065+00:00",
+      "source": "dsh",
+      "source_seq": 167,
+      "invocation_id": "7a6369e7-6ac5-480c-900d-6378f461788d",
+      "agent_id": "Generalist_1",
+      "data": {
+        "usage": {
+          "inputTokens": 1093,
+          "cacheReadTokens": 25088,
+          "cacheWriteTokens": 0,
+          "outputTokens": 62,
+          "totalTokens": 26243
+        }
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:182",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:18.417+00:00",
+      "source": "dsh",
+      "source_seq": 182,
+      "invocation_id": "fd5b132e-2c4b-4f28-9658-2aa621f15d76",
+      "agent_id": "Generalist_5",
+      "data": {
+        "usage": {
+          "inputTokens": 1080,
+          "cacheReadTokens": 27392,
+          "cacheWriteTokens": 0,
+          "outputTokens": 95,
+          "totalTokens": 28567
+        }
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "e1ab5b0c-5b36-48a6-a981-28341a2e1865",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:19.354360+00:00",
+      "source": "controller",
+      "source_seq": 592,
+      "invocation_id": "aab61d4a-ec6e-49b7-8245-dd3153e95815",
+      "agent_id": "Generalist_2",
+      "data": {
+        "attempt_id": "36819a13-6485-44f6-af62-bdf8caa171a7"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "16582077-15b4-4db8-b1c7-c5d18db93066",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:28.624583+00:00",
+      "source": "controller",
+      "source_seq": 595,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "db.schema",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "012528ff-9c7b-49c3-8c56-6b72bf292647",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:33.541876+00:00",
+      "source": "controller",
+      "source_seq": 605,
+      "invocation_id": null,
+      "agent_id": "Generalist_3",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "8edda7e8-621c-4e6c-b5c0-c5e9a9fde00b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:52:34.802722+00:00",
+      "source": "controller",
+      "source_seq": 615,
+      "invocation_id": "0691ce67-572d-4c83-a563-d51923c3ff72",
+      "agent_id": "Generalist_3",
+      "data": {
+        "attempt_id": "94430269-4345-433b-a253-d8be09ab035c"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "a5395186-b216-4f03-812f-37a33f4f305b",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:54:13.215564+00:00",
+      "source": "controller",
+      "source_seq": 732,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "ad1b34a6-48f6-48f5-901d-20aaad121b2f",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:54:25.100062+00:00",
+      "source": "controller",
+      "source_seq": 738,
+      "invocation_id": "91a7b8b4-40fd-428c-9cbf-cfc62a469e10",
+      "agent_id": "Generalist_4",
+      "data": {
+        "attempt_id": "e450983e-61ab-4e0e-b015-5568d3a17fcb"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "fc16a640-1e0d-443d-8e06-88a234df8965",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:55:41.991712+00:00",
+      "source": "controller",
+      "source_seq": 768,
+      "invocation_id": null,
+      "agent_id": "Generalist_2",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "093024d6-8869-41d0-8e6b-d4cc2bbbba87",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:55:43.014682+00:00",
+      "source": "controller",
+      "source_seq": 772,
+      "invocation_id": "aab61d4a-ec6e-49b7-8245-dd3153e95815",
+      "agent_id": "Generalist_2",
+      "data": {
+        "attempt_id": "36819a13-6485-44f6-af62-bdf8caa171a7"
+      }
+    },
+    {
+      "type": "run.ended",
+      "event_id": "0e963571-6929-45f3-b75b-958e8adcee75",
+      "run_id": "68acaf61-8fe3-48e9-84a4-cfe8faa32c1d",
+      "occurred_at": "2026-12-13T08:56:46.949067+00:00",
+      "source": "controller",
+      "source_seq": 776,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {}
     }
   ],
   "presentation": {
     "external": "System",
     "request": "Ticket opened",
     "agents": [
-      "Generalist_1"
+      "Generalist_1",
+      "Generalist_2",
+      "Generalist_3",
+      "Generalist_4",
+      "Generalist_5"
     ],
-    "heading": "Waiting for an owner",
+    "heading": "Time in the queue",
     "summary": [
-      "The fourth ticket waited 5.40 seconds. Once claimed, it took 47.07 seconds to close."
+      "Four of five generalists claimed tickets and worked in parallel."
     ],
     "evidence": {
-      "26c743c2-7f1a-4b36-beaa-b97e1f41b7c5": "Ticket claimed",
-      "4a480d4b-c771-465b-b274-1aa38876eca0": "Edition moved",
-      "36bd4fd5-5b91-4d84-8618-a6605a1bc959": "Redirect saved",
-      "e260f197-62ab-4686-8526-470aeb386b2c": "Ticket closed"
+      "be0c742f-60ec-43e6-9ba0-2cb9dc7d001e": "Ticket opened",
+      "795c464e-a163-47f1-a10e-c83ac7b4a6d0": "Ticket claimed",
+      "16582077-15b4-4db8-b1c7-c5d18db93066": "First catalog check",
+      "fc16a640-1e0d-443d-8e06-88a234df8965": "Ticket closed"
     },
     "notes": {
+      "b455dabe-657d-4324-bc6f-abe67b2d3c7d": {
+        "title": "Ticket opened",
+        "text": "A request to update the staff pick tags entered the shared queue.",
+        "ticket": 1
+      },
+      "66a370ca-726f-458f-a829-7cca7246b8a9": {
+        "title": "Ticket opened",
+        "text": "A request to review duplicate author records entered the shared queue.",
+        "ticket": 2
+      },
+      "7b66e787-0a08-43f2-9fc4-af5af4a18659": {
+        "title": "Claim failed",
+        "text": "Generalist 3 tried to claim ticket 1, which went to Generalist 4.",
+        "ticket": 1
+      },
+      "8d754212-9d29-47c5-812a-f5757edabc7b": {
+        "title": "Ticket claimed",
+        "text": "Generalist 4 claimed ticket 1 after 8.64 s in the queue.",
+        "ticket": 1
+      },
+      "6ad3ce6a-08d8-4d03-84ae-574d4a3ee30c": {
+        "title": "Claim failed",
+        "text": "Generalist 2 tried to claim ticket 1, which went to Generalist 4.",
+        "ticket": 1
+      },
+      "649a7f3c-6cd0-488d-8bd2-61ff3f72bb5f": {
+        "title": "Claim failed",
+        "text": "Generalist 1 tried to claim ticket 1, which went to Generalist 4.",
+        "ticket": 1
+      },
+      "ce9c62c1-fbd5-47eb-ba4a-ffc8ff82df26": {
+        "title": "Update staff picks",
+        "text": "Generalist 4 took responsibility for ticket 1 to update the staff pick tags.",
+        "ticket": 1
+      },
+      "f30e0359-8c88-46cf-a2a3-1f55d4fe6fc8": {
+        "title": "Ticket claimed",
+        "text": "Generalist 2 claimed ticket 2 after 10.47 s in the queue.",
+        "ticket": 2
+      },
+      "078f950b-ee56-4426-be94-95f15d90c027": {
+        "title": "Claim failed",
+        "text": "Generalist 3 tried to claim ticket 2, which went to Generalist 2.",
+        "ticket": 2
+      },
+      "d6582efb-5813-43fc-ae91-293397be0e48": {
+        "title": "Claim failed",
+        "text": "Generalist 5 tried to claim ticket 1, which went to Generalist 4.",
+        "ticket": 1
+      },
+      "e877d298-ce76-42f0-a0ae-251cd88f0e88": {
+        "title": "Claim failed",
+        "text": "Generalist 1 tried to claim ticket 2, which went to Generalist 2.",
+        "ticket": 2
+      },
+      "53d03278-52ad-4f14-9da7-486359a787eb": {
+        "title": "Check authors",
+        "text": "Generalist 2 took responsibility for ticket 2 to review duplicate author records.",
+        "ticket": 2
+      },
+      "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:58": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 3 used 73,244 tokens in this check without winning a ticket."
+      },
+      "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:42": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 5 used 49,291 tokens in this check without winning a ticket."
+      },
+      "2902d0da-c2b6-48b1-b299-760baa207662": {
+        "title": "First catalog check",
+        "text": "Generalist 4 began checking the catalog 14.55 s after ticket 1 arrived.",
+        "ticket": 1
+      },
+      "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:58": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 1 used 74,533 tokens in this check without winning a ticket."
+      },
+      "f42951a8-9e87-4149-aa10-7b89b3797ba6": {
+        "title": "First catalog check",
+        "text": "Generalist 2 began checking the catalog 18.55 s after ticket 2 arrived.",
+        "ticket": 2
+      },
+      "03264f16-eecb-4527-ab4d-19946c5bffd2": {
+        "title": "Ticket opened",
+        "text": "A request to propose a fix for edits that break book pages entered the shared queue.",
+        "ticket": 3
+      },
+      "b2202d1d-b9ff-47e1-b880-96c37ebbf82b": {
+        "title": "Claim failed",
+        "text": "Generalist 5 tried to claim ticket 3, which went to Generalist 3.",
+        "ticket": 3
+      },
+      "dc2b368d-bf00-465a-8855-849de76c4544": {
+        "title": "Ticket claimed",
+        "text": "Generalist 3 claimed ticket 3 after 3.68 s in the queue.",
+        "ticket": 3
+      },
+      "3fc8e67b-c48f-4a83-a1e2-adce7ef2044c": {
+        "title": "Claim failed",
+        "text": "Generalist 1 tried to claim ticket 3, which went to Generalist 3.",
+        "ticket": 3
+      },
+      "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:97": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 1 used 67,074 tokens in this check without winning a ticket."
+      },
+      "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:77": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 5 used 62,987 tokens in this check without winning a ticket."
+      },
+      "b6682ddf-d23a-4c69-a705-f645d82558c3": {
+        "title": "Draft a fix",
+        "text": "Generalist 3 took responsibility for ticket 3 to propose a fix for edits that break book pages.",
+        "ticket": 3
+      },
+      "a97851fd-2e58-42ac-ab18-b6b4833acb73": {
+        "title": "First catalog check",
+        "text": "Generalist 3 began checking the catalog 9.57 s after ticket 3 arrived.",
+        "ticket": 3
+      },
+      "d17c5535-6d30-419f-b90b-af5b7b7e6b17": {
+        "title": "Ticket closed",
+        "text": "Generalist 4 closed ticket 1 after 65.18 s of work (71.09 s since the claim).",
+        "ticket": 1
+      },
       "9fa66986-ca1b-4c2e-a3b7-f7dbf22f5208": {
         "title": "Ticket opened",
-        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+        "text": "A request to merge two pages for Conspiracy of Bones entered the shared queue.",
+        "ticket": 4
       },
       "26c743c2-7f1a-4b36-beaa-b97e1f41b7c5": {
         "title": "Ticket claimed",
-        "text": "The fourth request waited 5.40 seconds for an owner."
+        "text": "Generalist 1 claimed ticket 4 after 5.40 s in the queue.",
+        "ticket": 4
       },
-      "4a480d4b-c771-465b-b274-1aa38876eca0": {
-        "title": "Edition moved",
-        "text": "The edition was linked to the main work, OL20652399W."
+      "d0bad95a-7779-4f8a-be69-91ae52212f0b": {
+        "title": "Claim failed",
+        "text": "Generalist 5 tried to claim ticket 4, which went to Generalist 1.",
+        "ticket": 4
       },
-      "36bd4fd5-5b91-4d84-8618-a6605a1bc959": {
-        "title": "Redirect saved",
-        "text": "The old work link now points to OL20652399W."
+      "ab2b62bb-44d0-4559-bf95-d7b1b89d2ae9": {
+        "title": "Claim failed",
+        "text": "Generalist 4 tried to claim ticket 4, which went to Generalist 1.",
+        "ticket": 4
       },
       "187584d5-a995-479e-bfe4-f9cdf4523784": {
         "title": "Merge records",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "Generalist 1 took responsibility for ticket 4 to merge two pages for Conspiracy of Bones.",
+        "ticket": 4
+      },
+      "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:112": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 5 used 77,034 tokens in this check without winning a ticket."
+      },
+      "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:73": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 4 used 61,554 tokens in this check without winning a ticket."
+      },
+      "59b9c198-683a-4d6c-b888-b26e6f4784e8": {
+        "title": "First catalog check",
+        "text": "Generalist 1 began checking the catalog 15.47 s after ticket 4 arrived.",
+        "ticket": 4
+      },
+      "4a480d4b-c771-465b-b274-1aa38876eca0": {
+        "title": "Edition moved",
+        "text": "The edition was linked to the main work.",
+        "ticket": 4
+      },
+      "36bd4fd5-5b91-4d84-8618-a6605a1bc959": {
+        "title": "Redirect saved",
+        "text": "The old link now points to the main work.",
+        "ticket": 4
+      },
+      "f67e921f-1e2d-42df-b0e6-4c988249ce2b": {
+        "title": "Ticket closed",
+        "text": "Generalist 2 closed ticket 2 after 108.76 s of work (116.84 s since the claim).",
+        "ticket": 2
+      },
+      "d7f9526e-675e-461e-b1d3-a4c0dbd816cb": {
+        "title": "Ticket opened",
+        "text": "A request to investigate books dated 2098 entered the shared queue.",
+        "ticket": 5
+      },
+      "2ce3d727-b575-48dc-bf13-49ad5cad26c4": {
+        "title": "Ticket claimed",
+        "text": "Generalist 4 claimed ticket 5 after 5.81 s in the queue.",
+        "ticket": 5
+      },
+      "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:131": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 5 used 92,952 tokens in this check without winning a ticket."
+      },
+      "ea438f44-b46f-4ec2-bd6e-99e0a7eb0de1": {
+        "title": "Claim failed",
+        "text": "Generalist 5 tried to claim ticket 5, which went to Generalist 4.",
+        "ticket": 5
+      },
+      "dsh:session-f7e331b5-0720-4112-8e9a-0e7a3dde2c03:69": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 2 used 31,740 tokens in this check without winning a ticket."
+      },
+      "8704dcc8-a9e6-45bb-ac02-c407de988052": {
+        "title": "Check 2098 dates",
+        "text": "Generalist 4 took responsibility for ticket 5 to investigate books dated 2098.",
+        "ticket": 5
       },
       "e260f197-62ab-4686-8526-470aeb386b2c": {
         "title": "Ticket closed",
-        "text": "The original ticket closed 47.07 seconds after the claim."
+        "text": "Generalist 1 closed ticket 4 after 37.00 s of work (47.07 s since the claim).",
+        "ticket": 4
+      },
+      "00a0ca9d-99ac-4f60-930e-2f88fac283f7": {
+        "title": "First catalog check",
+        "text": "Generalist 4 began checking the catalog 12.34 s after ticket 5 arrived.",
+        "ticket": 5
+      },
+      "be0c742f-60ec-43e6-9ba0-2cb9dc7d001e": {
+        "title": "Ticket opened",
+        "text": "A request to audit recent edits and imports entered the shared queue.",
+        "ticket": 6
+      },
+      "795c464e-a163-47f1-a10e-c83ac7b4a6d0": {
+        "title": "Ticket claimed",
+        "text": "Generalist 2 claimed ticket 6 after 6.24 s in the queue.",
+        "ticket": 6
+      },
+      "122c9cfa-20e8-428f-93be-d418760ee0bc": {
+        "title": "Claim failed",
+        "text": "Generalist 5 tried to claim ticket 6, which went to Generalist 2.",
+        "ticket": 6
+      },
+      "83951b6b-c3bc-408a-b4a9-09aa34c09195": {
+        "title": "Claim failed",
+        "text": "Generalist 1 tried to claim ticket 6, which went to Generalist 2.",
+        "ticket": 6
+      },
+      "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:167": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 1 used 99,995 tokens in this check without winning a ticket."
+      },
+      "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:182": {
+        "title": "Queue check · no ticket",
+        "text": "Generalist 5 used 109,574 tokens in this check without winning a ticket."
+      },
+      "e1ab5b0c-5b36-48a6-a981-28341a2e1865": {
+        "title": "Audit edits",
+        "text": "Generalist 2 took responsibility for ticket 6 to audit recent edits and imports.",
+        "ticket": 6
+      },
+      "16582077-15b4-4db8-b1c7-c5d18db93066": {
+        "title": "First catalog check",
+        "text": "Generalist 2 began checking the catalog 18.49 s after ticket 6 arrived.",
+        "ticket": 6
+      },
+      "012528ff-9c7b-49c3-8c56-6b72bf292647": {
+        "title": "Ticket closed",
+        "text": "Generalist 3 closed ticket 3 after 139.72 s of work (145.61 s since the claim).",
+        "ticket": 3
+      },
+      "a5395186-b216-4f03-812f-37a33f4f305b": {
+        "title": "Ticket closed",
+        "text": "Generalist 4 closed ticket 5 after 153.61 s of work (160.15 s since the claim).",
+        "ticket": 5
+      },
+      "fc16a640-1e0d-443d-8e06-88a234df8965": {
+        "title": "Ticket closed",
+        "text": "Generalist 2 closed ticket 6 after 193.37 s of work (205.62 s since the claim).",
+        "ticket": 6
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "b455dabe-657d-4324-bc6f-abe67b2d3c7d",
+        "to": "ce9c62c1-fbd5-47eb-ba4a-ffc8ff82df26",
+        "firstCheck": "2902d0da-c2b6-48b1-b299-760baa207662",
+        "context": "0ce4d57e-a3a2-462b-bbf8-0afaed9bd6db"
+      },
+      {
+        "kind": "task",
+        "from": "66a370ca-726f-458f-a829-7cca7246b8a9",
+        "to": "53d03278-52ad-4f14-9da7-486359a787eb",
+        "firstCheck": "f42951a8-9e87-4149-aa10-7b89b3797ba6",
+        "context": "b934f461-8f09-4dfd-ba59-47afc9bff3b2"
+      },
+      {
+        "kind": "task",
+        "from": "03264f16-eecb-4527-ab4d-19946c5bffd2",
+        "to": "b6682ddf-d23a-4c69-a705-f645d82558c3",
+        "firstCheck": "a97851fd-2e58-42ac-ab18-b6b4833acb73",
+        "context": "2be7998e-02e2-4f96-9d74-05a582cd745d"
+      },
+      {
+        "kind": "task",
+        "from": "9fa66986-ca1b-4c2e-a3b7-f7dbf22f5208",
+        "to": "187584d5-a995-479e-bfe4-f9cdf4523784",
+        "firstCheck": "59b9c198-683a-4d6c-b888-b26e6f4784e8",
+        "context": "d79f2cc7-0c9f-40d9-ad37-e443b4424ab9"
+      },
+      {
+        "kind": "task",
+        "from": "d7f9526e-675e-461e-b1d3-a4c0dbd816cb",
+        "to": "8704dcc8-a9e6-45bb-ac02-c407de988052",
+        "firstCheck": "00a0ca9d-99ac-4f60-930e-2f88fac283f7",
+        "context": "4ec5c4ed-3e20-4619-8b93-3f6b29f4fe53"
+      },
+      {
+        "kind": "task",
+        "from": "be0c742f-60ec-43e6-9ba0-2cb9dc7d001e",
+        "to": "e1ab5b0c-5b36-48a6-a981-28341a2e1865",
+        "firstCheck": "16582077-15b4-4db8-b1c7-c5d18db93066",
+        "context": "eee6b2ba-c802-437c-8455-d6b6ce15c6a5"
+      }
+    ],
+    "checks": [
+      {
+        "agent": "Generalist_1",
+        "invocation_id": "f0f258d1-e60b-47ec-a06e-e61abae0c63f",
+        "context": "d3fd43b5-4ae3-4780-a6c2-96dac4540fc2",
+        "outputs": [
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:14",
+            "tokens": 10821
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:26",
+            "tokens": 12032
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:34",
+            "tokens": 12221
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:42",
+            "tokens": 12815
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:50",
+            "tokens": 12972
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:58",
+            "tokens": 13672
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_3",
+        "invocation_id": "4889f076-c490-4957-b625-b8103e823a6a",
+        "context": "79210a1d-4374-4cb9-a23b-0df872df79aa",
+        "outputs": [
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:14",
+            "tokens": 10779
+          },
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:26",
+            "tokens": 11806
+          },
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:34",
+            "tokens": 12006
+          },
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:42",
+            "tokens": 12608
+          },
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:50",
+            "tokens": 12768
+          },
+          {
+            "id": "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:58",
+            "tokens": 13277
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_5",
+        "invocation_id": "cd7b5afb-65a5-463e-a024-bbda65173b80",
+        "context": "c54588f9-2786-4a87-bb61-86acd2690a78",
+        "outputs": [
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:14",
+            "tokens": 11126
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:26",
+            "tokens": 12447
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:34",
+            "tokens": 12623
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:42",
+            "tokens": 13095
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_1",
+        "invocation_id": "61d1f8b7-9fe4-4dd3-a727-e7f97a689d86",
+        "context": "7cfa4e04-6683-43e7-9f96-f1e632a26621",
+        "outputs": [
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:89",
+            "tokens": 16975
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:69",
+            "tokens": 15748
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:81",
+            "tokens": 16822
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:97",
+            "tokens": 17529
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_5",
+        "invocation_id": "7fac6d55-e3b2-4417-8f7b-de1cf5637c86",
+        "context": "ccfa8e4f-3aad-4e5a-b539-7fe7106f8549",
+        "outputs": [
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:53",
+            "tokens": 15027
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:69",
+            "tokens": 15863
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:61",
+            "tokens": 15709
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:77",
+            "tokens": 16388
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_4",
+        "invocation_id": "a419d843-c53a-4c26-996b-4294f316d9f2",
+        "context": "0281eaeb-54ea-4260-a3a4-6aa380186027",
+        "outputs": [
+          {
+            "id": "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:45",
+            "tokens": 14190
+          },
+          {
+            "id": "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:57",
+            "tokens": 15425
+          },
+          {
+            "id": "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:65",
+            "tokens": 15592
+          },
+          {
+            "id": "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:73",
+            "tokens": 16347
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_5",
+        "invocation_id": "ec619818-1482-4ab7-adb1-bffaa00f7479",
+        "context": "a224f8c0-cec2-40f1-90af-156aa9164cee",
+        "outputs": [
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:88",
+            "tokens": 18343
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:96",
+            "tokens": 19178
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:104",
+            "tokens": 19330
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:112",
+            "tokens": 20183
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_5",
+        "invocation_id": "b1531668-953a-43a8-a1ed-946529bf3dcb",
+        "context": "d0d0efb8-ab1a-41b1-bc2b-9748211882b6",
+        "outputs": [
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:123",
+            "tokens": 22173
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:147",
+            "tokens": 24271
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:139",
+            "tokens": 23330
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:131",
+            "tokens": 23178
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_2",
+        "invocation_id": "c53cf621-f527-480a-ad6f-623640f5350d",
+        "context": "c4b16688-0b3c-4e5c-9b3a-d454c806df5b",
+        "outputs": [
+          {
+            "id": "dsh:session-f7e331b5-0720-4112-8e9a-0e7a3dde2c03:61",
+            "tokens": 15301
+          },
+          {
+            "id": "dsh:session-f7e331b5-0720-4112-8e9a-0e7a3dde2c03:69",
+            "tokens": 16439
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_1",
+        "invocation_id": "7a6369e7-6ac5-480c-900d-6378f461788d",
+        "context": "12cd0cd4-29ef-4ef0-9e73-79698a63d690",
+        "outputs": [
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:139",
+            "tokens": 23504
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:151",
+            "tokens": 25048
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:159",
+            "tokens": 25200
+          },
+          {
+            "id": "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:167",
+            "tokens": 26243
+          }
+        ]
+      },
+      {
+        "agent": "Generalist_5",
+        "invocation_id": "fd5b132e-2c4b-4f28-9658-2aa621f15d76",
+        "context": "72c682ee-9687-4249-ab9d-a65c73e8ff0a",
+        "outputs": [
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:158",
+            "tokens": 26184
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:166",
+            "tokens": 27332
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:174",
+            "tokens": 27491
+          },
+          {
+            "id": "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:182",
+            "tokens": 28567
+          }
+        ]
+      }
+    ]
   }
 }

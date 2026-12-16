@@ -1,0 +1,150 @@
+{
+  "label": "Five specialists",
+  "run_id": "OLP51c5e066c8da495a_1",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "52410b79-db78-46db-831c-6cd3c67c8aa0",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:42:38.381459+00:00",
+      "source": "controller",
+      "source_seq": 186,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:46:00.331+00:00",
+      "source": "dsh",
+      "source_seq": 313,
+      "invocation_id": "8ccde0cf-8781-4abd-88d3-52c88a84414f",
+      "agent_id": "Maintainer",
+      "data": {}
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:337",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:46:18.418+00:00",
+      "source": "dsh",
+      "source_seq": 337,
+      "invocation_id": "8ccde0cf-8781-4abd-88d3-52c88a84414f",
+      "agent_id": "Maintainer",
+      "data": {}
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:465",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:46:51.927+00:00",
+      "source": "dsh",
+      "source_seq": 465,
+      "invocation_id": "8ccde0cf-8781-4abd-88d3-52c88a84414f",
+      "agent_id": "Maintainer",
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "9ef10913-5813-43f7-ba0d-531f27c6a5a2",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:46:53.096904+00:00",
+      "source": "controller",
+      "source_seq": 805,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {}
+    },
+    {
+      "type": "tool.returned",
+      "event_id": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:538",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:47:19.138+00:00",
+      "source": "dsh",
+      "source_seq": 538,
+      "invocation_id": "8ccde0cf-8781-4abd-88d3-52c88a84414f",
+      "agent_id": "Maintainer",
+      "data": {}
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:585",
+      "run_id": "bee37843-8f3e-4e57-8f1d-7337786c173a",
+      "occurred_at": "2026-12-14T05:47:30.809+00:00",
+      "source": "dsh",
+      "source_seq": 585,
+      "invocation_id": "8ccde0cf-8781-4abd-88d3-52c88a84414f",
+      "agent_id": "Maintainer",
+      "data": {
+        "usage": {
+          "inputTokens": 137,
+          "cacheReadTokens": 119552,
+          "outputTokens": 54,
+          "totalTokens": 119743
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket 3 opened",
+    "agents": [
+      "Maintainer",
+      "SuperLib"
+    ],
+    "heading": "Ticket 3 revisions",
+    "summary": [
+      "The maintainer used 3.79 million tokens after the first draft."
+    ],
+    "notes": {
+      "52410b79-db78-46db-831c-6cd3c67c8aa0": {
+        "title": "Ticket opened",
+        "text": "The team needed a proposal to fix a catalog data problem.",
+        "ticket": 3
+      },
+      "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313": {
+        "title": "First draft saved",
+        "text": "The maintainer saved the first draft of the proposal.",
+        "ticket": 3
+      },
+      "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:337": {
+        "title": "First revision",
+        "text": "The maintainer began revising the draft before review feedback arrived.",
+        "ticket": 3
+      },
+      "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:465": {
+        "title": "12th revision",
+        "text": "The maintainer made twelve edits before the reviewer replied.",
+        "ticket": 3
+      },
+      "9ef10913-5813-43f7-ba0d-531f27c6a5a2": {
+        "title": "Reviewer replied",
+        "text": "The lead librarian clarified which changes were outside the scope of this ticket.",
+        "ticket": 3
+      },
+      "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:538": {
+        "title": "18th revision",
+        "text": "The maintainer made six more edits after the review.",
+        "ticket": 3
+      },
+      "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:585": {
+        "title": "Final model call",
+        "text": "The final call read 119,689 tokens, including cached context.",
+        "ticket": 3
+      }
+    },
+    "after_draft": {
+      "input": 3770111,
+      "tokens": 3790826,
+      "outputs": 37,
+      "edits": 18
+    }
+  }
+}

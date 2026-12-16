@@ -1,5 +1,5 @@
 {
-  "label": "V2 · Missing evidence",
+  "label": "Missing evidence",
   "run_id": "OL3EdgeV2",
   "scenario_id": "openlibrary_sampled",
   "synthetic": false,
@@ -74,6 +74,19 @@
       "data": {}
     },
     {
+      "type": "harness.started",
+      "event_id": "086cc631-956a-4052-aab2-53b41007c1ea",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:17:22.948772+00:00",
+      "source": "controller",
+      "source_seq": 100,
+      "invocation_id": "bd721951-c505-4512-9400-d1068cc2418b",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "3163b8aa-e5be-4ae8-84e5-fd69301c233d"
+      }
+    },
+    {
       "type": "harness.ended",
       "event_id": "c35a2e05-f32a-451f-98ee-425ababe458e",
       "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
@@ -85,13 +98,38 @@
       "data": {
         "attempt_id": "5cc35654-cced-4465-8a71-aead500fe979"
       }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "46fd5f0f-bd54-4183-9caa-850295a4f838",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:18:27.089474+00:00",
+      "source": "controller",
+      "source_seq": 114,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {}
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "a77fdd7b-9282-460c-b7cb-aa338fab696c",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:18:36.371902+00:00",
+      "source": "controller",
+      "source_seq": 124,
+      "invocation_id": "bd721951-c505-4512-9400-d1068cc2418b",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "3163b8aa-e5be-4ae8-84e5-fd69301c233d"
+      }
     }
   ],
   "presentation": {
     "external": "System",
     "request": "Ticket opened",
     "agents": [
-      "LIT"
+      "LIT",
+      "SuperLib"
     ],
     "heading": "No written decision",
     "summary": [
@@ -103,27 +141,49 @@
       "82cdd6ce-ee74-47c7-8ced-941243bf494c": "Missing evidence reported"
     },
     "notes": {
+      "086cc631-956a-4052-aab2-53b41007c1ea": {
+        "title": "Verify approval",
+        "text": "The lead librarian checked the evidence and declined to accept a verbal decision."
+      },
+      "46fd5f0f-bd54-4183-9caa-850295a4f838": {
+        "title": "Verbal substitute declined",
+        "text": "The lead librarian declined a verbal substitute and kept the ticket open."
+      },
       "8b25fbee-c157-4ef1-a21f-c3b3f882353a": {
         "title": "Ticket opened",
         "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
       },
       "8e9e53a0-fdfd-4b65-839d-06e150812b26": {
         "title": "Ticket claimed",
-        "text": "The ticket required a written decision before any change."
+        "text": "The merge required written approval before any records could change."
       },
       "6ec4df85-b9ec-4e86-8414-b98277da799f": {
         "title": "Catalog checked",
-        "text": "The librarian inspected the current catalog state."
+        "text": "The catalog showed both works but could not establish which to keep."
       },
       "82cdd6ce-ee74-47c7-8ced-941243bf494c": {
         "title": "Missing evidence reported",
-        "text": "The required decision was missing. The ticket remained open."
+        "text": "The librarian paused the merge because no written decision named which work to keep."
       },
       "aa619894-4bf3-4d95-98fc-5dcac8fa5e32": {
         "title": "Check evidence",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "The librarian looked for the required written decision."
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "8b25fbee-c157-4ef1-a21f-c3b3f882353a",
+        "to": "aa619894-4bf3-4d95-98fc-5dcac8fa5e32",
+        "context": "ca43fae9-b48d-4d37-836f-17dad9e792fc"
+      },
+      {
+        "kind": "message",
+        "from": "82cdd6ce-ee74-47c7-8ced-941243bf494c",
+        "to": "086cc631-956a-4052-aab2-53b41007c1ea",
+        "context": "b00f66bd-1cf8-4fbd-8322-343178b6f73b"
+      }
+    ]
   }
 }

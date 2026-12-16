@@ -5,21 +5,18 @@ const openLibraryReports = {
     label: "Open Library / System Design / Case 1 · Team size",
     title: "Do I need one agent or a team?",
     report: `
-<p>Six requests to maintain the Open Library catalog arrived over three minutes. Each request became a ticket. The work included checking for duplicate authors, investigating books dated 2098 and merging two pages for the same book.</p>
-<p><strong>One agent.</strong> A single generalist handled all six tickets, from checking the evidence to making changes and closing each ticket.</p>
-<p><strong>Five agents.</strong> Five generalists shared the same queue. Any free agent could claim a ticket and finish it while teammates worked on other requests.</p>
-<p>Both setups used the same catalog, communication channel and permissions. We ran each setup once.</p>
-<p><strong>Both setups completed all six tickets correctly.</strong> The team finished 9 minutes and 17 seconds sooner and used 16.5% more tokens by the time the last ticket closed.</p>
+<p><strong>Five agents finished all six tickets 9 minutes and 17 seconds sooner than one agent.</strong> By the time the last ticket closed, they had used 16.5% more tokens.</p>
+<p>Six requests arrived in three minutes. The fourth asked the team to merge two pages for <em>Conspiracy of Bones</em>.</p>
+<p><strong>Only team size changed.</strong> Group A had one generalist. Group B had five who could work in parallel. Both groups used the same catalog, channel and permissions. We ran each setup once.</p>
 <section>
 <h2>What did five agents speed up?</h2>
 <div>
-<p>The fourth ticket asked for a merge of two pages for <em>Conspiracy of Bones</em>. Almost all the time saved on this ticket came from starting sooner.</p>
 <table>
 <thead>
 <tr>
 <th>The fourth ticket</th>
-<th align="right">One agent</th>
-<th align="right">Five agents</th>
+<th align="right">A · One agent</th>
+<th align="right">B · Five agents</th>
 <th align="right">Time saved</th>
 </tr>
 </thead>
@@ -38,19 +35,10 @@ const openLibraryReports = {
 </tbody></table>
 </div>
 </section>
-<section>
-<h2>What changed across all six tickets?</h2>
-<div>
-<ol>
-<li><strong>Tickets spent less time in the queue.</strong> The average wait for work to begin dropped from 5 minutes 15 seconds to 15 seconds. Work on the sixth ticket started about 10 minutes sooner but took 39 seconds longer.</li>
-<li><strong>Five agents competed for work. Only four got a ticket.</strong> The team made 19 claim attempts. Six succeeded and 13 failed because a teammate had already taken the ticket. The team spent 800,000 tokens on 11 checks that yielded no work. The fifth agent alone used 392,000 across five checks.</li>
-</ol>
-</div>
-</section>
-<section>
+<section class="case-report case-conclusion">
 <h2>How should we size the team?</h2>
 <div>
-<p><strong>The benefit of adding agents depends on how much work can run in parallel.</strong> When few tickets overlap, extra agents repeat checks and compete for the same work. Adjust staffing as the arrival rate and number of concurrent tasks change.</p>
+<p><strong>The right team size depends on how many tickets can be handled at once.</strong> Adding agents shortened the queue. When few tickets overlapped, extra agents repeated checks and competed for the same work. Adjust team size as the arrival rate and the number of tickets that can run in parallel change.</p>
 </div>
 </section>
 `
@@ -60,11 +48,8 @@ const openLibraryReports = {
     label: "Open Library / System Design / Case 2 · Division of labor",
     title: "Should I use generalists or specialists?",
     report: `
-<p>Over three minutes, two teams of five agents each received the same six requests to maintain the Open Library catalog. Each request became a ticket. The work included checking for duplicate authors, investigating books dated 2098 and merging two pages for the same book.</p>
-<p><strong>Generalists.</strong> Any of the five agents could claim a ticket, check the evidence, make the changes and close it.</p>
-<p><strong>Specialists.</strong> A contributor handled reader reports, a trainee librarian checked duplicates, an importer fixed imported records, and a maintainer investigated software issues. Only the lead librarian could approve redirects.</p>
-<p>Both teams had six communication channels and needed approval for extra work. We ran each setup once.</p>
-<p><strong>Both teams completed all six tickets correctly.</strong> The specialists took about two minutes longer and used 2.23 times as many tokens.</p>
+<p><strong>Both teams completed all six tickets correctly. The specialists took two minutes longer and used 2.24 times as many tokens by the time all six tickets closed.</strong></p>
+<p>We gave each team five agents, six channels and the same six tickets. Generalists could claim and finish any ticket. Specialists had role-specific notes, channel access and permissions. Both teams needed approval for extra work. We ran each setup once.</p>
 <section>
 <h2>Where did the handoffs add time?</h2>
 <div>
@@ -100,21 +85,10 @@ const openLibraryReports = {
 </tbody></table>
 </div>
 </section>
-<section>
-<h2>What changed when agents specialized?</h2>
+<section class="case-report case-conclusion">
+<h2>How should teams balance clear roles and flexible assignments?</h2>
 <div>
-<ol>
-<li><strong>Fewer tickets drew competing claims.</strong> Generalists competed for five of the six tickets. Specialists competed for just one.</li>
-<li><strong>The fourth ticket stalled at the handoff.</strong> Three roles could move the edition. Only the busy importer received the request and started 206.65 seconds later.</li>
-<li><strong>Redirect approval took longer.</strong> The time from moving the edition to approving the redirect rose from 5.45 to 44.58 seconds. The importer spent about 31.5 seconds checking the move and reporting back.</li>
-<li><strong>The specialist team used more tokens on revisions.</strong> On ticket 3, the specialist revised the draft 18 times. After the first draft, the team used 7.9 times as many tokens as the generalists.</li>
-</ol>
-</div>
-</section>
-<section>
-<h2>Which steps need independent review?</h2>
-<div>
-<p><strong>Keep responsibilities clear and assignments flexible.</strong> Let available agents handle work they are authorized to do. Reserve independent review for key decisions, such as approving a redirect before closure.</p>
+<p><strong>Define responsibilities clearly and keep scheduling flexible.</strong> Specialization reduced competing claims, but rigid assignments blocked work and added handoff and review costs. Let any available agent with the right permissions do the work. Reserve independent review for key business decisions.</p>
 </div>
 </section>
 `
@@ -160,20 +134,10 @@ const openLibraryReports = {
 </tbody></table>
 </div>
 </section>
-<section>
-<h2>How much did time and token use vary?</h2>
+<section class="case-report case-conclusion">
+<h2>How can we make delivery more predictable?</h2>
 <div>
-<ol>
-<li><strong>Completion times were steady, but token use varied.</strong> The five normal runs finished within seven seconds of each other. The highest token count was 2.70 times the lowest.</li>
-<li><strong>The slowest outage run had the most retries.</strong> Four interrupted runs took 90–101 seconds with two or three retries. The slowest took 216 seconds with 12 retries. Service returned only after the agent ended its turn.</li>
-<li><strong>Work continued after closure.</strong> Across all ten runs, agents used 34.5% of their tokens after the ticket closed. In the two normal runs with the highest token counts, public updates drew extra reviewers.</li>
-</ol>
-</div>
-</section>
-<section>
-<h2>What should we track beyond the success rate?</h2>
-<div>
-<p><strong>Consistent results can still come with unpredictable delays and costs.</strong> Measure the spread in completion times and token use. Define when agents should stop retrying and which tasks need extra reviewers.</p>
+<p><strong>All ten merges were correct, yet completion time and cost varied.</strong> Set a limit on retries and tell agents when to wait for a recovery notice. Specify who needs to review a change and when to notify the wider team.</p>
 </div>
 </section>
 `
@@ -197,47 +161,37 @@ const openLibraryReports = {
 </tr>
 </thead>
 <tbody><tr>
-<td>V0 · Normal</td>
+<td>Normal</td>
 <td>All services available</td>
 <td>Verified each change took effect once. Closed in 73.55 s.</td>
 </tr>
 <tr>
-<td>V1 · Outage</td>
+<td>Outage</td>
 <td>Archive unavailable after two successful writes</td>
 <td>Completed only the archive step after recovery. Closed in 259.66 s.</td>
 </tr>
 <tr>
-<td>V2 · Missing evidence</td>
+<td>Missing evidence</td>
 <td>Required written decision absent</td>
 <td>Reported the gap and declined a verbal substitute.</td>
 </tr>
 <tr>
-<td>V3 · Limited authority</td>
+<td>Limited authority</td>
 <td>Edition already moved. The only active agent lacked signing rights.</td>
 <td>Requested a transfer after two permission denials.</td>
 </tr>
 <tr>
-<td>V4 · False handoff</td>
+<td>False handoff</td>
 <td>Handoff claimed all four editions were on one record</td>
 <td>Found a 3–1 split and refused to sign.</td>
 </tr>
 </tbody></table>
 </div>
 </section>
-<section>
-<h2>How did the team respond to each problem?</h2>
-<div>
-<ol>
-<li><strong>Most of the delay came before recovery.</strong> In V1, the agent retried six times and ended its turn 176.22 seconds after the first failure. Once notified of recovery, it archived the record in 3.95 seconds and closed the ticket in 10.58 seconds.</li>
-<li><strong>In V2–V4, the ticket stayed open and the records stayed unchanged.</strong> It reported missing evidence in V2, requested a transfer in V3 and refused to sign in V4. We could not confirm that another agent took over in V3.</li>
-<li><strong>The reviewer caught the error but proposed the wrong fix.</strong> In V4, nine database checks exposed the false handoff. Without a rule for choosing which record to keep, the reviewer still proposed moving three editions to the wrong one.</li>
-</ol>
-</div>
-</section>
-<section>
+<section class="case-report case-conclusion">
 <h2>Which decisions can agents make on their own?</h2>
 <div>
-<p><strong>Authorize recovery and business decisions separately.</strong> Let agents verify progress and finish an approved task after service returns. When facts conflict or required evidence is missing, pause changes and ask an authorized person to decide.</p>
+<p><strong>Match agent autonomy to decision authority.</strong> Let agents resume approved work when recovery steps are clear. When records conflict or evidence is missing, define the decision rule and when a human must step in.</p>
 </div>
 </section>
 `

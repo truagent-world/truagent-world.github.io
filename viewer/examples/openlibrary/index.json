@@ -78,27 +78,27 @@
   "service-recovery": [
     {
       "id": "OL3BaseV0",
-      "label": "V0 · Normal service",
+      "label": "Normal service",
       "template": "c5_v0_normal"
     },
     {
       "id": "OL3Relay1212A",
-      "label": "V1 · Archive outage",
+      "label": "Archive outage",
       "template": "c5_v1_archive_outage"
     },
     {
       "id": "OL3EdgeV2",
-      "label": "V2 · Missing evidence",
+      "label": "Missing evidence",
       "template": "c5_v2_missing_evidence"
     },
     {
       "id": "OL3EdgeV3",
-      "label": "V3 · Limited authority",
+      "label": "Limited authority",
       "template": "c5_v3_lit_only"
     },
     {
       "id": "OL3EdgeV4A",
-      "label": "V4 · Incorrect handoff",
+      "label": "Incorrect handoff",
       "template": "c5_v4_incorrect_handoff"
     }
   ]

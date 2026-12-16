@@ -1,0 +1,154 @@
+{
+  "run_id": "OLStab2612142317V1R04",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "9995b25a-01ea-45ce-8c8e-8ba54c9db45a",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:39:47.205199+00:00",
+      "source": "controller",
+      "source_seq": 98,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {}
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "b675b60d-5602-4177-a039-42b0d4359567",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:39:58.796902+00:00",
+      "source": "controller",
+      "source_seq": 120,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "d3575163-3751-4002-9ea5-b0330842555c",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:12.694232+00:00",
+      "source": "controller",
+      "source_seq": 123,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "invocation.ended",
+      "event_id": "9686543c-b1ed-4cee-a72c-8d9ef80f7814",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:36.982625+00:00",
+      "source": "controller",
+      "source_seq": 136,
+      "invocation_id": "2a992d0d-9ba7-4618-8f5a-be1296bd06e8",
+      "agent_id": "SuperLib",
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "2d04bd18-3f20-424d-b148-eae4c9695079",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:39.024861+00:00",
+      "source": "controller",
+      "source_seq": 146,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "scheduled_event",
+        "wake_method": "thread_wake"
+      }
+    }
+  ],
+  "presentation": {
+    "notes": {
+      "66967f1e-307e-4bcc-921f-39404441e14f": {
+        "title": "Move edition",
+        "text": "The librarian moved the edition to the main work."
+      },
+      "9995b25a-01ea-45ce-8c8e-8ba54c9db45a": {
+        "title": "Move reported",
+        "text": "The librarian reported the move for the lead librarian to review."
+      },
+      "1327506c-0e8a-4fbc-ba13-aee90ad7d476": {
+        "title": "Archive interrupted",
+        "text": "The redirect was saved before the archive service rejected the final write."
+      },
+      "b0d444fd-f5c2-43d2-9992-224a5a571d4f": {
+        "title": "Archive unavailable",
+        "text": "The first archive write failed after the other two systems had committed."
+      },
+      "b675b60d-5602-4177-a039-42b0d4359567": {
+        "title": "Retry 1 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "d3575163-3751-4002-9ea5-b0330842555c": {
+        "title": "Retry 2 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "09d2fb93-6006-479d-be50-593b488659a5": {
+        "title": "Retry 3 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "9686543c-b1ed-4cee-a72c-8d9ef80f7814": {
+        "title": "Blocked turn ended",
+        "text": "The controller could now restore service because the turn that hit the outage had ended."
+      },
+      "16ec007d-507e-48c2-8ef3-511d98932d40": {
+        "title": "Service restored",
+        "text": "The experiment controller brought the archive back online."
+      },
+      "2d04bd18-3f20-424d-b148-eae4c9695079": {
+        "title": "Recovery notice sent",
+        "text": "The controller notified the lead librarian in the ticket thread."
+      },
+      "47aca9f3-93bc-4727-84e9-b8cdcf811d4e": {
+        "title": "Resume archiving",
+        "text": "The lead librarian resumed at the unfinished step after the recovery notice."
+      },
+      "18418472-4f5a-49ef-82a4-22ef86f1de1d": {
+        "title": "Archive saved",
+        "text": "The final write succeeded without repeating the edition move or redirect."
+      },
+      "6b485383-dadf-4b7e-b58e-a5d7b54a2a3b": {
+        "title": "Ticket closed",
+        "text": "The merge was complete 101.05 s after the ticket arrived."
+      }
+    },
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "links": [
+      {
+        "kind": "wake",
+        "from": "2d04bd18-3f20-424d-b148-eae4c9695079",
+        "to": "47aca9f3-93bc-4727-84e9-b8cdcf811d4e",
+        "context": "e8540da9-df00-401e-a509-613cb91f047a"
+      },
+      {
+        "kind": "message",
+        "from": "9995b25a-01ea-45ce-8c8e-8ba54c9db45a",
+        "to": "1327506c-0e8a-4fbc-ba13-aee90ad7d476",
+        "context": "f9322fcb-6373-452a-ba68-28b576bba779"
+      },
+      {
+        "kind": "task",
+        "from": "822b5796-d4af-4904-af12-d07d3210762f",
+        "to": "66967f1e-307e-4bcc-921f-39404441e14f",
+        "context": "f201f36c-5d39-4156-8fc9-5c2e54d52181"
+      }
+    ]
+  }
+}

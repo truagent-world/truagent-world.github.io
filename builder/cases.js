@@ -129,12 +129,15 @@ function showReport(html) {
   const content = get('case-content');
   content.classList.add('case-report');
   content.innerHTML = html;
+  const conclusion = content.querySelector('.case-conclusion');
+  if (conclusion) get('case-trace').after(conclusion);
   for (const table of content.querySelectorAll('table')) {
     const headers = table.tHead.rows[0].cells;
     for (const row of table.tBodies[0].rows) {
       for (const cell of row.cells) cell.dataset.column = headers[cell.cellIndex].textContent;
     }
   }
+  return conclusion;
 }
 
 function showExample(example) {
@@ -164,20 +167,44 @@ if (!Object.hasOwn(cases, id)) {
   document.title = example.title + ' · TruAgent';
   get('scenario-name').textContent = example.label || example.scenario;
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
-  get('scenario-name').hidden = systemDesign;
-  get('example').classList.toggle('system-design', systemDesign);
+  get('scenario-name').hidden = !!example.report;
+  get('example').classList.toggle('system-design', !!example.report);
   get('case-title').textContent = example.title;
   if (example.report) {
-    showReport(example.report);
-    const link = get('case-template');
-    link.href = 'quick-start.html?study=' + encodeURIComponent(id);
-    link.hidden = false;
+    get('case-quick-start').remove();
+    const conclusion = showReport(example.report);
+    const content = get('case-content');
+    const replay = document.createElement('iframe');
+    replay.title = example.title;
+    replay.src = 'replay.html?id=' + id;
+    const requested = new URLSearchParams(location.search).get('trace');
+    if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
+    replay.style.cssText = 'display:block;width:100%;height:660px;border:0;margin-top:24px';
+    const details = document.createElement('details');
+    details.className = 'experiment-report';
+    const summary = document.createElement('summary');
+    summary.textContent = systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
+    content.before(replay);
+    (conclusion || get('case-trace')).after(details);
+    get('trace-link').closest('.actions').remove();
+    details.append(summary, content);
+    replay.addEventListener('load', () => {
+      const main = replay.contentDocument?.querySelector('main');
+      if (!main) return;
+      if (!systemDesign) {
+        const active = new URL(replay.contentWindow.location.href).searchParams.get('trace');
+        if (active && /^[a-zA-Z0-9_]+$/.test(active)) document.dispatchEvent(new CustomEvent('replay-run', {detail:active}));
+      }
+      new ResizeObserver(() => {
+        replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
+      }).observe(main);
+    });
     const trace = get('case-trace');
     trace.dataset.study = id;
     trace.hidden = false;
-    get('trace-heading').textContent = systemDesign ? 'Trace' : 'Recorded trace';
+    get('trace-heading').textContent = 'Trace';
     get('trace-hint').textContent = systemDesign
-      ? 'Ticket 4 · Merging the duplicate pages for Conspiracy of Bones. Time starts when the ticket arrived.'
+      ? 'All six tickets share one clock from the start of the run.'
       : 'Selected events from the original run. Time starts when the merge ticket arrived. Select an event to inspect it.';
   } else {
     showExample(example);

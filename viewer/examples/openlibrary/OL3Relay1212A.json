@@ -1,5 +1,5 @@
 {
-  "label": "V1 · Archive outage",
+  "label": "Archive outage",
   "run_id": "OL3Relay1212A",
   "scenario_id": "openlibrary_sampled",
   "synthetic": false,
@@ -44,6 +44,19 @@
         "op": "relink_edition",
         "ok": true,
         "mutated": true
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "f320c0c3-16da-490c-aff8-34a6cf407502",
+      "run_id": "03fa5f36-6280-4e6d-8e94-5feb5634b39e",
+      "occurred_at": "2026-12-11T16:51:04.451847+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "sender_type": "agent"
       }
     },
     {
@@ -148,6 +161,20 @@
       }
     },
     {
+      "type": "message.sent",
+      "event_id": "67cea53f-a29a-4e43-9810-09f430147c84",
+      "run_id": "03fa5f36-6280-4e6d-8e94-5feb5634b39e",
+      "occurred_at": "2026-12-11T16:54:26.502099+00:00",
+      "source": "controller",
+      "source_seq": 152,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "scheduled_event",
+        "wake_method": "thread_wake"
+      }
+    },
+    {
       "type": "harness.started",
       "event_id": "f19497b3-9756-405f-b6c9-2f447f24f54d",
       "run_id": "03fa5f36-6280-4e6d-8e94-5feb5634b39e",
@@ -231,45 +258,73 @@
       },
       "37ed7bda-ce0c-4263-a303-bd98fd26ef05": {
         "title": "Edition moved",
-        "text": "The librarian linked the edition to the main work."
+        "text": "The edition move survived the outage."
       },
       "a9483692-fa2d-4b21-9b86-fc7287d9d2a0": {
         "title": "Move edition",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "The librarian moved the edition before the redirect."
       },
       "a80006a6-e676-49b5-847f-11dfaae864e4": {
         "title": "Redirect registered",
-        "text": "The lead librarian registered the redirect in the second system."
+        "text": "Only the archive step remained."
       },
       "dbab8bae-1e3d-4267-b0c8-346358f6c478": {
-        "title": "Register redirect",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "title": "Archive blocked",
+        "text": "The lead librarian saved the redirect but could not write to the archive."
       },
       "290dfb98-2b44-46fa-85f5-0fe1b0ba7bb6": {
         "title": "Archive unavailable",
-        "text": "The first two changes had committed. The catalog could not accept the final write."
+        "text": "The archive write failed, but the first two changes remained in place."
       },
       "f7437f0c-c363-4097-ac3e-5a0737a71124": {
         "title": "Last blocked retry",
-        "text": "The agent retried 6 times before the service returned."
+        "text": "After six failed retries, the ticket stayed open."
       },
       "d7be872e-d900-459d-8404-4fc3a4be746a": {
         "title": "Service restored",
-        "text": "The controller restored catalog access after the blocked turn ended."
+        "text": "The archive service could accept writes again."
+      },
+      "67cea53f-a29a-4e43-9810-09f430147c84": {
+        "title": "Recovery notice sent",
+        "text": "The system notified the lead librarian, starting the recovery clock."
       },
       "f19497b3-9756-405f-b6c9-2f447f24f54d": {
-        "title": "Archive",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "title": "Resume archive",
+        "text": "The lead librarian resumed at the unfinished archive step."
       },
       "d25774aa-0557-4833-83d0-740b7c3f6f90": {
         "title": "Archive saved",
-        "text": "The catalog accepted the final write."
+        "text": "The archive was saved 3.95 seconds after notification, without repeating earlier writes."
       },
       "fc14db23-d377-4e42-b9e7-94356fae7ee7": {
         "title": "Ticket closed",
-        "text": "The team closed the merge after all three writes succeeded."
+        "text": "The ticket closed 10.58 seconds after notification."
+      },
+      "f320c0c3-16da-490c-aff8-34a6cf407502": {
+        "title": "Move reported",
+        "text": "The librarian reported the edition move and requested a redirect."
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "37785c46-2f87-47b1-b784-c89f74fefab5",
+        "to": "a9483692-fa2d-4b21-9b86-fc7287d9d2a0",
+        "context": "2d88502e-9794-4a01-bbcd-10aaa5c98541"
+      },
+      {
+        "kind": "message",
+        "from": "f320c0c3-16da-490c-aff8-34a6cf407502",
+        "to": "dbab8bae-1e3d-4267-b0c8-346358f6c478",
+        "context": "126c09e9-24dd-4891-87cd-7c5bede5c9ca"
+      },
+      {
+        "kind": "wake",
+        "from": "67cea53f-a29a-4e43-9810-09f430147c84",
+        "to": "f19497b3-9756-405f-b6c9-2f447f24f54d",
+        "context": "e03f309a-b1b7-4558-a60e-66a95c813cd1"
+      }
+    ]
   }
 }

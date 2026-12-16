@@ -1,0 +1,97 @@
+[
+  {
+    "label": "Queue time",
+    "title": "Five agents saved time in the queue.",
+    "detail": "Across six tickets, the average wait for the first catalog check fell from 315.81 s to 14.83 s. Ticket 6 waited 599.82 s less, then took 38.34 s longer to finish.",
+    "focusTicket": 6,
+    "evidence": {
+      "OLP251f14cf0e08425d_1": [
+        "6f05762f-bf8d-4379-8015-78958796ee14",
+        "e8bb9c64-8da3-4c3a-817a-c54ecf6abd8b",
+        "cdf8be18-40fa-4b0c-8c42-a4b874717db4",
+        "b2f046c7-b672-4c98-8084-03d246835c03",
+        "b0c01fdf-a161-4b9c-b534-99c87028e3c0",
+        "8005cd50-bcc8-468f-8dfc-38d4d97f7422",
+        "a0db2f34-f54c-4a7b-8d01-4de9d5314795",
+        "4311f2e3-69bc-46c4-a39f-222de9155640",
+        "e526d4bb-484e-4580-adef-c9503e4acd63",
+        "f33ed6cd-3168-4eda-8bbd-7a88f7ee7b30",
+        "8b893b84-7b2e-41cf-af57-f636e5bb786b",
+        "f9ee9948-267b-4271-a0b8-616d1260e042",
+        "dfb68389-1f42-4f7c-96d8-60ab66538532",
+        "f5c89bcb-7033-40ea-8e43-7fee2e755f1c",
+        "0cb9055d-6d46-4e9e-a2d8-1facc5345eb2",
+        "2a2ae7d1-7df5-4756-b3d2-3f8a483196a0",
+        "0f813857-aaa4-4e28-b2f8-ea2d4decb5d4",
+        "fe7bfd43-3e18-477d-a627-7b4d6b0c717e"
+      ],
+      "OLP58f6bb5f832d4e1e_1": [
+        "b455dabe-657d-4324-bc6f-abe67b2d3c7d",
+        "66a370ca-726f-458f-a829-7cca7246b8a9",
+        "2902d0da-c2b6-48b1-b299-760baa207662",
+        "f42951a8-9e87-4149-aa10-7b89b3797ba6",
+        "03264f16-eecb-4527-ab4d-19946c5bffd2",
+        "a97851fd-2e58-42ac-ab18-b6b4833acb73",
+        "d17c5535-6d30-419f-b90b-af5b7b7e6b17",
+        "9fa66986-ca1b-4c2e-a3b7-f7dbf22f5208",
+        "59b9c198-683a-4d6c-b888-b26e6f4784e8",
+        "f67e921f-1e2d-42df-b0e6-4c988249ce2b",
+        "d7f9526e-675e-461e-b1d3-a4c0dbd816cb",
+        "e260f197-62ab-4686-8526-470aeb386b2c",
+        "00a0ca9d-99ac-4f60-930e-2f88fac283f7",
+        "be0c742f-60ec-43e6-9ba0-2cb9dc7d001e",
+        "16582077-15b4-4db8-b1c7-c5d18db93066",
+        "012528ff-9c7b-49c3-8c56-6b72bf292647",
+        "a5395186-b216-4f03-812f-37a33f4f305b",
+        "fc16a640-1e0d-443d-8e06-88a234df8965"
+      ]
+    }
+  },
+  {
+    "label": "Competing claims",
+    "title": "Five agents competed for tickets. Only four got one.",
+    "detail": "Of 19 attempts, 6 succeeded and 13 lost to a teammate. The team spent 800,000 tokens on 11 queue checks that led to no work. That includes 392,000 tokens for the five checks by Generalist 5, who never claimed a ticket.",
+    "evidence": {
+      "OLP251f14cf0e08425d_1": [
+        "5f29a7f0-84c8-4c84-b69d-f4cfce8e91eb",
+        "b8f96989-a0dd-40df-95ce-3937c99f434e",
+        "721eee86-5547-4e62-9764-362592f5645f",
+        "0bb31d97-78d7-4230-bef4-bd90f5aa7772",
+        "8668a62f-56b6-4380-bedd-140ed3c23973",
+        "26209ec3-f418-4756-8378-cf954b081026"
+      ],
+      "OLP58f6bb5f832d4e1e_1": [
+        "7b66e787-0a08-43f2-9fc4-af5af4a18659",
+        "8d754212-9d29-47c5-812a-f5757edabc7b",
+        "6ad3ce6a-08d8-4d03-84ae-574d4a3ee30c",
+        "649a7f3c-6cd0-488d-8bd2-61ff3f72bb5f",
+        "f30e0359-8c88-46cf-a2a3-1f55d4fe6fc8",
+        "078f950b-ee56-4426-be94-95f15d90c027",
+        "d6582efb-5813-43fc-ae91-293397be0e48",
+        "e877d298-ce76-42f0-a0ae-251cd88f0e88",
+        "dsh:session-4299a7d2-07e3-450c-89d6-dd4c94ae1720:58",
+        "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:42",
+        "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:58",
+        "b2202d1d-b9ff-47e1-b880-96c37ebbf82b",
+        "dc2b368d-bf00-465a-8855-849de76c4544",
+        "3fc8e67b-c48f-4a83-a1e2-adce7ef2044c",
+        "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:97",
+        "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:77",
+        "26c743c2-7f1a-4b36-beaa-b97e1f41b7c5",
+        "d0bad95a-7779-4f8a-be69-91ae52212f0b",
+        "ab2b62bb-44d0-4559-bf95-d7b1b89d2ae9",
+        "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:112",
+        "dsh:session-d7dc58de-3136-4868-8c3a-897cf268bec7:73",
+        "2ce3d727-b575-48dc-bf13-49ad5cad26c4",
+        "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:131",
+        "ea438f44-b46f-4ec2-bd6e-99e0a7eb0de1",
+        "dsh:session-f7e331b5-0720-4112-8e9a-0e7a3dde2c03:69",
+        "795c464e-a163-47f1-a10e-c83ac7b4a6d0",
+        "122c9cfa-20e8-428f-93be-d418760ee0bc",
+        "83951b6b-c3bc-408a-b4a9-09aa34c09195",
+        "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:167",
+        "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:182"
+      ]
+    }
+  }
+]

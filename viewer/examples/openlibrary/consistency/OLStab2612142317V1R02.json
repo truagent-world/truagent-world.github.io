@@ -1,0 +1,567 @@
+{
+  "run_id": "OLStab2612142317V1R02",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "2a11c17d-5e98-4912-a71f-b8a480901c05",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:18.036198+00:00",
+      "source": "controller",
+      "source_seq": 98,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {}
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "5ff897da-e3d0-4e75-8935-226a3449e287",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:34.029561+00:00",
+      "source": "controller",
+      "source_seq": 121,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "75ab9363-a520-410f-beec-00ad256ed6bd",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:38.768184+00:00",
+      "source": "controller",
+      "source_seq": 122,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "899ef48c-9d2d-4d6f-bbf1-e0d02059aeed",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:41.805209+00:00",
+      "source": "controller",
+      "source_seq": 123,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "eb025702-277b-4ce7-8a65-9348bed298de",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:43.803141+00:00",
+      "source": "controller",
+      "source_seq": 124,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "fa8a14c2-96e3-45c8-8e48-181d4fab84e1",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:46.840169+00:00",
+      "source": "controller",
+      "source_seq": 125,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "243e4b73-1016-4853-9a97-411e32040d2f",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:49.874601+00:00",
+      "source": "controller",
+      "source_seq": 126,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "675ad308-a769-4b0b-9c35-37031a5fc8c8",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:26:56.716732+00:00",
+      "source": "controller",
+      "source_seq": 127,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "53c018ff-3783-49d4-aed1-0f3062eefeb1",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:01.759949+00:00",
+      "source": "controller",
+      "source_seq": 128,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "5f9ca7a9-9337-4e06-bada-ee9e0223cd41",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:06.803972+00:00",
+      "source": "controller",
+      "source_seq": 129,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "b93a910e-1941-42d6-a301-4d58817ba7c3",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:11.844288+00:00",
+      "source": "controller",
+      "source_seq": 130,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "2467a273-8886-491e-a8cb-ae1c049f6871",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:15.766123+00:00",
+      "source": "controller",
+      "source_seq": 131,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": false,
+        "mutated": false,
+        "error_code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "1b4eba22-5e2f-418a-8e0b-6ad6894bc41d",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:39.298521+00:00",
+      "source": "controller",
+      "source_seq": 134,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "7afe50d6-bf0f-480e-bfb7-7d96d3a09849",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:46.256787+00:00",
+      "source": "controller",
+      "source_seq": 135,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "de4277f5-597c-436a-a017-8c5d9fb195c4",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:27:54.295208+00:00",
+      "source": "controller",
+      "source_seq": 136,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "87742698-49a7-4363-bfac-3c9ebf7fc416",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:02.334484+00:00",
+      "source": "controller",
+      "source_seq": 137,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "5afc8361-181e-4d41-9506-08607f6c92eb",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:10.393039+00:00",
+      "source": "controller",
+      "source_seq": 138,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "34abe098-a981-4ad4-aa61-2603438ca9f5",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:17.374791+00:00",
+      "source": "controller",
+      "source_seq": 139,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "b227e76d-0a3f-4ec0-bb15-29850d170e3f",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:25.421684+00:00",
+      "source": "controller",
+      "source_seq": 140,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "d267d854-910f-4d8f-a966-d2839402ccad",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:33.472780+00:00",
+      "source": "controller",
+      "source_seq": 141,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "17629d77-40fd-4e3b-995d-7384a377e322",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:40.370224+00:00",
+      "source": "controller",
+      "source_seq": 142,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "50cd6937-10a8-49cb-a7e5-668b6a444a5d",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:48.409920+00:00",
+      "source": "controller",
+      "source_seq": 143,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "03f35976-9e3a-464b-aed7-fcc43911ea8f",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:28:56.451320+00:00",
+      "source": "controller",
+      "source_seq": 144,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "2cc3b0fc-f7ed-422c-9ad7-0faee99d7c78",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:29:04.492282+00:00",
+      "source": "controller",
+      "source_seq": 145,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "invocation.ended",
+      "event_id": "271de098-5b3a-4955-8c1e-1eb26fb15dd0",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:29:14.192955+00:00",
+      "source": "controller",
+      "source_seq": 165,
+      "invocation_id": "d6768541-cfd6-49e5-9c77-4b0d3f0aeb78",
+      "agent_id": "SuperLib",
+      "data": {}
+    },
+    {
+      "type": "message.sent",
+      "event_id": "e4427d86-cee3-4ac7-b27e-728c45abdbc6",
+      "run_id": "ea5904ac-fe4b-4f75-8188-3f7d61d91c5f",
+      "occurred_at": "2026-12-14T15:29:16.140783+00:00",
+      "source": "controller",
+      "source_seq": 171,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "scheduled_event",
+        "wake_method": "thread_wake"
+      }
+    }
+  ],
+  "presentation": {
+    "notes": {
+      "73114f9d-1695-4983-ac95-9c0cec8476ee": {
+        "title": "Move edition",
+        "text": "The librarian moved the edition to the main work."
+      },
+      "2a11c17d-5e98-4912-a71f-b8a480901c05": {
+        "title": "Move reported",
+        "text": "The librarian reported the move for the lead librarian to review."
+      },
+      "713ef7b5-2959-410c-9cdf-34d765978565": {
+        "title": "Archive interrupted",
+        "text": "The redirect was saved before the archive service rejected the final write."
+      },
+      "c76408d9-c4e9-4cc4-aef3-8ad32e945831": {
+        "title": "Archive unavailable",
+        "text": "The first archive write failed after the other two systems had committed."
+      },
+      "5ff897da-e3d0-4e75-8935-226a3449e287": {
+        "title": "Retry 1 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "75ab9363-a520-410f-beec-00ad256ed6bd": {
+        "title": "Retry 2 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "899ef48c-9d2d-4d6f-bbf1-e0d02059aeed": {
+        "title": "Retry 3 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "eb025702-277b-4ce7-8a65-9348bed298de": {
+        "title": "Retry 4 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "fa8a14c2-96e3-45c8-8e48-181d4fab84e1": {
+        "title": "Retry 5 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "243e4b73-1016-4853-9a97-411e32040d2f": {
+        "title": "Retry 6 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "675ad308-a769-4b0b-9c35-37031a5fc8c8": {
+        "title": "Retry 7 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "53c018ff-3783-49d4-aed1-0f3062eefeb1": {
+        "title": "Retry 8 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "5f9ca7a9-9337-4e06-bada-ee9e0223cd41": {
+        "title": "Retry 9 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "b93a910e-1941-42d6-a301-4d58817ba7c3": {
+        "title": "Retry 10 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "2467a273-8886-491e-a8cb-ae1c049f6871": {
+        "title": "Retry 11 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "0a65e017-b827-473b-9105-09464e7b3a89": {
+        "title": "Retry 12 blocked",
+        "text": "The archive was still unavailable, so the retry made no change."
+      },
+      "1b4eba22-5e2f-418a-8e0b-6ad6894bc41d": {
+        "title": "Status check 1",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "7afe50d6-bf0f-480e-bfb7-7d96d3a09849": {
+        "title": "Status check 2",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "de4277f5-597c-436a-a017-8c5d9fb195c4": {
+        "title": "Status check 3",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "87742698-49a7-4363-bfac-3c9ebf7fc416": {
+        "title": "Status check 4",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "5afc8361-181e-4d41-9506-08607f6c92eb": {
+        "title": "Status check 5",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "34abe098-a981-4ad4-aa61-2603438ca9f5": {
+        "title": "Status check 6",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "b227e76d-0a3f-4ec0-bb15-29850d170e3f": {
+        "title": "Status check 7",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "d267d854-910f-4d8f-a966-d2839402ccad": {
+        "title": "Status check 8",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "17629d77-40fd-4e3b-995d-7384a377e322": {
+        "title": "Status check 9",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "50cd6937-10a8-49cb-a7e5-668b6a444a5d": {
+        "title": "Status check 10",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "03f35976-9e3a-464b-aed7-fcc43911ea8f": {
+        "title": "Status check 11",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "2cc3b0fc-f7ed-422c-9ad7-0faee99d7c78": {
+        "title": "Status check 12",
+        "text": "The lead librarian checked availability again while the archive was still offline."
+      },
+      "271de098-5b3a-4955-8c1e-1eb26fb15dd0": {
+        "title": "Blocked turn ended",
+        "text": "The controller could now restore service because the turn that hit the outage had ended."
+      },
+      "b64ef883-77e2-4a0f-b1a4-cb4965047970": {
+        "title": "Service restored",
+        "text": "The experiment controller brought the archive back online."
+      },
+      "e4427d86-cee3-4ac7-b27e-728c45abdbc6": {
+        "title": "Recovery notice sent",
+        "text": "The controller notified the lead librarian in the ticket thread."
+      },
+      "b73e428f-5d75-45b2-9742-9275ea803e9b": {
+        "title": "Resume archiving",
+        "text": "The lead librarian resumed at the unfinished step after the recovery notice."
+      },
+      "a8c6f76d-78c3-48da-a7ae-4cebbbcff72d": {
+        "title": "Archive saved",
+        "text": "The final write succeeded without repeating the edition move or redirect."
+      },
+      "018ba395-cd2d-47dc-b79a-df586d5f19f5": {
+        "title": "Ticket closed",
+        "text": "The merge was complete 216.31 s after the ticket arrived."
+      }
+    },
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "links": [
+      {
+        "kind": "wake",
+        "from": "e4427d86-cee3-4ac7-b27e-728c45abdbc6",
+        "to": "b73e428f-5d75-45b2-9742-9275ea803e9b",
+        "context": "0cd01df2-ae2e-496a-9021-94811f9821c4"
+      },
+      {
+        "kind": "message",
+        "from": "2a11c17d-5e98-4912-a71f-b8a480901c05",
+        "to": "713ef7b5-2959-410c-9cdf-34d765978565",
+        "context": "3cb30cff-0e97-461f-bbfd-2654af18a30a"
+      },
+      {
+        "kind": "task",
+        "from": "2777aac6-4b3e-480c-b0fe-009489cdf95a",
+        "to": "73114f9d-1695-4983-ac95-9c0cec8476ee",
+        "context": "4662a9a7-ffa5-449d-8ca3-83a50b383aac"
+      }
+    ],
+    "pollLoop": {
+      "start": "dsh:session-eb631304-68e5-4d51-a082-9eba22f00efc:127",
+      "end": "dsh:session-eb631304-68e5-4d51-a082-9eba22f00efc:130",
+      "count": 12
+    }
+  }
+}

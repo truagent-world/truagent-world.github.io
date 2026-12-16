@@ -1,0 +1,162 @@
+{
+  "label": "Five generalists",
+  "run_id": "OLP4c1d4d5752534bb0_1",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "4ace4638-895f-4394-94e2-f972c6474d71",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:57:17.030335+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "02242508-e49b-4a7c-be0a-bd4eef9b2ec4",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:57:28.321846+00:00",
+      "source": "controller",
+      "source_seq": 172,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "8e9eadea-324b-4c90-90fb-2472f1b846d7",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:57:28.378755+00:00",
+      "source": "controller",
+      "source_seq": 173,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "8ac991e3-b29e-42af-8917-d7ba92046db9",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:57:40.471690+00:00",
+      "source": "controller",
+      "source_seq": 201,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "ddbe1956-435e-4c13-8986-f50c73a26620",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:58:57.611428+00:00",
+      "source": "controller",
+      "source_seq": 383,
+      "invocation_id": null,
+      "agent_id": "Generalist_4",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "3f1d6908-c424-4a71-9759-29b68cbe21f7",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T05:59:42.555544+00:00",
+      "source": "controller",
+      "source_seq": 526,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    },
+    {
+      "type": "operation.failed",
+      "event_id": "3be09e0c-a459-495f-b0de-929e8aa0af46",
+      "run_id": "f044d968-bad8-4175-942f-302b8561de38",
+      "occurred_at": "2026-12-14T06:00:26.773098+00:00",
+      "source": "controller",
+      "source_seq": 602,
+      "invocation_id": null,
+      "agent_id": "Generalist_5",
+      "data": {
+        "op": "task_failed",
+        "action": "claim",
+        "error_type": "RegistryError"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Queue opened",
+    "agents": [
+      "Generalist_1",
+      "Generalist_4",
+      "Generalist_5"
+    ],
+    "heading": "Competing claims",
+    "summary": [
+      "Five tickets drew six unsuccessful claims."
+    ],
+    "notes": {
+      "4ace4638-895f-4394-94e2-f972c6474d71": {
+        "title": "Ticket opened",
+        "text": "The first of six catalog requests entered the queue.",
+        "ticket": 1
+      },
+      "02242508-e49b-4a7c-be0a-bd4eef9b2ec4": {
+        "title": "Claim failed",
+        "text": "Generalist 1 lost the race to claim ticket 1.",
+        "ticket": 1
+      },
+      "8e9eadea-324b-4c90-90fb-2472f1b846d7": {
+        "title": "Claim failed",
+        "text": "Generalist 4 lost the race to claim ticket 1.",
+        "ticket": 1
+      },
+      "8ac991e3-b29e-42af-8917-d7ba92046db9": {
+        "title": "Claim failed",
+        "text": "Generalist 4 lost the race to claim ticket 2.",
+        "ticket": 2
+      },
+      "ddbe1956-435e-4c13-8986-f50c73a26620": {
+        "title": "Claim failed",
+        "text": "Generalist 4 lost the race to claim ticket 4.",
+        "ticket": 4
+      },
+      "3f1d6908-c424-4a71-9759-29b68cbe21f7": {
+        "title": "Claim failed",
+        "text": "Generalist 5 lost the race to claim ticket 5.",
+        "ticket": 5
+      },
+      "3be09e0c-a459-495f-b0de-929e8aa0af46": {
+        "title": "Claim failed",
+        "text": "Generalist 5 lost the race to claim ticket 6.",
+        "ticket": 6
+      }
+    }
+  }
+}

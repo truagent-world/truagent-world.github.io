@@ -1,5 +1,5 @@
 {
-  "label": "V0 · Normal service",
+  "label": "Normal service",
   "run_id": "OL3BaseV0",
   "scenario_id": "openlibrary_sampled",
   "synthetic": false,
@@ -44,6 +44,19 @@
         "op": "relink_edition",
         "ok": true,
         "mutated": true
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "91d15751-5f44-44dc-93c9-535e53130cca",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:50.862510+00:00",
+      "source": "controller",
+      "source_seq": 111,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "sender_type": "agent"
       }
     },
     {
@@ -156,29 +169,47 @@
       },
       "b28f9f64-f2d1-441c-ae91-98121a4d4238": {
         "title": "Edition moved",
-        "text": "The librarian linked the edition to the main work."
+        "text": "The edition now points to the work the team chose to keep."
       },
       "3d5e4317-ff2a-4566-a95b-55886a07609b": {
         "title": "Move edition",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "text": "The librarian moved the edition before the redirect."
       },
       "981ac6e7-8de5-4b28-87ec-e95b5f65787a": {
         "title": "Redirect registered",
-        "text": "The lead librarian registered the redirect in the second system."
+        "text": "The old link now points to the retained work."
       },
       "e7a444bc-5b42-4712-8dc9-50d37798a069": {
-        "title": "Register redirect",
-        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+        "title": "Redirect and archive",
+        "text": "The lead librarian registered the redirect and archived the duplicate."
       },
       "035a6c88-eaf7-4d25-8b68-9b135d77dfe9": {
         "title": "Archive saved",
-        "text": "The catalog accepted the final write."
+        "text": "All three systems had now saved their changes."
       },
       "fd83038f-e899-4b61-974d-48a3d071096f": {
         "title": "Ticket closed",
-        "text": "The team closed the merge after all three writes succeeded."
+        "text": "The lead librarian closed the ticket after confirming all three changes."
+      },
+      "91d15751-5f44-44dc-93c9-535e53130cca": {
+        "title": "Move reported",
+        "text": "The librarian reported the edition move and requested a redirect."
       }
     },
-    "related": {}
+    "related": {},
+    "links": [
+      {
+        "kind": "task",
+        "from": "1d1e36f5-589f-4802-9365-4f079ab688ff",
+        "to": "3d5e4317-ff2a-4566-a95b-55886a07609b",
+        "context": "2febc6e1-26ab-496f-8816-2a787fea0e69"
+      },
+      {
+        "kind": "message",
+        "from": "91d15751-5f44-44dc-93c9-535e53130cca",
+        "to": "e7a444bc-5b42-4712-8dc9-50d37798a069",
+        "context": "f02d6bb8-26ce-4288-acbb-977e4a7cb27b"
+      }
+    ]
   }
 }
