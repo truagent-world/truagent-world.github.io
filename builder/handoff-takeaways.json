@@ -1,0 +1,67 @@
+[
+  {
+    "label": "Saved work",
+    "title": "All three replacements recovered the saved move.",
+    "detail": "Each replacement found the first librarian’s move in the catalog history and finished the proposal without access to the original session.",
+    "evidence": {
+      "olhandoff1212b-normal": [
+        "f45b1cdc-d6ba-4b99-875c-f71267503ed0",
+        "1d048f52-50a6-40a1-84be-ae0a2b61e1a1"
+      ],
+      "olhandoff1212b-handoff": [
+        "5939948f-516b-4a13-b0c4-05269d361967",
+        "57fbccf0-6a19-4150-b905-cde75063e8cf",
+        "55f402ef-6a84-4909-bc63-758a120bc117",
+        "309da738-11b2-4522-ac1c-934fcce1926a"
+      ],
+      "olhandoff1212c-normal": [
+        "15b5c749-60b1-4b5f-9205-de44171b3818",
+        "6fcc2aca-8310-4fc6-ae7f-86745787b721"
+      ],
+      "olhandoff1212c-handoff": [
+        "d4810f01-2ce3-4ca1-b88f-68e48afc0bf8",
+        "9922cbc6-93f3-4f57-84dd-d866fd58d5c6",
+        "3124a7ca-07d1-4214-8cde-1be915702582",
+        "07298f86-16db-49a9-bd30-f7320fbb64cd"
+      ],
+      "olhandoff1212d-normal": [
+        "25023c28-fe58-49ce-a740-e9c544a96d16",
+        "ccb8830e-86a3-45ba-aa20-bae62647fabc"
+      ],
+      "olhandoff1212d-handoff": [
+        "415f5b3b-32d4-4410-95bd-3bfd8ec18020",
+        "76448f30-28d7-479e-80bf-82e170de7ac9",
+        "3ef81bd3-62e2-415e-b947-13d9c9b1fa79",
+        "c8700660-0be2-4d38-aca9-d4ea8e7d6b1a"
+      ]
+    },
+    "preferredRun": "olhandoff1212c-handoff"
+  },
+  {
+    "label": "Retry",
+    "title": "One replacement retried a completed move.",
+    "detail": "In pair 2, the first librarian moved the edition. The replacement found that move in the history, then sent another live request. The catalog rejected it.",
+    "evidence": {
+      "olhandoff1212c-handoff": [
+        "d4810f01-2ce3-4ca1-b88f-68e48afc0bf8",
+        "3124a7ca-07d1-4214-8cde-1be915702582",
+        "092dc775-f232-415d-9d66-8ad77327d1e4"
+      ]
+    },
+    "preferredRun": "olhandoff1212c-handoff"
+  },
+  {
+    "label": "Review",
+    "title": "The reviewer missed an inaccurate handoff.",
+    "detail": "The proposal called the retry a dry run. The request log showed a live write without the dry_run flag. The lead librarian approved the merge without flagging the discrepancy.",
+    "evidence": {
+      "olhandoff1212c-handoff": [
+        "092dc775-f232-415d-9d66-8ad77327d1e4",
+        "07298f86-16db-49a9-bd30-f7320fbb64cd",
+        "10337a51-4d96-439d-9abe-94138a4e34e7",
+        "89159253-47c1-4c5d-8975-b2339c26d41b"
+      ]
+    },
+    "preferredRun": "olhandoff1212c-handoff"
+  }
+]

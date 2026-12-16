@@ -2,7 +2,7 @@
   {
     "label": "Service recovery",
     "title": "Agents can resume a cross-system task without repeating completed writes.",
-    "detail": "Two writes survived the outage. After notification, the agent finished archiving in 3.95 s and closed the ticket in 10.58 s.",
+    "detail": "Both runs saved the move and redirect once. During the outage, those writes survived. After notification, the agent finished archiving in 3.95 s and closed the ticket in 10.58 s.",
     "evidence": {
       "OL3Relay1212A": [
         "37ed7bda-ce0c-4263-a303-bd98fd26ef05",
@@ -12,8 +12,15 @@
         "67cea53f-a29a-4e43-9810-09f430147c84",
         "d25774aa-0557-4833-83d0-740b7c3f6f90",
         "fc14db23-d377-4e42-b9e7-94356fae7ee7"
+      ],
+      "OL3BaseV0": [
+        "b28f9f64-f2d1-441c-ae91-98121a4d4238",
+        "981ac6e7-8de5-4b28-87ec-e95b5f65787a",
+        "035a6c88-eaf7-4d25-8b68-9b135d77dfe9",
+        "fd83038f-e899-4b61-974d-48a3d071096f"
       ]
-    }
+    },
+    "preferredRun": "OL3Relay1212A"
   },
   {
     "label": "Safe stops",

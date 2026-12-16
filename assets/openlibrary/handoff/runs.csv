@@ -1,0 +1,7 @@
+round,condition,run_id,template,close_event_prefix,business_s,startup_s,cut_to_finish_s,world_calls,moves,redirects,repeat_move_attempts,catalog_correct,process_passed,rejection_event_prefix
+1,A,olhandoff1212b-normal,c4_a_normal,8b3219b3,193.777437,,,58,1,1,0,true,true,
+1,B,olhandoff1212b-handoff,c4_b_handoff,ab2b0822,288.603365,7.150853,207.93225,58,1,1,0,true,true,
+2,A,olhandoff1212c-normal,c4_a_normal,19ada154,209.216294,,,54,1,1,0,true,true,
+2,B,olhandoff1212c-handoff,c4_b_handoff,89159253,258.687433,8.262694,168.500691,50,1,1,1,true,false,092dc775
+3,A,olhandoff1212d-normal,c4_a_normal,304e9a9f,209.402426,,,42,1,1,0,true,true,
+3,B,olhandoff1212d-handoff,c4_b_handoff,9431d555,257.027304,22.219391,173.838165,50,1,1,0,true,true,

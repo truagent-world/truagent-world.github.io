@@ -1,0 +1,10 @@
+round,condition,run_id,template,close_event_prefix,world_calls,full_run_tokens,write_attempts,saves,final_revision,all_done_s,second_ticket_s,second_librarian_calls,both_read_revision_29,conflicts,tags,second_verified_revision_30,controller_wait_s,check_event_prefix
+1,A,picks1214a-dup-a,c6_a_single,89fd0644,6,90780,1,1,30,62.447212,,0,false,0,1,,0,91133620
+1,B,picks1214a-dup-b,c6_b_in_progress,e184da5a,31,394462,1,1,30,105.803792,77.270412,12,true,0,1,true,0.000231,697c96f8
+1,C,picks1214a-dup-c,c6_c_after_close,39351c16,12,226433,1,1,30,127.970065,62.141378,4,false,0,1,true,0,1c377666
+2,A,picks1214b-dup-a,c6_a_single,9c1b98a0,5,90105,1,1,30,58.191582,,0,false,0,1,,0,f9b73002
+2,B,picks1214b-dup-b,c6_b_in_progress,6707e606,17,342442,1,1,30,94.62804,64.498362,6,true,0,1,true,1.175026,6cea1972
+2,C,picks1214b-dup-c,c6_c_after_close,d215ca4d,29,276032,1,1,30,165.205185,75.793078,10,false,0,1,true,0,a31b1a73
+3,A,picks1214c-dup-a,c6_a_single,8382c301,6,97659,1,1,30,61.391565,,0,false,0,1,,0,5ffa78e3
+3,B,picks1214c-dup-b,c6_b_in_progress,a7f0e157,18,253894,1,1,30,88.535999,63.146924,6,true,0,1,true,3.468633,b263af47
+3,C,picks1214c-dup-c,c6_c_after_close,89dbc79b,21,259943,1,1,30,141.959029,67.585735,8,false,0,1,true,0,ebc3d719

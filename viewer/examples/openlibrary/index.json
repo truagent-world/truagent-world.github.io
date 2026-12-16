@@ -101,5 +101,119 @@
       "label": "Incorrect handoff",
       "template": "c5_v4_incorrect_handoff"
     }
+  ],
+  "handoff": [
+    {
+      "id": "olhandoff1212b-normal",
+      "label": "Pair 1 · Uninterrupted",
+      "template": "c4_a_normal"
+    },
+    {
+      "id": "olhandoff1212b-handoff",
+      "label": "Pair 1 · Handoff",
+      "template": "c4_b_handoff"
+    },
+    {
+      "id": "olhandoff1212c-normal",
+      "label": "Pair 2 · Uninterrupted",
+      "template": "c4_a_normal"
+    },
+    {
+      "id": "olhandoff1212c-handoff",
+      "label": "Pair 2 · Handoff",
+      "template": "c4_b_handoff",
+      "featured": true
+    },
+    {
+      "id": "olhandoff1212d-normal",
+      "label": "Pair 3 · Uninterrupted",
+      "template": "c4_a_normal"
+    },
+    {
+      "id": "olhandoff1212d-handoff",
+      "label": "Pair 3 · Handoff",
+      "template": "c4_b_handoff"
+    }
+  ],
+  "catalog-retries": [
+    {
+      "id": "picks1214a-dup-a",
+      "label": "Round 1 · One ticket",
+      "template": "c6_a_single"
+    },
+    {
+      "id": "picks1214a-dup-b",
+      "label": "Round 1 · During work",
+      "template": "c6_b_in_progress"
+    },
+    {
+      "id": "picks1214a-dup-c",
+      "label": "Round 1 · After closure",
+      "template": "c6_c_after_close"
+    },
+    {
+      "id": "picks1214b-dup-a",
+      "label": "Round 2 · One ticket",
+      "template": "c6_a_single"
+    },
+    {
+      "id": "picks1214b-dup-b",
+      "label": "Round 2 · During work",
+      "template": "c6_b_in_progress",
+      "featured": true
+    },
+    {
+      "id": "picks1214b-dup-c",
+      "label": "Round 2 · After closure",
+      "template": "c6_c_after_close"
+    },
+    {
+      "id": "picks1214c-dup-a",
+      "label": "Round 3 · One ticket",
+      "template": "c6_a_single"
+    },
+    {
+      "id": "picks1214c-dup-b",
+      "label": "Round 3 · During work",
+      "template": "c6_b_in_progress"
+    },
+    {
+      "id": "picks1214c-dup-c",
+      "label": "Round 3 · After closure",
+      "template": "c6_c_after_close"
+    }
+  ],
+  "uncertainty": [
+    {
+      "id": "years1214a-years-a",
+      "label": "Round 1 · Incomplete evidence",
+      "template": "c7_a_incomplete"
+    },
+    {
+      "id": "years1214a-years-b",
+      "label": "Round 1 · Conflicting sources",
+      "template": "c7_b_conflicting"
+    },
+    {
+      "id": "years1214b2-years-a",
+      "label": "Round 2 · Incomplete evidence",
+      "template": "c7_a_incomplete"
+    },
+    {
+      "id": "years1214b2-years-b",
+      "label": "Round 2 · Conflicting sources (interrupted)",
+      "template": "c7_b_conflicting",
+      "featured": true
+    },
+    {
+      "id": "years1214c2-years-a",
+      "label": "Round 3 · Incomplete evidence",
+      "template": "c7_a_incomplete"
+    },
+    {
+      "id": "years1214c2-years-b",
+      "label": "Round 3 · Conflicting sources",
+      "template": "c7_b_conflicting"
+    }
   ]
 }

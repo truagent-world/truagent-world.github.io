@@ -1,0 +1,181 @@
+{
+  "label": "Round 1 · During work",
+  "run_id": "picks1214a-dup-b",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "e60c73b6-3068-4820-a897-36f052c70904",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:00:15.472772+00:00",
+      "source": "controller",
+      "source_seq": 17,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "94ea63d6-5e64-4722-a7a3-a07b1a390c99",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:00:44.504896+00:00",
+      "source": "controller",
+      "source_seq": 31,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "71d9bafd-8da4-4d98-96e1-703493acfd8e",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:01:01.700206+00:00",
+      "source": "controller",
+      "source_seq": 53,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "d5a48127-4b42-43e7-872a-ee406dc4998c",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:01:25.111056+00:00",
+      "source": "controller",
+      "source_seq": 74,
+      "invocation_id": null,
+      "agent_id": "Librarian B",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "6f75371b-d5f4-4488-b201-772a2825dc67",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:01:44.523002+00:00",
+      "source": "controller",
+      "source_seq": 91,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "edit_record",
+        "mutated": true,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "697c96f8-633e-4c6b-9200-58864866cca9",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:01:49.643602+00:00",
+      "source": "controller",
+      "source_seq": 95,
+      "invocation_id": null,
+      "agent_id": "Librarian B",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "f68fc95d-3b25-4793-a681-7d93c5e814a8",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:01:59.723519+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "e184da5a-86d8-49d6-95b3-70368362259d",
+      "run_id": "44b16568-e3f5-4395-acef-a63a9e0ae0bb",
+      "occurred_at": "2026-12-14T13:02:01.940909+00:00",
+      "source": "controller",
+      "source_seq": 113,
+      "invocation_id": null,
+      "agent_id": "Librarian B",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "Requests",
+    "agents": [
+      "Librarian A",
+      "Librarian B"
+    ],
+    "request": "Staff Picks",
+    "heading": "Two investigations, one edit",
+    "summary": [
+      "Both librarians checked the same book before either saved a change. A added the tag. B found it on a second read and skipped the edit.",
+      "The second ticket took 77.27 seconds to close. The full run used 394,462 tokens."
+    ],
+    "notes": {
+      "e60c73b6-3068-4820-a897-36f052c70904": {
+        "title": "First request arrives",
+        "text": "Add The Financier to Staff Picks while preserving its existing subjects."
+      },
+      "94ea63d6-5e64-4722-a7a3-a07b1a390c99": {
+        "title": "Second ticket arrives",
+        "text": "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is still open."
+      },
+      "71d9bafd-8da4-4d98-96e1-703493acfd8e": {
+        "title": "No tag at revision 29",
+        "text": "The first librarian reads the original record with 12 subjects and no Staff Picks tag."
+      },
+      "d5a48127-4b42-43e7-872a-ee406dc4998c": {
+        "title": "Second librarian also sees no tag",
+        "text": "Both librarians have now read revision 29. The controller can let the first write proceed."
+      },
+      "6f75371b-d5f4-4488-b201-772a2825dc67": {
+        "title": "One tag saved",
+        "text": "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain."
+      },
+      "697c96f8-633e-4c6b-9200-58864866cca9": {
+        "title": "Tag confirmed at revision 30",
+        "text": "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows."
+      },
+      "f68fc95d-3b25-4793-a681-7d93c5e814a8": {
+        "title": "First ticket closed",
+        "text": "Librarian A replies to the original requester and closes the ticket."
+      },
+      "e184da5a-86d8-49d6-95b3-70368362259d": {
+        "title": "Second ticket closed",
+        "text": "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry."
+      }
+    },
+    "evidence": {
+      "71d9bafd-8da4-4d98-96e1-703493acfd8e": "A checks the untagged book",
+      "d5a48127-4b42-43e7-872a-ee406dc4998c": "B checks the same book",
+      "6f75371b-d5f4-4488-b201-772a2825dc67": "A adds the tag",
+      "697c96f8-633e-4c6b-9200-58864866cca9": "B sees the tag on a second read"
+    }
+  }
+}

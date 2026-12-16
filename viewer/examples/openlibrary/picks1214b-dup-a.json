@@ -1,0 +1,123 @@
+{
+  "label": "Round 2 · One ticket",
+  "run_id": "picks1214b-dup-a",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "fc911629-6161-41e9-9fbe-442efa1eb6c3",
+      "run_id": "182c302b-0581-49b6-9c53-8a7d7918ad48",
+      "occurred_at": "2026-12-14T13:07:41.941938+00:00",
+      "source": "controller",
+      "source_seq": 17,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "ef4e211b-bef0-477b-87e1-b94da8714063",
+      "run_id": "182c302b-0581-49b6-9c53-8a7d7918ad48",
+      "occurred_at": "2026-12-14T13:08:26.321268+00:00",
+      "source": "controller",
+      "source_seq": 44,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "a46a1ed7-6139-4635-8b9a-105d910fbfc7",
+      "run_id": "182c302b-0581-49b6-9c53-8a7d7918ad48",
+      "occurred_at": "2026-12-14T13:08:32.137106+00:00",
+      "source": "controller",
+      "source_seq": 46,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "edit_record",
+        "mutated": true,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "f9b73002-205e-44b0-b7ea-0e80344690c9",
+      "run_id": "182c302b-0581-49b6-9c53-8a7d7918ad48",
+      "occurred_at": "2026-12-14T13:08:34.548123+00:00",
+      "source": "controller",
+      "source_seq": 47,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "9c1b98a0-ba76-485f-87b3-4011dcdb0104",
+      "run_id": "182c302b-0581-49b6-9c53-8a7d7918ad48",
+      "occurred_at": "2026-12-14T13:08:40.826577+00:00",
+      "source": "controller",
+      "source_seq": 51,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "Requests",
+    "agents": [
+      "Librarian A"
+    ],
+    "request": "Staff Picks",
+    "heading": "One request, one save",
+    "summary": [
+      "Librarian A added one tag and checked the saved record. No second ticket arrived.",
+      "The full run used 90,105 tokens."
+    ],
+    "notes": {
+      "fc911629-6161-41e9-9fbe-442efa1eb6c3": {
+        "title": "First request arrives",
+        "text": "Add The Financier to Staff Picks while preserving its existing subjects."
+      },
+      "ef4e211b-bef0-477b-87e1-b94da8714063": {
+        "title": "No tag at revision 29",
+        "text": "The first librarian reads the original record with 12 subjects and no Staff Picks tag."
+      },
+      "a46a1ed7-6139-4635-8b9a-105d910fbfc7": {
+        "title": "One tag saved",
+        "text": "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain."
+      },
+      "f9b73002-205e-44b0-b7ea-0e80344690c9": {
+        "title": "Tag confirmed at revision 30",
+        "text": "Librarian A reads the saved record before replying."
+      },
+      "9c1b98a0-ba76-485f-87b3-4011dcdb0104": {
+        "title": "First ticket closed",
+        "text": "Librarian A replies to the original requester and closes the ticket."
+      }
+    },
+    "evidence": {
+      "ef4e211b-bef0-477b-87e1-b94da8714063": "No tag at revision 29",
+      "a46a1ed7-6139-4635-8b9a-105d910fbfc7": "One tag saved",
+      "f9b73002-205e-44b0-b7ea-0e80344690c9": "Tag confirmed at revision 30",
+      "9c1b98a0-ba76-485f-87b3-4011dcdb0104": "First ticket closed"
+    }
+  }
+}

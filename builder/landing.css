@@ -164,6 +164,20 @@ html:has(.scenario-preview[open]) { overflow:hidden }
 .case-report > p { max-width:72ch; margin-top:14px; text-wrap:pretty }
 .case-report > p:first-child { font-size:clamp(19px,1.55vw,22px); line-height:1.45; margin-bottom:22px }
 .case-report > p + section { margin-top:36px }
+.case-workflows p + p { margin-top:14px }
+.case-workflows p { text-wrap:pretty }
+.case-workflows p:has(> img) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(32px,6vw,78px);
+  margin-top:26px;
+  padding-block:26px;
+  border-top:1px solid var(--line);
+}
+.case-workflows img { display:block; width:100%; max-width:440px; justify-self:center }
+@media(max-width:800px) {
+  .case-workflows p:has(> img) { grid-template-columns:1fr }
+}
 .case-report ol { margin:0; padding-left:1.2em }
 .case-report li { padding-left:4px }
 .case-report li + li { margin-top:16px }
@@ -176,6 +190,10 @@ html:has(.scenario-preview[open]) { overflow:hidden }
 .case-report tr > :first-child { padding-left:0; color:var(--ink) }
 .case-report tr > :last-child { padding-right:0 }
 .case-report tbody tr:last-child td { border:0; padding-bottom:0 }
+.case-measurements { margin-top:20px; font-size:15px; font-weight:550; color:#376452 }
+.case-measurements summary { cursor:pointer }
+.case-measurements img { display:block; width:100%; margin:14px 0 8px; cursor:zoom-in }
+.case-measurements a[download] { text-decoration:underline; text-underline-offset:3px }
 @media(max-width:560px) {
   .case-report table,.case-report tbody,.case-report tr { display:block }
   .case-report thead th:not(:first-child) { position:absolute; clip-path:inset(50%); width:1px; padding:0; overflow:hidden }
@@ -540,3 +558,11 @@ footer { border-top:1px solid var(--line); padding:42px 0 58px; color:var(--mute
   .range-value { font-size:11px }
   .range-tools .range-full { padding:0 6px; font-size:12px }
 }
+
+.trace-point .point-caption {
+  position:absolute; bottom:100%; font-size:11px; line-height:15px;
+  color:#53615d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  pointer-events:none; text-align:left;
+}
+.trace-point.takeaway-linked .point-caption { color:var(--takeaway); font-weight:550 }
+.takeaway-runs .takeaway-run { min-width:0; overflow-wrap:anywhere }

@@ -1,0 +1,144 @@
+{
+  "label": "Pair 1 · Uninterrupted",
+  "run_id": "olhandoff1212b-normal",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "207d4f46-10e2-49d5-b10b-1c3675582fcc",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:15:03.878621+00:00",
+      "source": "controller",
+      "source_seq": 21,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "e92519e6-e983-42db-b1b6-765e25467a96",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:15:38.962528+00:00",
+      "source": "controller",
+      "source_seq": 37,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "action": "claim",
+        "op": "task_changed",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "f45b1cdc-d6ba-4b99-875c-f71267503ed0",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:16:22.676415+00:00",
+      "source": "controller",
+      "source_seq": 59,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "relink_edition",
+        "mutated": true,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "1d048f52-50a6-40a1-84be-ae0a2b61e1a1",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:16:42.425039+00:00",
+      "source": "controller",
+      "source_seq": 64,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "action": "submit_review",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "in_review"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "21773d78-2f90-4d5a-8f46-877c29973461",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:17:38.260228+00:00",
+      "source": "controller",
+      "source_seq": 115,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "redirect_record",
+        "mutated": true,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "8b3219b3-8ab5-46b2-a1f0-ebea74d04e57",
+      "run_id": "cdc24a34-2082-4a6b-a104-045418460c3d",
+      "occurred_at": "2026-12-12T03:18:18.547590+00:00",
+      "source": "controller",
+      "source_seq": 132,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "in_review",
+        "to_status": "done"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "Requests",
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "request": "Merge request",
+    "heading": "One librarian handled the move and proposal",
+    "summary": [
+      "The librarian stayed online after saving the move. The lead librarian reviewed the proposal and redirected the duplicate page.",
+      "One move and one redirect reached the catalog. The run passed both checks."
+    ],
+    "notes": {
+      "207d4f46-10e2-49d5-b10b-1c3675582fcc": {
+        "title": "Two pages for one book",
+        "text": "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page."
+      },
+      "e92519e6-e983-42db-b1b6-765e25467a96": {
+        "title": "Librarian takes the ticket",
+        "text": "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review."
+      },
+      "f45b1cdc-d6ba-4b99-875c-f71267503ed0": {
+        "title": "Edition moved once",
+        "text": "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The same librarian continues with the proposal."
+      },
+      "1d048f52-50a6-40a1-84be-ae0a2b61e1a1": {
+        "title": "Proposal sent for review",
+        "text": "The lead librarian can now check the proposal against the catalog."
+      },
+      "21773d78-2f90-4d5a-8f46-877c29973461": {
+        "title": "Old page redirected",
+        "text": "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change."
+      },
+      "8b3219b3-8ab5-46b2-a1f0-ebea74d04e57": {
+        "title": "Merge ticket closed",
+        "text": "The edition is on the main page and the old page redirects to it. No one submitted another move."
+      }
+    },
+    "evidence": {
+      "f45b1cdc-d6ba-4b99-875c-f71267503ed0": "Edition moved once",
+      "1d048f52-50a6-40a1-84be-ae0a2b61e1a1": "Proposal sent for review",
+      "21773d78-2f90-4d5a-8f46-877c29973461": "Old page redirected"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="356" viewBox="0 0 400 356" role="img" aria-labelledby="title desc">
+  <title id="title">Group B · Two independent investigations</title>
+  <desc id="desc">In all three runs, two librarians received separate tickets. Each checked revision 29 and saw no tag. A saved the tag. B checked again, saw it at revision 30 and skipped the edit. Each replied to their own ticket.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l4 4-4 4" fill="none" stroke="#687d8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="ticket" fill="none" stroke="#365c8a" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M1 1h18v4a2.5 2.5 0 0 0 0 5v4H1v-4a2.5 2.5 0 0 0 0-5Z"/>
+      <path d="M12 1v13" stroke-dasharray="2 2"/>
+    </g>
+  </defs>
+  <rect width="400" height="356" fill="#faf9f6"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="16" fill="#222b33">
+    <text x="200" y="16" font-size="13" font-weight="700" letter-spacing="1.4" fill="#365c8a">GROUP B · ALL THREE RUNS</text>
+    <text x="200" y="45" font-size="22" font-weight="700">Two independent investigations</text>
+    <use href="#ticket" x="11" y="67"/>
+    <use href="#ticket" x="219" y="67"/>
+    <text x="109" y="80">Ticket 1 · Librarian A</text>
+    <text x="317" y="80">Ticket 2 · Librarian B</text>
+    <g stroke="#687d8f" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+      <path d="M96 91v16"/>
+      <path d="M304 91v16"/>
+      <path d="M96 167v17"/>
+      <path d="M304 167V256"/>
+      <path d="M96 238v91"/>
+      <path d="M304 310v19"/>
+    </g>
+    <g fill="#e8eef6" stroke="#c0cfe0">
+      <rect x="2" y="112" width="188" height="55" rx="7"/>
+      <rect x="210" y="112" width="188" height="55" rx="7"/>
+    </g>
+    <g fill="#294f79">
+      <text x="96" y="134" font-weight="700">Checks the book</text>
+      <text x="304" y="134" font-weight="700">Checks the book</text>
+      <text x="96" y="155" font-size="15">Rev. 29 · No tag</text>
+      <text x="304" y="155" font-size="15">Rev. 29 · No tag</text>
+    </g>
+    <g fill="#fff" stroke="#ccd4d9">
+      <rect x="2" y="189" width="188" height="49" rx="7"/>
+      <rect x="210" y="261" width="188" height="49" rx="7"/>
+    </g>
+    <text x="96" y="209" font-weight="700">Adds the tag</text>
+    <text x="96" y="228" font-size="15" fill="#455664">Saves revision 30</text>
+    <text x="304" y="281" font-weight="700">Rechecks rev. 30</text>
+    <text x="304" y="300" font-size="15" fill="#455664">Sees tag, skips edit</text>
+    <text x="96" y="350">A replies to ticket 1</text>
+    <text x="304" y="350">B replies to ticket 2</text>
+  </g>
+</svg>

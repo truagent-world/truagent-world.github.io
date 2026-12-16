@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 473" width="1000" height="473" role="img" aria-labelledby="title desc">
+  <title id="title">One save in every run, even when two tickets arrived</title>
+  <desc id="desc">Mean full-run token usage was 92,848 for one ticket, 330,266 for two overlapping tickets and 254,136 for a second ticket after closure. Each record gained one tag.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <rect width="1000" height="473" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="39" font-size="16" fill="#10796f" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 06    /    DUPLICATE TICKETS</text>
+    <text x="36" y="83" font-size="31" fill="#172f36" text-anchor="start" font-weight="700">One save in every run, even when two tickets arrived</text>
+    <text x="36" y="121" font-size="19" fill="#496366" text-anchor="start">Full-run tokens. Each dot represents one run. The vertical mark shows the mean of three runs.</text>
+    <path d="M218 164 L218 365" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="218" y="393" font-size="17" fill="#496366" text-anchor="middle">0</text>
+    <path d="M358.75 164 L358.75 365" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="358.75" y="393" font-size="17" fill="#496366" text-anchor="middle">100k</text>
+    <path d="M499.5 164 L499.5 365" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="499.5" y="393" font-size="17" fill="#496366" text-anchor="middle">200k</text>
+    <path d="M640.25 164 L640.25 365" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="640.25" y="393" font-size="17" fill="#496366" text-anchor="middle">300k</text>
+    <path d="M781 164 L781 365" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="781" y="393" font-size="17" fill="#496366" text-anchor="middle">400k</text>
+    <text x="955" y="162" font-size="17" fill="#496366" text-anchor="end" font-weight="700">Mean tokens</text>
+    <text x="36" y="203" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">One ticket</text>
+    <path d="M218 196 L781 196" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="344.823" cy="181" r="6" stroke="#365c8a" stroke-width="3" fill="#365c8a"/>
+    <circle cx="345.773" cy="196" r="6" stroke="#365c8a" stroke-width="3" fill="#365c8a"/>
+    <circle cx="355.455" cy="211" r="6" stroke="#365c8a" stroke-width="3" fill="#365c8a"/>
+    <path d="M348.684 172 L348.684 220" stroke="#172f36" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="955" y="202" font-size="21" fill="#365c8a" text-anchor="end" font-weight="700">92,848</text>
+    <text x="36" y="272" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">During work</text>
+    <path d="M218 265 L781 265" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="575.356" cy="250" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <circle cx="699.987" cy="265" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <circle cx="773.205" cy="280" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <path d="M682.849 241 L682.849 289" stroke="#172f36" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="955" y="271" font-size="21" fill="#10796f" text-anchor="end" font-weight="700">330,266</text>
+    <text x="36" y="341" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">After closure</text>
+    <path d="M218 334 L781 334" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="536.704" cy="319" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <circle cx="583.87" cy="334" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <circle cx="606.515" cy="349" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <path d="M575.696 310 L575.696 358" stroke="#172f36" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="955" y="340" font-size="21" fill="#10796f" text-anchor="end" font-weight="700">254,136</text>
+    <path d="M36 413 L964 413" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="36" y="445" font-size="18" fill="#496366" text-anchor="start">Even the lowest token count with two tickets exceeded the highest count with one.</text>
+  </g>
+</svg>

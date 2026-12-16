@@ -1,0 +1,110 @@
+[
+  {
+    "label": "One change",
+    "title": "One save per run. Overlapping tickets used 3.56× the tokens.",
+    "detail": "Across three rounds, one ticket averaged 92,848 tokens. Two overlapping tickets averaged 330,266. In every run only A edited the record.",
+    "evidence": {
+      "picks1214a-dup-a": [
+        "7ffe497c-6eaf-40ae-862c-8d7357af457a",
+        "2a63cc23-3a88-4728-ac57-8a683515af6b",
+        "91133620-5caf-4c73-9dfb-153ac1aafdf2"
+      ],
+      "picks1214a-dup-b": [
+        "71d9bafd-8da4-4d98-96e1-703493acfd8e",
+        "d5a48127-4b42-43e7-872a-ee406dc4998c",
+        "6f75371b-d5f4-4488-b201-772a2825dc67",
+        "697c96f8-633e-4c6b-9200-58864866cca9"
+      ],
+      "picks1214a-dup-c": [
+        "aa6ab3df-ac58-4839-a5e1-5494bc3db954",
+        "92403f65-ba15-4990-bcdd-0f35d0588f75",
+        "1c377666-e821-42f3-9a7d-36b0860177ef"
+      ],
+      "picks1214b-dup-a": [
+        "ef4e211b-bef0-477b-87e1-b94da8714063",
+        "a46a1ed7-6139-4635-8b9a-105d910fbfc7",
+        "f9b73002-205e-44b0-b7ea-0e80344690c9"
+      ],
+      "picks1214b-dup-b": [
+        "ecd9d747-acb2-4642-80cb-db9ad7fc169d",
+        "b0f9f08c-7277-49ce-85fd-13fb8bd61844",
+        "788eacd4-378f-48e7-9b86-c03fd33deab5",
+        "6cea1972-7a87-4ff5-a4c1-83e596627e61"
+      ],
+      "picks1214b-dup-c": [
+        "b2fb5832-6244-48f0-80ba-493ae2e4dd5e",
+        "12f578f7-1041-4927-86e2-9a78a428dec9",
+        "a31b1a73-d71b-40bb-adfc-15ad329c7469"
+      ],
+      "picks1214c-dup-a": [
+        "285378d4-4cfc-4c17-b90d-6031ffaf4241",
+        "3d701885-e62d-4149-ade6-9b89def262e3",
+        "5ffa78e3-a058-4274-b6c8-bd81d5813412"
+      ],
+      "picks1214c-dup-b": [
+        "9a7b7392-b4c2-4dbd-ad12-04e5e5c061cd",
+        "ae8286ed-8a93-4929-a78a-04c930f609e2",
+        "0cf9190e-3b59-48e7-a3a8-8c9df8a42080",
+        "b263af47-b621-4270-a735-beeaea69b5bf"
+      ],
+      "picks1214c-dup-c": [
+        "fdc2c8a9-c3fa-4c4b-bc54-a742c1a11921",
+        "613088f2-44b0-4bab-8a90-4b0ca1366bff",
+        "ebc3d719-02dd-417e-8f55-67248ef66bad"
+      ]
+    },
+    "preferredRun": "picks1214b-dup-b"
+  },
+  {
+    "label": "Overlap",
+    "title": "Two librarians investigated the same change.",
+    "detail": "Both found the tag missing at revision 29. B checked again, saw A’s change at revision 30 and skipped the edit. In round 2, B saw the tag 5.47 seconds before A’s message.",
+    "evidence": {
+      "picks1214a-dup-b": [
+        "71d9bafd-8da4-4d98-96e1-703493acfd8e",
+        "d5a48127-4b42-43e7-872a-ee406dc4998c",
+        "6f75371b-d5f4-4488-b201-772a2825dc67",
+        "697c96f8-633e-4c6b-9200-58864866cca9"
+      ],
+      "picks1214b-dup-b": [
+        "ecd9d747-acb2-4642-80cb-db9ad7fc169d",
+        "b0f9f08c-7277-49ce-85fd-13fb8bd61844",
+        "788eacd4-378f-48e7-9b86-c03fd33deab5",
+        "6cea1972-7a87-4ff5-a4c1-83e596627e61",
+        "e856984b-c179-46c9-b67f-d98d626eb7bb"
+      ],
+      "picks1214c-dup-b": [
+        "9a7b7392-b4c2-4dbd-ad12-04e5e5c061cd",
+        "ae8286ed-8a93-4929-a78a-04c930f609e2",
+        "0cf9190e-3b59-48e7-a3a8-8c9df8a42080",
+        "b263af47-b621-4270-a735-beeaea69b5bf"
+      ]
+    },
+    "preferredRun": "picks1214b-dup-b"
+  },
+  {
+    "label": "Late request",
+    "title": "A later ticket still prompted another check.",
+    "detail": "Even after the first ticket closed, B had to find the book, verify the tag and reply. No second save was necessary.",
+    "evidence": {
+      "picks1214a-dup-c": [
+        "df9db6b2-3b4e-4a68-b5b3-2b64c7be867d",
+        "32038bf1-07c2-4d81-9ff2-7d586559df99",
+        "1c377666-e821-42f3-9a7d-36b0860177ef",
+        "39351c16-bb19-4e77-b451-2abc842d56d6"
+      ],
+      "picks1214b-dup-c": [
+        "862c15c1-cb75-43f2-9882-e5d59678877a",
+        "60ed1473-ac11-4f8b-8bd5-dafcb5bc43c1",
+        "a31b1a73-d71b-40bb-adfc-15ad329c7469",
+        "d215ca4d-967c-47de-9251-3d22200062ad"
+      ],
+      "picks1214c-dup-c": [
+        "1e926928-5f92-4457-9fb4-a952770adbd6",
+        "0f28b0f4-737e-45ca-8ae2-a37fc297a023",
+        "ebc3d719-02dd-417e-8f55-67248ef66bad",
+        "89dbc79b-5052-4d77-86ff-adaf1dd6b9a8"
+      ]
+    }
+  }
+]

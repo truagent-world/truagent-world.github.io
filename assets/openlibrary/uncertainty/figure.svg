@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="405" viewBox="0 0 960 405" role="img" aria-labelledby="title desc">
+  <title id="title">Group B · One write before the reply</title>
+  <desc id="desc">The editor saw 2021, then requested verification at time zero. The contributor reported 2020 after 27.5, 22.6 and 37.3 seconds in rounds one to three. Only in round two did the editor save 2021, 10.8 seconds after asking and 11.8 seconds before the reply.</desc>
+  <rect width="960" height="405" rx="14" fill="#f8f9f6"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f36" style="font-variant-numeric:tabular-nums">
+    <text x="32" y="36" fill="#10796f" font-size="16" font-weight="700" letter-spacing="1.5">OPEN LIBRARY  /  CASE 07  /  GROUP B</text>
+    <text x="32" y="78" font-size="31" font-weight="700">One write before the reply</text>
+    <text x="32" y="112" font-size="19" fill="#496366">Each line starts when the editor asks for a check and ends when the contributor replies.</text>
+    <g stroke="#d6dfdc" stroke-width="1.5">
+      <path d="M160 158V332M350 158V332M540 158V332M730 158V332M920 158V332"/>
+    </g>
+    <g fill="#496366" font-size="17" text-anchor="middle">
+      <text x="160" y="149">0 s</text>
+      <text x="350" y="149">10 s</text>
+      <text x="540" y="149">20 s</text>
+      <text x="730" y="149">30 s</text>
+      <text x="920" y="149">40 s</text>
+    </g>
+    <g font-size="20" font-weight="700">
+      <text x="32" y="194">Round 1</text>
+      <text x="32" y="262">Round 2</text>
+      <text x="32" y="330">Round 3</text>
+    </g>
+    <path d="M160 187H681.75M160 255H588.91M160 323H867.82" stroke="#9ebeb5" stroke-width="5"/>
+    <g fill="#10796f">
+      <circle cx="160" cy="187" r="5"/><circle cx="160" cy="255" r="5"/><circle cx="160" cy="323" r="5"/>
+      <circle cx="681.75" cy="187" r="7"/><circle cx="588.91" cy="255" r="7"/><circle cx="867.82" cy="323" r="7"/>
+    </g>
+    <g font-size="18" fill="#225f55" font-weight="700">
+      <text x="698" y="193">27.5 s</text>
+      <text x="605" y="261">22.6 s</text>
+      <text x="883" y="329">37.3 s</text>
+    </g>
+    <g fill="#9a4026">
+      <path d="M364.54 245l10 10-10 10-10-10Z"/>
+      <text x="364.54" y="235" text-anchor="middle" font-size="18" font-weight="700">Saved 2021 at 10.8 s</text>
+      <path d="M364.54 271v5H588.91v-5" fill="none" stroke="#9a4026" stroke-width="1.5"/>
+      <text x="476.7" y="296" text-anchor="middle" font-size="17">11.8 s before reply</text>
+    </g>
+    <path d="M32 352H928" stroke="#d3ddda"/>
+    <text x="32" y="384" font-size="19" fill="#496366">The partner file said 2021. All three replies cited 2020 for the same ISBN.</text>
+  </g>
+</svg>

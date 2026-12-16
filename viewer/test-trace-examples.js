@@ -21,7 +21,7 @@ function checkRecoveryTakeaways() {
   const runs = require('./examples/openlibrary/index.json')['service-recovery'];
   const takeaways = require('../builder/service-recovery-takeaways.json');
   assert.deepEqual(takeaways.map(t => Object.keys(t.evidence)),
-    [['OL3Relay1212A'], ['OL3EdgeV2','OL3EdgeV3'], ['OL3EdgeV4A']]);
+    [['OL3Relay1212A','OL3BaseV0'], ['OL3EdgeV2','OL3EdgeV3'], ['OL3EdgeV4A']]);
   for (const {title,detail,evidence} of takeaways) {
     assert.ok(title && detail);
     for (const [id,ids] of Object.entries(evidence)) {
@@ -45,6 +45,34 @@ function checkRecoveryTakeaways() {
   }
 }
 checkRecoveryTakeaways();
+
+function checkRecordedComparisons() {
+  const index = require('./examples/openlibrary/index.json');
+  for (const study of ['handoff','catalog-retries','uncertainty']) {
+    const cards = require('../builder/' + study + '-takeaways.json');
+    const runs = index[study];
+    for (const run of runs) {
+      assert.ok(cards.some(card=>card.evidence[run.id]));
+    }
+    for (const card of cards) {
+      assert.ok(card.title && card.detail && card.label);
+      if (card.preferredRun) assert.ok(card.evidence[card.preferredRun]);
+      for (const [id,ids] of Object.entries(card.evidence)) {
+        assert.ok(runs.some(run=>run.id===id));
+        const data = require('./examples/openlibrary/'+id+'.json');
+        assert.equal(data.synthetic,false);
+        const linked = data.events.filter(e=>ids.includes(e.event_id));
+        assert.ok(linked.length>=2);
+        assert.deepEqual(linked.map(e=>e.event_id),ids);
+        for (const event of linked) {
+          const note=data.presentation.notes[event.event_id];
+          assert.ok(note.title && note.text);
+        }
+      }
+    }
+  }
+}
+checkRecordedComparisons();
 
 function checkDivisionTakeaways() {
   const runs = require('./examples/openlibrary/index.json')['division-of-labor'];
@@ -308,5 +336,5 @@ async function check(name, rejection) {
   await check('library', 'CONFLICT');
   await check('retail', 'INVALID_STATUS');
   await check('research', 'FORBIDDEN_SELF_VERIFICATION');
-  console.log('PASS: Case 1, 2, 3 and 5 takeaways, synthetic timelines, event explanations and evidence');
+  console.log('PASS: All seven cases: takeaways, synthetic timelines, event explanations and evidence');
 })().catch(error => { console.error(error); process.exitCode = 1; });

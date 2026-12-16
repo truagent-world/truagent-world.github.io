@@ -795,6 +795,7 @@ function tasksPage(code) {
   </div>
   <section id="view-tasks" class="task-view" aria-label="${useCards ? 'Example Tasks' : 'Tasks'}" ${index === 0 ? '' : 'hidden'}>
     ${rows || '<div class="empty">No tasks yet.</div>'}
+    ${templatesUI.extraTicket(caseTemplate?.controller, esc)}
   </section>
   <section id="view-channels" class="task-view" aria-label="Collaboration channels" ${index === 1 ? '' : 'hidden'}>
     <label class="check"><input type="checkbox" data-root="defaultChannel" ${draft.defaultChannel ? 'checked' : ''}> Default #general Channel</label>

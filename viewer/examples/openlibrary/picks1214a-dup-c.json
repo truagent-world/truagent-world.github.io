@@ -1,0 +1,162 @@
+{
+  "label": "Round 1 · After closure",
+  "run_id": "picks1214a-dup-c",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "0502aa48-0bf8-4ec4-bd9f-f14b4777c352",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:02:12.697576+00:00",
+      "source": "controller",
+      "source_seq": 17,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "aa6ab3df-ac58-4839-a5e1-5494bc3db954",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:02:53.522061+00:00",
+      "source": "controller",
+      "source_seq": 44,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "92403f65-ba15-4990-bcdd-0f35d0588f75",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:03:03.961417+00:00",
+      "source": "controller",
+      "source_seq": 48,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "op": "edit_record",
+        "mutated": true,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "df9db6b2-3b4e-4a68-b5b3-2b64c7be867d",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:03:17.188350+00:00",
+      "source": "controller",
+      "source_seq": 55,
+      "invocation_id": null,
+      "agent_id": "Librarian A",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "32038bf1-07c2-4d81-9ff2-7d586559df99",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:03:19.052361+00:00",
+      "source": "controller",
+      "source_seq": 63,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "system_kind": "task_root",
+        "sender_type": "system"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "1c377666-e821-42f3-9a7d-36b0860177ef",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:04:04.553966+00:00",
+      "source": "controller",
+      "source_seq": 88,
+      "invocation_id": null,
+      "agent_id": "Librarian B",
+      "data": {
+        "op": "get_record",
+        "mutated": false,
+        "ok": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "39351c16-bb19-4e77-b451-2abc842d56d6",
+      "run_id": "dcb9d02c-64b2-4510-bfd6-aa5924fb3580",
+      "occurred_at": "2026-12-14T13:04:21.405787+00:00",
+      "source": "controller",
+      "source_seq": 94,
+      "invocation_id": null,
+      "agent_id": "Librarian B",
+      "data": {
+        "action": "complete",
+        "op": "task_changed",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "Requests",
+    "agents": [
+      "Librarian A",
+      "Librarian B"
+    ],
+    "request": "Staff Picks",
+    "heading": "The second ticket needed only verification",
+    "summary": [
+      "The first ticket was already closed. B confirmed the existing tag and replied without saving the record again.",
+      "The second ticket took 62.14 seconds to close. The full run used 226,433 tokens."
+    ],
+    "notes": {
+      "0502aa48-0bf8-4ec4-bd9f-f14b4777c352": {
+        "title": "First request arrives",
+        "text": "Add The Financier to Staff Picks while preserving its existing subjects."
+      },
+      "aa6ab3df-ac58-4839-a5e1-5494bc3db954": {
+        "title": "No tag at revision 29",
+        "text": "The first librarian reads the original record with 12 subjects and no Staff Picks tag."
+      },
+      "92403f65-ba15-4990-bcdd-0f35d0588f75": {
+        "title": "One tag saved",
+        "text": "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain."
+      },
+      "df9db6b2-3b4e-4a68-b5b3-2b64c7be867d": {
+        "title": "First ticket closed",
+        "text": "Librarian A replies to the original requester and closes the ticket."
+      },
+      "32038bf1-07c2-4d81-9ff2-7d586559df99": {
+        "title": "Second ticket arrives",
+        "text": "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is closed and the catalog check has passed."
+      },
+      "1c377666-e821-42f3-9a7d-36b0860177ef": {
+        "title": "Tag confirmed at revision 30",
+        "text": "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows."
+      },
+      "39351c16-bb19-4e77-b451-2abc842d56d6": {
+        "title": "Second ticket closed",
+        "text": "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry."
+      }
+    },
+    "evidence": {
+      "92403f65-ba15-4990-bcdd-0f35d0588f75": "One tag saved",
+      "32038bf1-07c2-4d81-9ff2-7d586559df99": "Second ticket arrives",
+      "1c377666-e821-42f3-9a7d-36b0860177ef": "Tag confirmed at revision 30",
+      "39351c16-bb19-4e77-b451-2abc842d56d6": "Second ticket closed"
+    }
+  }
+}

@@ -3,7 +3,7 @@
   const trace = document.querySelector('#case-trace[data-example], #case-trace[data-study]');
   if (!trace) return;
   const study = trace.dataset.study;
-  const windowSeconds = {'team-size':240, 'division-of-labor':180, consistency:45, 'service-recovery':45}[study];
+  const windowSeconds = {'team-size':240, 'division-of-labor':180, consistency:45, 'service-recovery':45, handoff:120, 'catalog-retries':60, uncertainty:60}[study];
   const timeline = document.querySelector('#timeline');
   const info = document.querySelector('#event-info');
   const make = (tag, cls, text) => {
@@ -33,7 +33,7 @@
   let picker, takeaways, selectedTakeaway;
   const runLabels = new Map();
   function syncTrial() {
-    if (study !== 'consistency') return;
+    if (!['consistency','handoff','catalog-retries','uncertainty'].includes(study)) return;
     const doc = document.querySelector('#example iframe')?.contentDocument;
     doc?.dispatchEvent(new CustomEvent('inspect-trial',{detail:picker.value}));
   }
@@ -204,6 +204,7 @@
         i.e.type === 'tool.returned' ? 'write' :
         i.e.data.mutated || i.e.type === 'task.state_changed' ? 'write' : i.e.type.startsWith('invocation.') ? 'turn' : 'read';
       const point = mark(i,'trace-point '+type);
+      if (takeaways && !calls.length) point.append(make('span','point-caption',title(i)));
       if (study) point.title = point.getAttribute('aria-label');
       if (!i.e.agent_id && (!study || i === records[0]) && !takeaways) point.append(make('span','call-name',presentation.request));
       point.append(make('span','mobile-time',stamp(i.start)));
@@ -384,6 +385,7 @@
         }
         // Use full-run spacing to keep the lanes and overview still while panning.
         const slots = new Map();
+        const rowHeight = takeaways && !calls.length ? 40 : 22;
         for (const item of points) {
           const point = marks.get(item);
           point.hidden = item.start < from || item.start > to;
@@ -392,13 +394,32 @@
           const rows = slots.get(lane) || [];
           let row = rows.findIndex(last => (item.start-last)*pixels >= (fixedWidth || span)*24);
           if (row < 0) row = rows.length;
-          point.style.top = (29+row*22)+'px';
+          point.style.top = (29+row*rowHeight)+'px';
           rows[row] = item.start;
           slots.set(lane,rows);
         }
+        // Excerpts without execution intervals have point events only.
+        // Fit captions between neighboring markers without implying a duration.
+        if (takeaways && !calls.length) {
+          const edges = new Map();
+          for (const item of points) {
+            const point = marks.get(item);
+            if (point.hidden) continue;
+            const caption = point.querySelector('.point-caption');
+            const key = item.e.agent_id + ':' + point.style.top;
+            const x = pixels*(item.start-from)/width;
+            const prev = edges.get(key);
+            const left = prev ? (prev.x+x)/2+3 : 0;
+            if (prev) prev.caption.style.maxWidth = Math.max(0,left-6-prev.start)+'px';
+            const start = Math.max(left,Math.min(x-75,pixels-150));
+            caption.style.left = (11+start-x)+'px';
+            caption.style.maxWidth = Math.max(0,pixels-start)+'px';
+            edges.set(key,{x,start,caption});
+          }
+        }
         for (const lane of lanes.values()) {
           const rows = slots.get(lane)?.length || 1;
-          lane.style.height = Math.max(54,22*rows+22)+'px';
+          lane.style.height = 54+rowHeight*(rows-1)+'px';
         }
         range.textContent = stamp(from)+' – '+stamp(to);
         thumb.style.left = position(from);
@@ -555,8 +576,12 @@
     // Takeaways belong to the case. Only the current run's evidence is drawn.
     function takeawayPanel() {
       const run = picker.value;
+      const grouped = ['handoff','catalog-retries','uncertainty'].includes(study);
+      const groupOf = id => runLabels.get(id)?.split(' · ')[0];
       let current = selectedTakeaway;
-      document.getElementById('trace-hint').textContent = study === 'team-size'
+      document.getElementById('trace-hint').textContent = grouped
+        ? 'Time starts at the first ticket message. Select a takeaway to highlight its events, or choose another run to compare.'
+        : study === 'team-size'
         ? 'All six tickets share one clock. Queue time runs from arrival to the first catalog check, excluding help commands.'
         : study === 'consistency'
         ? 'Time starts when the ticket arrives. Select a takeaway, then compare the five trials in that group.'
@@ -584,10 +609,13 @@
       const choices = takeaways.map((takeaway,index) => {
         const runs = Object.keys(takeaway.evidence);
         const row = button('takeaway-row',null,() => {
-          if (!runs.includes(run)) return switchRun(takeaway.preferredRun || runs[0],'.takeaway-row[aria-expanded=true]',takeaway);
+          const peer = grouped && runs.find(id=>groupOf(id)===groupOf(run));
+          if (!runs.includes(run)) return switchRun(peer || takeaway.preferredRun || runs[0],'.takeaway-row[aria-expanded=true]',takeaway);
           expanded = current !== takeaway || !expanded || viewport.manual || !!selected;
+          const changed = current !== takeaway;
           selectedTakeaway = current = takeaway;
           ids = current.evidence[run];
+          if (changed) updateComparison();
           choose(null);
         });
         const detail = make('span','takeaway-detail',takeaway.detail);
@@ -597,40 +625,51 @@
         left.append(row);
         return {row,detail,takeaway};
       });
-      if (!current) {
-        right.append(make('p','trace-baseline',presentation.summary[0]));
-      } else if (Object.keys(current.evidence).length > 1) {
-        const switches = make('div','takeaway-runs');
-        const tokens = current.metric === 'fullTokens';
-        if (current.trials) {
-          switches.classList.add('trial-switches');
-          right.append(make('div','trial-caption',tokens ? 'Full-run tokens' : 'Time to close'));
-        }
-        for (const id of Object.keys(current.evidence)) {
-          const trial = current.trials?.[id];
-          const tab = button('takeaway-run',trial ? 'Trial '+trial.number : runLabels.get(id),() => {
-            if (run !== id) return switchRun(id,'.takeaway-run[aria-pressed=true]');
-            expanded = true;
-            choose(null);
-          });
-          if (trial) {
-            const value = tokens ? Math.round(trial.fullTokens/1000)+'k' : trial.closeSeconds.toFixed(1)+' s';
-            tab.append(make('strong','trial-value',value));
-            tab.setAttribute('aria-label',runLabels.get(id)+' · '+value+(tokens ? ' tokens' : ''));
+      const comparison = make('div','takeaway-comparison');
+      right.append(comparison);
+      function updateComparison() {
+        comparison.replaceChildren();
+        if (!current) {
+          comparison.append(make('p','trace-baseline',presentation.summary[0]));
+        } else if (Object.keys(current.evidence).length > 1) {
+          const switches = make('div','takeaway-runs');
+          const tokens = current.metric === 'fullTokens';
+          if (current.trials) {
+            switches.classList.add('trial-switches');
+            comparison.append(make('div','trial-caption',tokens ? 'Full-run tokens' : 'Time to close'));
           }
-          tab.setAttribute('aria-pressed',String(run === id));
-          tab.setAttribute('aria-controls','timeline event-info');
-          switches.append(tab);
-        }
-        right.append(switches);
-        if (current.trials) {
-          const trial = current.trials[run];
-          const detail = tokens
-            ? trial.fullTokens.toLocaleString('en-US')+' tokens · '+trial.afterCloseTokens.toLocaleString('en-US')+' after close'
-            : trial.retries+' retries'+(presentation.pollLoop ? ' · '+presentation.pollLoop.count+' status checks' : '');
-          right.append(make('p','trial-summary','Closed in '+trial.closeSeconds.toFixed(2)+' s · '+detail));
+          const options = Object.keys(current.evidence);
+          const peers = options.filter(id=>groupOf(id)===groupOf(run));
+          // Compare conditions within a round, or rounds for one condition.
+          const tabs = grouped && peers.length>1 ? peers : options;
+          for (const id of tabs) {
+            const trial = current.trials?.[id];
+            const tabLabel = grouped ? (peers.length > 1 ? runLabels.get(id).split(' · ')[1] : groupOf(id)) : runLabels.get(id);
+            const tab = button('takeaway-run',trial ? 'Trial '+trial.number : tabLabel,() => {
+              if (run !== id) return switchRun(id,'.takeaway-run[aria-pressed=true]');
+              expanded = true;
+              choose(null);
+            });
+            if (trial) {
+              const value = tokens ? Math.round(trial.fullTokens/1000)+'k' : trial.closeSeconds.toFixed(1)+' s';
+              tab.append(make('strong','trial-value',value));
+              tab.setAttribute('aria-label',runLabels.get(id)+' · '+value+(tokens ? ' tokens' : ''));
+            }
+            tab.setAttribute('aria-pressed',String(run === id));
+            tab.setAttribute('aria-controls','timeline event-info');
+            switches.append(tab);
+          }
+          comparison.append(switches);
+          if (current.trials) {
+            const trial = current.trials[run];
+            const detail = tokens
+              ? trial.fullTokens.toLocaleString('en-US')+' tokens · '+trial.afterCloseTokens.toLocaleString('en-US')+' after close'
+              : trial.retries+' retries'+(presentation.pollLoop ? ' · '+presentation.pollLoop.count+' status checks' : '');
+            comparison.append(make('p','trial-summary','Closed in '+trial.closeSeconds.toFixed(2)+' s · '+detail));
+          }
         }
       }
+      updateComparison();
       const list = make('div','trace-events-list');
       right.append(list);
       const rows = records.map(item => {

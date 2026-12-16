@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="356" viewBox="0 0 400 356" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed workflow · One investigator, one reviewer</title>
+  <desc id="desc">Link the two tickets by book and requested tag before investigating. Agree that A will check the book and apply the change and B will verify it. Each librarian answers their own requester. This workflow was not tested.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1l4 4-4 4" fill="none" stroke="#577d6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="ticket" fill="none" stroke="#376452" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M1 1h18v4a2.5 2.5 0 0 0 0 5v4H1v-4a2.5 2.5 0 0 0 0-5Z"/>
+      <path d="M12 1v13" stroke-dasharray="2 2"/>
+    </g>
+  </defs>
+  <rect width="400" height="356" fill="#faf9f6"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="16" fill="#222b33">
+    <text x="200" y="16" font-size="13" font-weight="700" letter-spacing="1.4" fill="#376452">PROPOSED · UNTESTED</text>
+    <text x="200" y="45" font-size="22" font-weight="700">One investigator, one reviewer</text>
+    <use href="#ticket" x="11" y="67"/>
+    <use href="#ticket" x="219" y="67"/>
+    <text x="109" y="80">Ticket 1 · Librarian A</text>
+    <text x="317" y="80">Ticket 2 · Librarian B</text>
+    <g stroke="#577d6b" stroke-width="1.5" fill="none" stroke-linejoin="round">
+      <path d="M96 91v3q0 5 5 5h198q5 0 5-5v-3"/>
+      <path d="M200 304v12"/>
+      <g marker-end="url(#arrow)">
+        <path d="M200 99v11"/>
+        <path d="M200 171v17"/>
+        <path d="M200 238v16"/>
+        <path d="M200 316h-99q-5 0-5 5v8"/>
+        <path d="M200 316h99q5 0 5 5v8"/>
+      </g>
+    </g>
+    <rect x="24" y="115" width="352" height="56" rx="7" fill="#e6f1eb" stroke="#b6d1c1"/>
+    <text x="200" y="138" font-weight="700" fill="#275840">Link the tickets and agree on roles</text>
+    <text x="200" y="159" font-size="15" fill="#275840">Same book, same requested tag</text>
+    <g fill="#fff" stroke="#c2d2c9">
+      <rect x="45" y="193" width="310" height="45" rx="7"/>
+      <rect x="45" y="259" width="310" height="45" rx="7"/>
+    </g>
+    <text x="200" y="221"><tspan font-weight="700">A</tspan> checks the book and adds the tag</text>
+    <text x="200" y="287"><tspan font-weight="700">B</tspan> verifies the saved change</text>
+    <text x="96" y="350">A replies to ticket 1</text>
+    <text x="304" y="350">B replies to ticket 2</text>
+  </g>
+</svg>

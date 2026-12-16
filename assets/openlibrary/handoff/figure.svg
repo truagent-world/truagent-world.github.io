@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" role="img" aria-labelledby="title desc">
+  <title id="title">A handoff added about a minute on average</title>
+  <desc id="desc">Completion took an extra 94.83, 49.47 and 47.62 seconds. In pair 2 the catalog rejected an extra move request. All six final records were correct.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <rect width="1000" height="450" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="39" font-size="16" fill="#10796f" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 04    /    AGENT HANDOFF</text>
+    <text x="36" y="83" font-size="31" fill="#172f36" text-anchor="start" font-weight="700">A handoff added about a minute on average</text>
+    <text x="36" y="120" font-size="19" fill="#496366" text-anchor="start">Time from the start of work to completion, in seconds. Each pair started with the same catalog.</text>
+    <circle cx="42" cy="157" r="6" stroke="#365c8a" stroke-width="3" fill="#f8f9f6"/>
+    <text x="61" y="163" font-size="18" fill="#365c8a" text-anchor="start" font-weight="700">Uninterrupted</text>
+    <circle cx="239" cy="157" r="6" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <text x="258" y="163" font-size="18" fill="#10796f" text-anchor="start" font-weight="700">Handoff</text>
+    <text x="957" y="163" font-size="18" fill="#496366" text-anchor="end" font-weight="700">Extra time</text>
+    <path d="M170 187 L170 335" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="170" y="364" font-size="17" fill="#496366" text-anchor="middle">180</text>
+    <path d="M332 187 L332 335" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="332" y="364" font-size="17" fill="#496366" text-anchor="middle">210</text>
+    <path d="M494 187 L494 335" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="494" y="364" font-size="17" fill="#496366" text-anchor="middle">240</text>
+    <path d="M656 187 L656 335" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="656" y="364" font-size="17" fill="#496366" text-anchor="middle">270</text>
+    <path d="M818 187 L818 335" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="818" y="364" font-size="17" fill="#496366" text-anchor="middle">300</text>
+    <text x="36" y="211" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">Pair 1</text>
+    <path d="M244.398 205 L756.458 205" stroke="#99b8b1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="244.398" cy="205" r="7" stroke="#365c8a" stroke-width="3" fill="#f8f9f6"/>
+    <circle cx="756.458" cy="205" r="7" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <text x="229.398" y="211" font-size="18" fill="#365c8a" text-anchor="end" font-weight="700">193.78</text>
+    <text x="771.458" y="211" font-size="18" fill="#10796f" text-anchor="start" font-weight="700">288.60</text>
+    <text x="957" y="211" font-size="20" fill="#172f36" text-anchor="end" font-weight="700">+94.83 s</text>
+    <text x="36" y="267" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">Pair 2</text>
+    <path d="M327.768 261 L594.912 261" stroke="#99b8b1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="327.768" cy="261" r="7" stroke="#365c8a" stroke-width="3" fill="#f8f9f6"/>
+    <circle cx="594.912" cy="261" r="7" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <text x="312.768" y="267" font-size="18" fill="#365c8a" text-anchor="end" font-weight="700">209.22</text>
+    <text x="609.912" y="267" font-size="18" fill="#10796f" text-anchor="start" font-weight="700">258.69</text>
+    <text x="957" y="267" font-size="20" fill="#172f36" text-anchor="end" font-weight="700">+49.47 s</text>
+    <text x="36" y="323" font-size="20" fill="#172f36" text-anchor="start" font-weight="700">Pair 3</text>
+    <path d="M328.773 317 L585.947 317" stroke="#99b8b1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="328.773" cy="317" r="7" stroke="#365c8a" stroke-width="3" fill="#f8f9f6"/>
+    <circle cx="585.947" cy="317" r="7" stroke="#10796f" stroke-width="3" fill="#10796f"/>
+    <text x="313.773" y="323" font-size="18" fill="#365c8a" text-anchor="end" font-weight="700">209.40</text>
+    <text x="600.947" y="323" font-size="18" fill="#10796f" text-anchor="start" font-weight="700">257.03</text>
+    <text x="957" y="323" font-size="20" fill="#172f36" text-anchor="end" font-weight="700">+47.62 s</text>
+    <path d="M36 385 L964 385" stroke="#d3ddda" stroke-width="1" stroke-linecap="round"/>
+    <text x="36" y="417" font-size="18" fill="#496366" text-anchor="start">All six catalogs were correct. In pair 2, the catalog rejected a second attempt to move the edition.</text>
+  </g>
+</svg>

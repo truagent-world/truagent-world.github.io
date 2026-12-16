@@ -8,9 +8,9 @@ It is a static snapshot of the TruAgent Frontend repository (`truagent-world/Fro
 
 ## What works here
 
-- Homepage, User Guide and the four recorded Open Library case studies
-- The 19 recorded Open Library traces, plus the synthetic Viewer examples
-- Quick Start's offline Open Library preview and its 11 bundled case templates
+- Homepage, User Guide and the seven recorded Open Library case studies
+- The 40 recorded Open Library traces, plus the synthetic Viewer examples
+- Quick Start's offline Open Library preview and its 18 bundled case templates
 - Trace Viewer import and display of local JSON/JSONL trace files
 
 ## What needs the TruLab backend

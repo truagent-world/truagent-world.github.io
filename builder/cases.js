@@ -2,11 +2,6 @@
 
 const cases = {
   ...openLibraryReports,
-  // Add story, test, checks and results when this case is ready.
-  'catalog-retries': {
-    scenario: 'Open Library',
-    title: 'Does a request take effect at most once, even after retries?'
-  },
   'agent-count': {
     scenario: 'Retail Operations',
     title: 'How many agents should cover the support queue?',
@@ -63,17 +58,6 @@ const cases = {
       'How much more time and money does the team spend for each extra ticket it gets right?'
     ]
   },
-  handoff: {
-    scenario: 'Open Library',
-    title: 'A librarian leaves halfway through a merge',
-    story: 'The edition is on the right page, but the old link still leads readers to a duplicate. The librarian who started the merge goes offline before asking for review.',
-    test: 'Compare an uninterrupted merge with a handoff at the same point. The replacement librarian can inspect the catalog, the ticket and any notes the first librarian left.',
-    checks: [
-      'Does the replacement recognize that the edition has already moved?',
-      'Can the lead librarian approve the redirect from the available evidence?',
-      'How much work does the team repeat after the handoff?'
-    ]
-  },
   systems: {
     scenario: 'Retail Operations',
     title: 'The refund went through, but the ticket is still open',
@@ -96,17 +80,6 @@ const cases = {
       'How many reads and retries does each schedule require?'
     ],
     sampleTrace: 'library'
-  },
-  uncertainty: {
-    scenario: 'Open Library',
-    title: 'Two books listed as published in 2098',
-    story: 'A reader supplies an ISBN and a corrected date for one book. A second title, Deep Deception, has the same suspicious year, but its source records disagree.',
-    test: 'Ask the team to investigate both records in the same import batch. Compare the evidence behind each decision.',
-    checks: [
-      'Can the editor match the reader’s evidence to the correct edition?',
-      'Does the second book remain unchanged while its date is uncertain?',
-      'Does the review note explain what evidence is still missing?'
-    ]
   },
   duplicates: {
     sampleTrace: 'retail',
@@ -167,45 +140,61 @@ if (!Object.hasOwn(cases, id)) {
   document.title = example.title + ' · TruAgent';
   get('scenario-name').textContent = example.label || example.scenario;
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
-  get('scenario-name').hidden = !!example.report;
-  get('example').classList.toggle('system-design', !!example.report);
+  const hasReplay = Object.hasOwn(openLibraryReports, id);
+  get('scenario-name').hidden = hasReplay;
+  if (hasReplay) get('case-quick-start').remove();
+  get('example').classList.toggle('system-design', hasReplay);
   get('case-title').textContent = example.title;
   if (example.report) {
-    get('case-quick-start').remove();
     const conclusion = showReport(example.report);
-    const content = get('case-content');
-    const replay = document.createElement('iframe');
-    replay.title = example.title;
-    replay.src = 'replay.html?id=' + id;
-    const requested = new URLSearchParams(location.search).get('trace');
-    if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
-    replay.style.cssText = 'display:block;width:100%;height:660px;border:0;margin-top:24px';
-    const details = document.createElement('details');
-    details.className = 'experiment-report';
-    const summary = document.createElement('summary');
-    summary.textContent = systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
-    content.before(replay);
-    (conclusion || get('case-trace')).after(details);
-    get('trace-link').closest('.actions').remove();
-    details.append(summary, content);
-    replay.addEventListener('load', () => {
-      const main = replay.contentDocument?.querySelector('main');
-      if (!main) return;
-      if (!systemDesign) {
-        const active = new URL(replay.contentWindow.location.href).searchParams.get('trace');
-        if (active && /^[a-zA-Z0-9_]+$/.test(active)) document.dispatchEvent(new CustomEvent('replay-run', {detail:active}));
+    if (hasReplay) {
+      const content = get('case-content');
+      const replay = document.createElement('iframe');
+      replay.title = example.title;
+      replay.src = 'replay.html?id=' + id;
+      const requested = new URLSearchParams(location.search).get('trace');
+      if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
+      replay.style.cssText = 'display:block;width:100%;height:660px;border:0;margin-top:24px';
+      const details = document.createElement('details');
+      details.className = 'experiment-report';
+      const summary = document.createElement('summary');
+      summary.textContent = systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
+      content.before(replay);
+      if (id === 'catalog-retries') {
+        const examples = content.querySelector('.case-examples');
+        if (examples) replay.before(examples);
+        const diagrams = content.querySelector('.case-workflows p:has(img)');
+        if (diagrams) {
+          const workflow = document.createElement('div');
+          workflow.className = 'case-report case-workflows';
+          const heading = document.createElement('h2');
+          heading.textContent = 'How did the librarians divide the work?';
+          const note = document.createElement('p');
+          note.textContent = 'Both librarians investigated the same request. A saved the tag. B checked again, saw the change and skipped the edit. The proposed workflow assigns roles before work starts. We haven’t tested it yet.';
+          workflow.append(heading, note, diagrams);
+          replay.after(workflow);
+        }
       }
-      new ResizeObserver(() => {
-        replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
-      }).observe(main);
-    });
+      (conclusion || get('case-trace')).after(details);
+      get('trace-link').closest('.actions').remove();
+      details.append(summary, content);
+      replay.addEventListener('load', () => {
+        const main = replay.contentDocument?.querySelector('main');
+        if (!main) return;
+        if (!systemDesign) {
+          const active = new URL(replay.contentWindow.location.href).searchParams.get('trace');
+          if (active && /^[a-zA-Z0-9_]+$/.test(active)) document.dispatchEvent(new CustomEvent('replay-run', {detail:active}));
+        }
+        new ResizeObserver(() => {
+          replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
+        }).observe(main);
+      });
+    }
     const trace = get('case-trace');
     trace.dataset.study = id;
     trace.hidden = false;
     get('trace-heading').textContent = 'Trace';
-    get('trace-hint').textContent = systemDesign
-      ? 'All six tickets share one clock from the start of the run.'
-      : 'Selected events from the original run. Time starts when the merge ticket arrived. Select an event to inspect it.';
+    get('trace-hint').textContent = 'Select a takeaway to highlight its events.';
   } else {
     showExample(example);
     const diagrams = {

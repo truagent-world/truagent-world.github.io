@@ -4,11 +4,12 @@ const {relative, resolve} = require('node:path');
 const {zipBytes} = require('./model.mjs');
 const {studies} = require('./openlibrary-templates.mjs');
 
-module.exports = function buildTemplates(root, folders) {
+module.exports = function buildTemplates(root, folders, selected) {
   const source = resolve(root, 'openlibrary_sampled');
   const output = resolve(__dirname, 'presets/openlibrary-cases');
   mkdirSync(output, {recursive: true});
   for (const [id, study] of Object.entries(studies)) {
+    if (selected && !selected.has(id)) continue;
     for (const [name] of study.templates) {
       const dir = resolve(source, 'cases', name);
       const files = readdirSync(dir, {recursive: true, withFileTypes: true})

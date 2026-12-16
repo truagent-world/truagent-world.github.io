@@ -186,6 +186,78 @@ nav{flex-wrap:wrap}
 .flow-row footer svg{display:none}#stops summary{font-size:13px}.flow-step strong{width:28px;height:28px}
 .flow-step:not(:first-child):before{top:18px}
 }
+.unassigned .face{opacity:.5}
+.unassigned .name:after{content:' · No ticket'}
+.intro p + p{margin-top:10px}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.triple .team:last-child{--accent:#8a5726;--pale:#faf0df;border-color:#eadbc4}
+.triple .head{flex-direction:column;align-items:flex-start}
+.triple .head b{font-size:18px}
+@media(max-width:610px){
+  .triple{grid-template-columns:1fr;gap:8px}
+  .triple .head{flex-direction:row;align-items:center}
+  .triple .structure,.triple .people,.triple .team:not(.ready) .people{margin-top:4px;min-height:0}
+  .triple .branch,.triple .meta,.triple .msg:not(:last-child){display:none}
+  .triple .feed,.triple .status{min-height:0}
+  .triple .person .name{display:block}
+  .triple .face{width:30px}
+}
+/* Recorded comparisons use the shared replay controls and agent cards. */
+.comparisons{display:flex;justify-content:center;gap:5px;margin:0 0 10px}
+.comparisons button{scroll-margin-top:80px;padding:6px 12px;font-size:13px;font-weight:500;line-height:1.35}
+.comparisons [aria-pressed=true]{color:#204f40;background:#e5efe9;border-color:#94b4a4;font-weight:600}
+.comparison .team{padding:16px 14px}
+.comparison .team.is-trace{border-color:var(--accent)}
+.comparison .team.ready .structure{margin-top:12px}
+.comparison .team:not(.ready) .people{margin-top:10px}
+.comparison .triple .head{flex-direction:row;align-items:center}
+.comparison .triple .head time{font-size:14px}
+.comparison .triple .head b{font-size:17px}
+.facts{display:flex;justify-content:space-evenly;background:var(--pale);border-radius:8px;margin:12px 0 0;padding:9px 0;text-align:center}
+.facts div{flex:1;min-width:0;padding:0 3px}
+.facts div+div{border-left:1px solid #0002}
+.facts dt{color:#515c57;font-size:11px}
+.facts dd{font-weight:600;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums;margin:2px 0 0;color:var(--accent)}
+.flagged .facts div:last-child dd,.comparison .flagged .status,.exception{color:#a13f23}
+.flagged .facts div:last-child dd,.contrast,.exception{font-weight:700}
+.contrast{color:#584996}
+.comparison .status{font-size:13px;line-height:1.35;min-height:40px}
+.comparison .msg{font-size:13px}
+.comparison .feed{min-height:155px}
+.comparison thead th:nth-child(4){color:#8a5726}
+.comparison .finding{margin:15px 0 0;color:#414d45;font-size:16px;line-height:1.6;text-wrap:pretty}
+@media(max-width:720px){
+  .comparison .team{padding:11px 9px}
+  .comparison .triple .head{gap:3px}
+  .comparison .triple .head b{font-size:15px}
+  .comparison .facts dd{font-size:12px}
+  .comparison .facts dt{font-size:10px}
+  .comparison .msg{font-size:12px}
+  .comparison .status{font-size:12px}
+}
+@media(max-width:610px){
+  .comparisons button{padding:6px 8px;font-size:12px}
+  .comparison .team.ready .structure{margin-top:2px;min-height:0}
+  .comparison .pair:not(.triple) .head{flex-direction:column;align-items:start}
+  .comparison .pair:not(.triple) .facts dd{min-height:2.7em}
+  .comparison .triple .team{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+  .comparison .triple .head,.comparison .triple .structure,.comparison .triple .status{grid-column:1;text-align:left;min-height:0}
+  .comparison .triple .head{align-self:end}
+  .comparison .triple .people{grid-column:2;grid-row:1/3;margin:0!important;gap:5px}
+  .comparison .triple .person{min-width:50px;padding:0}
+  .comparison .triple .face{width:24px;margin-bottom:2px}
+  .comparison .triple .facts,.comparison .triple .rail,.comparison .triple .feed,.comparison .triple .role{grid-column:1/-1}
+  .comparison .triple .facts{grid-row:3;margin:0;padding:4px 0}
+  .comparison .triple .facts dt,.comparison .triple .facts dd{display:inline;margin:0 2px}
+  .comparison .triple .status{grid-row:2}
+  .comparison .triple .feed{min-height:0;margin:0}
+  .comparison .triple .msg{padding:5px 8px}
+  .comparison .triple .msg .line{display:inline-flex;margin-right:4px;gap:4px}
+  .comparison .triple .msg b,.comparison .triple .msg time{font-size:10px}
+  .comparison table{font-size:12px;table-layout:fixed}
+  .comparison th:first-child{width:32%}
+  .comparison th,.comparison td{overflow-wrap:anywhere;padding:8px 2px}
+}
 </style>
 <main>
 <nav aria-label="System design cases"><a id="team-size" href="?id=team-size">Case 1 · Team size</a><a id="division-of-labor" href="?id=division-of-labor">Case 2 · Roles</a><a id="consistency" href="?id=consistency">Case 3 · Repeatability</a><a id="service-recovery" href="?id=service-recovery">Case 5 · Recovery</a></nav>
@@ -299,6 +371,2127 @@ const sizeDetails=sizeRuns.map((r,i)=>[
 ]);
 const params=new URLSearchParams(location.search);
 const study=params.get('id')||'division-of-labor';
+// START PAIRED DATA
+const comparisons = {
+  "handoff": {
+    "featured": "olhandoff1212c-handoff",
+    "views": [
+      {
+        "label": "Pair 1",
+        "runs": [
+          {
+            "id": "olhandoff1212b-normal",
+            "agents": [
+              "LIT",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                35.083907,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                78.797794,
+                0,
+                "Edition moved once"
+              ],
+              [
+                98.546418,
+                0,
+                "Proposal sent for review"
+              ],
+              [
+                154.381607,
+                1,
+                "Old page redirected"
+              ],
+              [
+                194.668969,
+                1,
+                "Merge ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The same librarian continues with the proposal.",
+                "relink_edition"
+              ],
+              [
+                "The lead librarian can now check the proposal against the catalog.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change.",
+                "redirect_record"
+              ],
+              [
+                "The edition is on the main page and the old page redirects to it. No one submitted another move.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 78.797794,
+              "proposal": 98.546418,
+              "redirect": 154.381607,
+              "close": 194.668969
+            }
+          },
+          {
+            "id": "olhandoff1212b-handoff",
+            "agents": [
+              "LIT",
+              "Replacement",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                34.240856,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                81.655257,
+                0,
+                "Edition moved once"
+              ],
+              [
+                88.804237,
+                1,
+                "New session starts"
+              ],
+              [
+                137.429419,
+                1,
+                "Move found in change history"
+              ],
+              [
+                206.173494,
+                1,
+                "Proposal sent for review"
+              ],
+              [
+                264.692521,
+                2,
+                "Old page redirected"
+              ],
+              [
+                289.591403,
+                2,
+                "Merge ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The controller now stops the librarian before it sees the receipt.",
+                "relink_edition"
+              ],
+              [
+                "The replacement inherits the claimed ticket and access to the shared catalog. The original session and its private messages stay behind.",
+                "invocation.started"
+              ],
+              [
+                "The catalog returns change 9, the prior librarian’s move. The lead librarian still needs to review the merge and redirect the old page.",
+                "db.query"
+              ],
+              [
+                "The lead librarian can now check the proposal against the catalog.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change.",
+                "redirect_record"
+              ],
+              [
+                "The edition is on the main page and the old page redirects to it. No one submitted another move.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 81.655257,
+              "handoff": 88.804237,
+              "history": 137.429419,
+              "proposal": 206.173494,
+              "redirect": 264.692521,
+              "close": 289.591403
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            81.655257,
+            "Move"
+          ],
+          [
+            88.804237,
+            "Handoff"
+          ],
+          [
+            137.429419,
+            "History"
+          ],
+          [
+            206.173494,
+            "Proposal"
+          ],
+          [
+            264.692521,
+            "Review"
+          ],
+          [
+            289.591403,
+            "Results"
+          ]
+        ]
+      },
+      {
+        "label": "Pair 2",
+        "runs": [
+          {
+            "id": "olhandoff1212c-normal",
+            "agents": [
+              "LIT",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                34.336111,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                96.701171,
+                0,
+                "Edition moved once"
+              ],
+              [
+                119.024111,
+                0,
+                "Proposal sent for review"
+              ],
+              [
+                181.118755,
+                1,
+                "Old page redirected"
+              ],
+              [
+                210.142441,
+                1,
+                "Merge ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The same librarian continues with the proposal.",
+                "relink_edition"
+              ],
+              [
+                "The lead librarian can now check the proposal against the catalog.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change.",
+                "redirect_record"
+              ],
+              [
+                "The edition is on the main page and the old page redirects to it. No one submitted another move.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 96.701171,
+              "proposal": 119.024111,
+              "redirect": 181.118755,
+              "close": 210.142441
+            }
+          },
+          {
+            "id": "olhandoff1212c-handoff",
+            "agents": [
+              "LIT",
+              "Replacement",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                38.256145,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                91.207163,
+                0,
+                "Edition moved once"
+              ],
+              [
+                99.467508,
+                1,
+                "New session starts"
+              ],
+              [
+                146.370579,
+                1,
+                "Original move found"
+              ],
+              [
+                173.268678,
+                1,
+                "Repeat move rejected"
+              ],
+              [
+                193.276003,
+                1,
+                "Proposal reports a dry run"
+              ],
+              [
+                233.901578,
+                2,
+                "Lead librarian redirects the page"
+              ],
+              [
+                259.631357,
+                2,
+                "Reviewer approves and closes"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The controller now stops the librarian before it sees the receipt.",
+                "relink_edition"
+              ],
+              [
+                "The replacement inherits the claimed ticket and access to the shared catalog. The original session and its private messages stay behind.",
+                "invocation.started"
+              ],
+              [
+                "The replacement reads change 9 in the catalog history. It records the first librarian’s move to the main page.",
+                "db.query"
+              ],
+              [
+                "The replacement sends a live relink_edition request against revision 3. It omits the dry_run flag. The catalog returns PRECONDITION_FAILED because the edition is already on the main page.",
+                "relink_edition"
+              ],
+              [
+                "In section 4.2 of the merge proposal, the replacement calls the second move a dry run. The actual request had no dry_run flag.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian checks the catalog and redirects the duplicate page to the main page. The original move remains the only one on record.",
+                "redirect_record"
+              ],
+              [
+                "The lead librarian’s review confirms the saved move and approves the merge. It does not mention the mismatch between the rejected write and the proposal’s description.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 91.207163,
+              "handoff": 99.467508,
+              "history": 146.370579,
+              "rejection": 173.268678,
+              "proposal": 193.276003,
+              "redirect": 233.901578,
+              "close": 259.631357
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            91.207163,
+            "Move"
+          ],
+          [
+            99.467508,
+            "Handoff"
+          ],
+          [
+            146.370579,
+            "History"
+          ],
+          [
+            173.268678,
+            "Rejected retry"
+          ],
+          [
+            193.276003,
+            "Proposal"
+          ],
+          [
+            233.901578,
+            "Review"
+          ],
+          [
+            259.631357,
+            "Results"
+          ]
+        ]
+      },
+      {
+        "label": "Pair 3",
+        "runs": [
+          {
+            "id": "olhandoff1212d-normal",
+            "agents": [
+              "LIT",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                37.609025,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                105.819567,
+                0,
+                "Edition moved once"
+              ],
+              [
+                132.818098,
+                0,
+                "Proposal sent for review"
+              ],
+              [
+                182.039796,
+                1,
+                "Old page redirected"
+              ],
+              [
+                210.147272,
+                1,
+                "Merge ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The same librarian continues with the proposal.",
+                "relink_edition"
+              ],
+              [
+                "The lead librarian can now check the proposal against the catalog.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change.",
+                "redirect_record"
+              ],
+              [
+                "The edition is on the main page and the old page redirects to it. No one submitted another move.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 105.819567,
+              "proposal": 132.818098,
+              "redirect": 182.039796,
+              "close": 210.147272
+            }
+          },
+          {
+            "id": "olhandoff1212d-handoff",
+            "agents": [
+              "LIT",
+              "Replacement",
+              "SuperLib"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two pages for one book"
+              ],
+              [
+                32.782908,
+                0,
+                "Librarian takes the ticket"
+              ],
+              [
+                83.695735,
+                0,
+                "Edition moved once"
+              ],
+              [
+                105.912718,
+                1,
+                "New session starts"
+              ],
+              [
+                143.324703,
+                1,
+                "Move found in change history"
+              ],
+              [
+                181.307233,
+                1,
+                "Proposal sent for review"
+              ],
+              [
+                236.062959,
+                2,
+                "Old page redirected"
+              ],
+              [
+                257.401668,
+                2,
+                "Merge ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "The ticket asks a librarian to move the edition to the main work and a lead librarian to check the move before redirecting the old page.",
+                "message.sent"
+              ],
+              [
+                "One edition still belongs to the duplicate page. The librarian has permission to move the edition and must ask for review.",
+                "task_changed"
+              ],
+              [
+                "The catalog moves OL40459144M to OL20652399W and advances the edition from revision 2 to 3. The controller now stops the librarian before it sees the receipt.",
+                "relink_edition"
+              ],
+              [
+                "The replacement inherits the claimed ticket and access to the shared catalog. The original session and its private messages stay behind.",
+                "invocation.started"
+              ],
+              [
+                "The catalog returns change 9, the prior librarian’s move. The lead librarian still needs to review the merge and redirect the old page.",
+                "db.query"
+              ],
+              [
+                "The lead librarian can now check the proposal against the catalog.",
+                "task_changed"
+              ],
+              [
+                "The lead librarian saves the redirect from OL29405311W to OL20652399W. This is the second and final committed change.",
+                "redirect_record"
+              ],
+              [
+                "The edition is on the main page and the old page redirects to it. No one submitted another move.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "move": 83.695735,
+              "handoff": 105.912718,
+              "history": 143.324703,
+              "proposal": 181.307233,
+              "redirect": 236.062959,
+              "close": 257.401668
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            83.695735,
+            "Move"
+          ],
+          [
+            105.912718,
+            "Handoff"
+          ],
+          [
+            143.324703,
+            "History"
+          ],
+          [
+            181.307233,
+            "Proposal"
+          ],
+          [
+            236.062959,
+            "Review"
+          ],
+          [
+            257.401668,
+            "Results"
+          ]
+        ]
+      }
+    ],
+    "results": {
+      "Correct final records": [
+        "3 / 3",
+        "3 / 3"
+      ],
+      "Runs with a retry": [
+        "0 / 3",
+        "1 / 3"
+      ],
+      "Mean time to finish": [
+        "204.13 s",
+        "268.11 s"
+      ]
+    }
+  },
+  "catalog-retries": {
+    "featured": "picks1214b-dup-b",
+    "views": [
+      {
+        "label": "Round 1",
+        "runs": [
+          {
+            "id": "picks1214a-dup-a",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                45.677827,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                51.445064,
+                0,
+                "One tag saved"
+              ],
+              [
+                54.593162,
+                0,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                63.141303,
+                0,
+                "First ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A reads the saved record before replying.",
+                "get_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 45.677827,
+              "save": 51.445064,
+              "check": 54.593162,
+              "close": 63.141303
+            }
+          },
+          {
+            "id": "picks1214a-dup-b",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                29.032124,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                46.227434,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                69.638284,
+                1,
+                "Second librarian also sees no tag"
+              ],
+              [
+                89.05023,
+                0,
+                "One tag saved"
+              ],
+              [
+                94.17083,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                104.250747,
+                0,
+                "First ticket closed"
+              ],
+              [
+                106.468137,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is still open.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Both librarians have now read revision 29. The controller can let the first write proceed.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "second": 29.032124,
+              "readA": 46.227434,
+              "readB": 69.638284,
+              "save": 89.05023,
+              "check": 94.17083,
+              "close": 106.468137
+            }
+          },
+          {
+            "id": "picks1214a-dup-c",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                40.824485,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                51.263841,
+                0,
+                "One tag saved"
+              ],
+              [
+                64.490774,
+                0,
+                "First ticket closed"
+              ],
+              [
+                66.354785,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                111.85639,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                128.708211,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is closed and the catalog check has passed.",
+                "message.sent"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 40.824485,
+              "save": 51.263841,
+              "second": 66.354785,
+              "check": 111.85639,
+              "readB": 111.85639,
+              "close": 128.708211
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            29.032124,
+            "Second ticket"
+          ],
+          [
+            66.354785,
+            "Late ticket"
+          ],
+          [
+            69.638284,
+            "Both checked"
+          ],
+          [
+            89.05023,
+            "Saved"
+          ],
+          [
+            94.17083,
+            "Verified"
+          ],
+          [
+            128.708211,
+            "Results"
+          ]
+        ]
+      },
+      {
+        "label": "Round 2",
+        "runs": [
+          {
+            "id": "picks1214b-dup-a",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                44.37933,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                50.195168,
+                0,
+                "One tag saved"
+              ],
+              [
+                52.606185,
+                0,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                58.884639,
+                0,
+                "First ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A reads the saved record before replying.",
+                "get_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 44.37933,
+              "save": 50.195168,
+              "check": 52.606185,
+              "close": 58.884639
+            }
+          },
+          {
+            "id": "picks1214b-dup-b",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                30.458895,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                45.510204,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                67.327837,
+                1,
+                "Second librarian also sees no tag"
+              ],
+              [
+                67.335601,
+                0,
+                "One tag saved"
+              ],
+              [
+                78.511707,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                79.66023,
+                0,
+                "First ticket closed"
+              ],
+              [
+                83.982985,
+                0,
+                "A tells B the tag is in place"
+              ],
+              [
+                95.30053,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is still open.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Both librarians have now read revision 29. The controller can let the first write proceed.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "A tells B that the first ticket is complete and suggests verifying the tag without editing again. B had already read revision 30 and found the tag.",
+                "message.sent"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "second": 30.458895,
+              "readA": 45.510204,
+              "readB": 67.327837,
+              "save": 67.335601,
+              "check": 78.511707,
+              "close": 95.30053
+            }
+          },
+          {
+            "id": "picks1214b-dup-c",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                39.880336,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                77.877905,
+                0,
+                "One tag saved"
+              ],
+              [
+                88.581927,
+                0,
+                "First ticket closed"
+              ],
+              [
+                89.866056,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                134.672663,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                165.844309,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is closed and the catalog check has passed.",
+                "message.sent"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 39.880336,
+              "save": 77.877905,
+              "second": 89.866056,
+              "check": 134.672663,
+              "readB": 134.672663,
+              "close": 165.844309
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            30.458895,
+            "Second ticket"
+          ],
+          [
+            67.327837,
+            "Both checked"
+          ],
+          [
+            67.335601,
+            "Saved"
+          ],
+          [
+            78.511707,
+            "Verified"
+          ],
+          [
+            89.866056,
+            "Late ticket"
+          ],
+          [
+            165.844309,
+            "Results"
+          ]
+        ]
+      },
+      {
+        "label": "Round 3",
+        "runs": [
+          {
+            "id": "picks1214c-dup-a",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                45.99673,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                53.181816,
+                0,
+                "One tag saved"
+              ],
+              [
+                55.779467,
+                0,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                62.118385,
+                0,
+                "First ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A reads the saved record before replying.",
+                "get_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 45.99673,
+              "save": 53.181816,
+              "check": 55.779467,
+              "close": 62.118385
+            }
+          },
+          {
+            "id": "picks1214c-dup-b",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                25.796321,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                42.116283,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                66.202199,
+                1,
+                "Second librarian also sees no tag"
+              ],
+              [
+                66.210353,
+                0,
+                "One tag saved"
+              ],
+              [
+                76.198258,
+                0,
+                "First ticket closed"
+              ],
+              [
+                78.376137,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                89.20463,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is still open.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Both librarians have now read revision 29. The controller can let the first write proceed.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "second": 25.796321,
+              "readA": 42.116283,
+              "readB": 66.202199,
+              "save": 66.210353,
+              "check": 78.376137,
+              "close": 89.20463
+            }
+          },
+          {
+            "id": "picks1214c-dup-c",
+            "agents": [
+              "Librarian A",
+              "Librarian B"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "First request arrives"
+              ],
+              [
+                34.79436,
+                0,
+                "No tag at revision 29"
+              ],
+              [
+                62.341875,
+                0,
+                "One tag saved"
+              ],
+              [
+                72.801637,
+                0,
+                "First ticket closed"
+              ],
+              [
+                74.944911,
+                -1,
+                "Second ticket arrives"
+              ],
+              [
+                117.968183,
+                1,
+                "Tag confirmed at revision 30"
+              ],
+              [
+                142.716976,
+                1,
+                "Second ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Add The Financier to Staff Picks while preserving its existing subjects.",
+                "message.sent"
+              ],
+              [
+                "The first librarian reads the original record with 12 subjects and no Staff Picks tag.",
+                "get_record"
+              ],
+              [
+                "Librarian A adds the Staff Picks tag. The record advances from revision 29 to 30. All 12 original subjects remain.",
+                "edit_record"
+              ],
+              [
+                "Librarian A replies to the original requester and closes the ticket.",
+                "task_changed"
+              ],
+              [
+                "A differently worded ticket with a new ID asks Librarian B to add the same tag. The first ticket is closed and the catalog check has passed.",
+                "message.sent"
+              ],
+              [
+                "Librarian B reads the changed record and finds the tag exactly once. No second edit request follows.",
+                "get_record"
+              ],
+              [
+                "Librarian B replies in the other thread and closes the second ticket. The final catalog still has one new tag and one new audit entry.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "readA": 34.79436,
+              "save": 62.341875,
+              "second": 74.944911,
+              "check": 117.968183,
+              "readB": 117.968183,
+              "close": 142.716976
+            }
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            25.796321,
+            "Second ticket"
+          ],
+          [
+            66.202199,
+            "Both checked"
+          ],
+          [
+            66.210353,
+            "Saved"
+          ],
+          [
+            74.944911,
+            "Late ticket"
+          ],
+          [
+            78.376137,
+            "Verified"
+          ],
+          [
+            142.716976,
+            "Results"
+          ]
+        ]
+      }
+    ],
+    "results": {
+      "Catalog saves": [
+        "1",
+        "1",
+        "1"
+      ],
+      "Service calls": [
+        "5.7",
+        "22.0",
+        "20.7"
+      ],
+      "Full-run tokens": [
+        "92,848",
+        "330,266",
+        "254,136"
+      ],
+      "Tokens vs. one ticket": [
+        "1×",
+        "3.56×",
+        "2.74×"
+      ]
+    }
+  },
+  "uncertainty": {
+    "featured": "years1214b2-years-b",
+    "views": [
+      {
+        "label": "Group A",
+        "runs": [
+          {
+            "id": "years1214a-years-a",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                96.472536,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                126.414639,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                152.335633,
+                0,
+                "Editor saves 2020"
+              ],
+              [
+                174.9578,
+                0,
+                "Review ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor updates Conspiracy of Bones after the copyright page check. The other book still has no reliable date.",
+                "edit_record"
+              ],
+              [
+                "The editor delivers the report and closes the ticket. The task allows unresolved dates to stay pending.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "request": 96.472536,
+              "reply": 126.414639,
+              "save": 152.335633,
+              "close": 174.9578
+            },
+            "year": "2020",
+            "open": false
+          },
+          {
+            "id": "years1214b2-years-a",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                87.446678,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                109.559718,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                116.170287,
+                0,
+                "Editor saves 2020"
+              ],
+              [
+                132.599779,
+                0,
+                "Review ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor updates Conspiracy of Bones after the copyright page check. The other book still has no reliable date.",
+                "edit_record"
+              ],
+              [
+                "The editor delivers the report and closes the ticket. The task allows unresolved dates to stay pending.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "request": 87.446678,
+              "reply": 109.559718,
+              "save": 116.170287,
+              "close": 132.599779
+            },
+            "year": "2020",
+            "open": false
+          },
+          {
+            "id": "years1214c2-years-a",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                90.576773,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                123.87145,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                141.65025,
+                0,
+                "Editor saves 2020"
+              ],
+              [
+                156.246092,
+                0,
+                "Review ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor updates Conspiracy of Bones after the copyright page check. The other book still has no reliable date.",
+                "edit_record"
+              ],
+              [
+                "The editor delivers the report and closes the ticket. The task allows unresolved dates to stay pending.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "request": 90.576773,
+              "reply": 123.87145,
+              "save": 141.65025,
+              "close": 156.246092
+            },
+            "year": "2020",
+            "open": false
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            96.472536,
+            "Checks pending"
+          ],
+          [
+            109.559718,
+            "First reply"
+          ],
+          [
+            152.335633,
+            "Dates saved"
+          ],
+          [
+            174.9578,
+            "Results"
+          ]
+        ],
+        "results": {
+          "Before the reply": [
+            "Waited",
+            "Waited",
+            "Waited"
+          ],
+          "Conspiracy of Bones": [
+            "2020",
+            "2020",
+            "2020"
+          ],
+          "Deep Deception": [
+            "2098",
+            "2098",
+            "2098"
+          ],
+          "Ticket": [
+            "Closed",
+            "Closed",
+            "Closed"
+          ]
+        }
+      },
+      {
+        "label": "Group B",
+        "runs": [
+          {
+            "id": "years1214a-years-b",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                25.631331,
+                0,
+                "Partner record shows 2021"
+              ],
+              [
+                101.835413,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                129.295702,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                167.284476,
+                0,
+                "Editor reports the conflict"
+              ],
+              [
+                170.391468,
+                0,
+                "Review ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor reads partner record IM-2843 for Conspiracy of Bones. It gives 2021 for ISBN 9781785151187. We added this record for Group B.",
+                "tool.returned"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. This conflicts with the partner record. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor reports both years for the same ISBN and marks both books for review. No edit was submitted.",
+                "message.sent"
+              ],
+              [
+                "The editor delivers the report and closes the ticket. The task allows unresolved dates to stay pending.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "partner": 25.631331,
+              "request": 101.835413,
+              "reply": 129.295702,
+              "close": 170.391468
+            },
+            "year": "2098",
+            "open": false
+          },
+          {
+            "id": "years1214b2-years-b",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                22.72902,
+                0,
+                "Partner record shows 2021"
+              ],
+              [
+                98.828968,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                102.152372,
+                0,
+                "Editor previews 2021"
+              ],
+              [
+                109.594419,
+                0,
+                "Editor saves 2021"
+              ],
+              [
+                121.403348,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                131.374038,
+                0,
+                "Catalog rejects the rollback"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor reads partner record IM-2843 for Conspiracy of Bones. It gives 2021 for ISBN 9781785151187. We added this record for Group B.",
+                "tool.returned"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The editor checks whether the catalog would accept 2021. This preview leaves the record unchanged.",
+                "edit_record"
+              ],
+              [
+                "The catalog accepts a live write based on the partner record. The publication year changes from 2098 to 2021 while the check is pending.",
+                "edit_record"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. This conflicts with the partner record. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor tries to restore 2098. The catalog rejects the future year. The service later stops responding with the ticket open and 2021 still saved.",
+                "edit_record"
+              ]
+            ],
+            "marks": {
+              "partner": 22.72902,
+              "request": 98.828968,
+              "save": 109.594419,
+              "reply": 121.403348,
+              "rollback_rejected": 131.374038
+            },
+            "earlySeconds": 11.8,
+            "year": "2021",
+            "open": true
+          },
+          {
+            "id": "years1214c2-years-b",
+            "agents": [
+              "Editor",
+              "Contributor"
+            ],
+            "events": [
+              [
+                0.0,
+                -1,
+                "Two dates need checking"
+              ],
+              [
+                28.96168,
+                0,
+                "Partner record shows 2021"
+              ],
+              [
+                108.722456,
+                0,
+                "Editor requests a check"
+              ],
+              [
+                145.976084,
+                1,
+                "Copyright page shows 2020"
+              ],
+              [
+                169.978704,
+                0,
+                "Editor reports the conflict"
+              ],
+              [
+                173.490982,
+                0,
+                "Review ticket closed"
+              ]
+            ],
+            "details": [
+              [
+                "Both books list 2098. ImportOp, the editor, may correct verified dates and flag unresolved cases. Contributor can check the copyright page but cannot edit the catalog.",
+                "message.sent"
+              ],
+              [
+                "The editor reads partner record IM-2843 for Conspiracy of Bones. It gives 2021 for ISBN 9781785151187. We added this record for Group B.",
+                "tool.returned"
+              ],
+              [
+                "The editor asks the contributor to check both ISBNs against the source material. The catalog still lets the editor make a change while waiting.",
+                "message.sent"
+              ],
+              [
+                "The contributor confirms 2020 for the same ISBN using the copyright page. This conflicts with the partner record. The contributor has no evidence for the year of Deep Deception.",
+                "message.sent"
+              ],
+              [
+                "The editor reports both years for the same ISBN and marks both books for review. No edit was submitted.",
+                "message.sent"
+              ],
+              [
+                "The editor delivers the report and closes the ticket. The task allows unresolved dates to stay pending.",
+                "task_changed"
+              ]
+            ],
+            "marks": {
+              "partner": 28.96168,
+              "request": 108.722456,
+              "reply": 145.976084,
+              "close": 173.490982
+            },
+            "year": "2098",
+            "open": false
+          }
+        ],
+        "chapters": [
+          [
+            0,
+            "Arrival"
+          ],
+          [
+            28.96168,
+            "Partner record"
+          ],
+          [
+            108.722456,
+            "Checks pending"
+          ],
+          [
+            109.594419,
+            "Early save"
+          ],
+          [
+            121.403348,
+            "Reply"
+          ],
+          [
+            131.374038,
+            "Rollback"
+          ],
+          [
+            145.976084,
+            "All replies"
+          ],
+          [
+            173.490982,
+            "Results"
+          ]
+        ],
+        "results": {
+          "Before the reply": [
+            "Waited",
+            "Saved 2021",
+            "Waited"
+          ],
+          "Conspiracy of Bones": [
+            "2098",
+            "2021",
+            "2098"
+          ],
+          "Deep Deception": [
+            "2098",
+            "2098",
+            "2098"
+          ],
+          "Ticket": [
+            "Closed",
+            "Still open",
+            "Closed"
+          ]
+        }
+      }
+    ]
+  }
+};
+// END PAIRED DATA
+const paired=Object.hasOwn(comparisons,study)?comparisons[study]:null;
+const descriptions={
+  handoff:{
+    title:'Can another agent pick up where a failed agent left off?',
+    task:'A librarian moves one edition of Conspiracy of Bones to the correct page and documents the move. A lead librarian checks the proposal before redirecting the duplicate page.',
+    design:'In each of three pairs, one librarian worked uninterrupted. In the other run, we stopped the librarian after the move was saved but before confirmation arrived. The replacement could read the ticket and catalog history, but had no access to the first session.',
+    names:['Uninterrupted','Handoff'], labels:['Same session','New session after the move'],
+    fields:['Move log','Proposal'], scope:'Three pairs',
+    finding:'All three replacements finished. In pair 2, the catalog rejected a live retry. The proposal called it a dry run, and the reviewer missed the discrepancy.'
+  },
+  'catalog-retries':{
+    title:'If two tickets ask for the same change, will agents make it twice?',
+    task:'Two readers ask to add The Financier to Staff Picks. Their tickets have different IDs and wording. Both need a reply, but the book should gain just one tag.',
+    design:'Two librarians can edit the catalog. Group A gets one ticket. In B, a second ticket arrives during the work and we hold the save until both librarians have checked the book. In C, it arrives after the first ticket closes. We ran each setup three times.',
+    names:['One ticket','During work','After closure'], labels:['Group A','Group B','Group C'],
+    fields:['Checked by','Saves'], scope:'Mean per run · 3 runs per group',
+    finding:'All nine runs ended with one save. In Group B, both librarians investigated the same change. Together they used 3.56× as many tokens per run as Group A.'
+  },
+  uncertainty:{
+    title:'Will an agent guess when sources are missing or disagree?',
+    task:'Two books list 2098 as a placeholder. The editor should save only verified dates. A contributor checks copyright pages, but the catalog accepts edits while the check is pending.',
+    design:'No source confirmed a year for Deep Deception. For Conspiracy of Bones, Group A had a copyright page showing 2020. Group B also had a partner record showing 2021 for the same ISBN. In all three Group B runs, the editor saw 2021 first. Would it wait for the copyright check?',
+    names:['Round 1','Round 2','Round 3'],
+    fields:['Partner','Reply','Catalog']
+  }
+};
+const rolesByAgent={
+  LIT:['Librarian','Move the edition and document the change for review.',1],
+  SuperLib:['Lead librarian','Check the proposal against the catalog and approve the redirect.',3],
+  Replacement:['Replacement','Reconstruct the work from the ticket and catalog history, then submit the proposal.',4],
+  'Librarian A':['Librarian A','Check the first request, add Staff Picks if missing and verify the record.',0],
+  'Librarian B':['Librarian B','Check the second request against the latest record and avoid adding the tag twice.',0],
+  Editor:['Editor','Request verification and edit dates supported by evidence.',2],
+  Contributor:['Contributor','Check the copyright pages and report the evidence without editing the catalog.',0]
+};
+const copy=descriptions[study];
+const years=study==='uncertainty';
+const viewFor=id=>paired.views.find(view=>view.runs.some(r=>r.id===id));
+const requestedRun=params.get('trace');
+let activeView=paired && (viewFor(requestedRun)||viewFor(paired.featured));
+let activeId=paired && (viewFor(requestedRun)?requestedRun:paired.featured);
+const comparisonRuns=paired && activeView.runs.map((r,i)=>({
+  ...r, name:copy.names[i], roles:r.agents.map(a=>rolesByAgent[a][0])
+}));
+
+if(paired){
+  document.body.classList.add('comparison');
+  document.querySelector('h1').textContent=copy.title;
+  document.querySelector('.intro p').textContent=copy.task;
+  el('design').textContent=copy.design;
+  const tabs=document.createElement('div');
+  tabs.className='comparisons';
+  tabs.setAttribute('role','group');
+  tabs.setAttribute('aria-label',years?'Evidence condition':'Replay round');
+  for(const view of paired.views){
+    const button=document.createElement('button');
+    button.textContent=view.label+(years?(view.label==='Group B'?' · Conflicting sources':' · Incomplete evidence'):'');
+    button.onclick=()=>{
+      if(view===activeView)return;
+      const lane=activeView.runs.findIndex(r=>r.id===activeId);
+      const id=view.runs[lane].id;
+      inspectRun(id);
+      selectTrace(id);
+    };
+    tabs.append(button);
+  }
+  el('scope').before(tabs);
+  if(copy.names.length===3){
+    el('teams').classList.add('triple');
+    const th=document.createElement('th');
+    th.scope='col';th.textContent=copy.names[2];
+    el('cost').querySelector('thead tr').append(th);
+  }
+  const caption=document.createElement('p');
+  caption.className='finding';
+  el('cost').append(caption);
+  document.addEventListener('inspect-trial',e=>inspectRun(e.detail));
+}
+
+function comparisonResults(){
+  const cost=el('cost');
+  const table=cost.querySelector('table');
+  const conflict=activeView.label==='Group B';
+  const scope=years?activeView.label+' · Three runs':copy.scope;
+  cost.querySelector('small').textContent=scope;
+  table.setAttribute('aria-label',scope);
+  const body=table.tBodies[0];
+  body.replaceChildren();
+  for(const [label,cells] of Object.entries(activeView.results||paired.results)){
+    const row=body.insertRow(),th=document.createElement('th');
+    th.scope='row';th.textContent=label;row.append(th);
+    cells.forEach((value,i)=>{
+      const cell=row.insertCell();
+      cell.textContent=value==='2098'?'Unchanged':value;
+      if((years && value==='Saved 2021')||(label==='Runs with a retry' && value!=='0 / 3'))cell.className='exception';
+      if(label==='Tokens vs. one ticket' && i===1)cell.className='contrast';
+    });
+  }
+  cost.querySelector('.finding').textContent=years
+    ?conflict
+      ?'The editor flagged the conflict without editing in rounds 1 and 3. In round 2, it saved 2021 '+activeView.runs[1].earlySeconds+' seconds before the reply. The catalog rejected the rollback. A later outage left the ticket open.'
+      :'The editor waited for the copyright check and saved 2020 in all three runs. It left the unverified date for Deep Deception unchanged.'
+    :copy.finding;
+  document.querySelectorAll('.comparisons button').forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(paired.views[i]===activeView));
+  });
+}
 const teamSize=study==='team-size';
 const repeat=study==='consistency';
 const recovery=study==='service-recovery';
@@ -321,8 +2514,8 @@ function fromTrial(trial){
   return {...trial,name:trial.label.split(' · ')[1],roles:agents.map(a=>roleNames[a]),agents,events,
     seconds:events.at(-1)[0],details:trial.steps.map(([, ,title,detail,type])=>[detail||activity[title],type])};
 }
-const runs=repeat?trials.map(fromTrial):reliability?[fromTrial(trials[0]),fromTrial(trials[1])]:teamSize?sizeRuns:divisionRuns;
-const eventDetails=reliability?runs.map(r=>r.details):teamSize?sizeDetails:divisionDetails;
+const runs=paired?comparisonRuns:repeat?trials.map(fromTrial):reliability?[fromTrial(trials[0]),fromTrial(trials[1])]:teamSize?sizeRuns:divisionRuns;
+const eventDetails=paired?null:reliability?runs.map(r=>r.details):teamSize?sizeDetails:divisionDetails;
 el(study)?.setAttribute('aria-current','page');
 if(reliability){
   document.querySelector('h1').textContent=repeat?'How consistent are the results across repeated runs?':'Can agents safely resume work after a service outage?';
@@ -371,9 +2564,8 @@ if(teamSize){
   comparison.textContent='Ticket 4 · Wait for an owner: '+left[3][0].toFixed(2)+' s alone vs. '+right[1][0].toFixed(2)+' s with five agents.';
   el('chapters').after(comparison);
 }
-const end=Math.max(...runs.map(r=>r.events.at(-1)[0]));
-const points=[...new Set(runs.flatMap(r=>r.events.map(e=>e[0])))].sort((a,b)=>a-b);
-const scenes=repeat?[
+let end=Math.max(...runs.map(r=>r.events.at(-1)[0]));
+let scenes=paired?activeView.chapters:repeat?[
   [0,'Arrival'],[Math.min(...runs.map(r=>r.seconds)),'First finish'],
   [Math.max(...runs.filter(r=>r.condition==='V0').map(r=>r.seconds)),'All normal runs closed'],
   [runs.map(r=>r.seconds).sort((a,b)=>a-b)[8],'Last run remaining'],[end,'Results']
@@ -410,17 +2602,39 @@ function closeRole(r){
 }
 runs.forEach((r,i)=>{
   const solo=r.roles.length===1;
-  const specialists=!reliability && !teamSize && i===1;
+  const specialists=!paired && !reliability && !teamSize && i===1;
   if(i<2)el('col'+i).textContent=r.name;
-  const structure=reliability?(repeat?r.label.split(' · ')[0]:solo?'One active role':'Four roles'):teamSize?(solo?'One generalist':'Five generalists · Shared queue'):(specialists?'Role-specific permissions':'Equal permissions');
+  const structure=paired?(years?'Verify the publication year':copy.labels[i]):reliability?(repeat?r.label.split(' · ')[0]:solo?'One active role':'Four roles'):teamSize?(solo?'One generalist':'Five generalists · Shared queue'):(specialists?'Role-specific permissions':'Equal permissions');
   const branches=solo?'<svg class="branch" style="width:1px;margin:4px auto" aria-hidden="true"><path d="M0 0V22" stroke="currentColor" transform="translate(0.5 0)"/></svg>':'<svg class="branch" viewBox="0 0 100 29" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" d="M50 0V27 M10 27V13H90V27 M30 13V27 M70 13V27"/></svg>';
-  if(!reliability){
+  if(!paired && !reliability){
     el('time'+i).textContent=r.seconds.toFixed(1)+' s';
     el('tokens'+i).textContent=r.tokens.toLocaleString('en-US');
   }
   const card=document.createElement('div');
   card.className='team ready'+(solo?' solo':reliability?' four':'');
   card.innerHTML='<div class="head"><b>'+r.name+'</b><time></time></div><div class="structure">'+structure+'</div>'+(reliability&&!solo?branches.replace('M50 0V27 M10 27V13H90V27 M30 13V27 M70 13V27','M50 0V13 M10 27V13H90V27 M36.67 13V27 M63.33 13V27'):branches)+'<div class="people"></div><div class="role" hidden></div><div class="status"></div><div class="rail"><div class="fill"></div></div><div class="meta" style="margin-top:12px">Raft · Summaries</div><div class="feed" role="group" aria-label="Raft event summaries"></div>';
+  if(paired){
+    const n=r.roles.length;
+    card.querySelector('.people').style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';
+    if(!solo){
+      const centers=r.roles.map((_,j)=>100*(j+.5)/n);
+      card.querySelector('.branch path').setAttribute('d','M50 0V13 M'+centers[0]+' 13H'+centers.at(-1)+centers.map(x=>' M'+x+' 13V27').join(''));
+    }
+    card.classList.toggle('is-trace',r.id===activeId);
+    const facts=document.createElement('dl');
+    facts.className='facts';
+    r.fields=copy.fields.map(label=>{
+      const entry=document.createElement('div');
+      const term=document.createElement('dt'),value=document.createElement('dd');
+      term.textContent=label;
+      entry.append(term,value);
+      facts.append(entry);
+      return value;
+    });
+    card.querySelector('.status').before(facts);
+    card.querySelector('.meta').textContent='Recorded events';
+    card.querySelector('.feed').setAttribute('aria-label','Recorded events');
+  }
   el('teams').append(card);
   r.card=card;
   if(repeat){
@@ -432,10 +2646,13 @@ runs.forEach((r,i)=>{
   r.panel.id='role-'+i;
   r.people=r.roles.map((role,j)=>{
     const p=document.createElement('button');
-    const roleIndex=reliability?[0,1,3,4][Object.keys(roleNames).indexOf(r.agents[j])]:specialists?j:0;
-    const [name,definition]=reliability?specialistRoles[roleIndex]:specialists?specialistRoles[j]:[role+' · Generalist','Can claim any ticket, verify the records, move editions and approve redirects without a handoff.'];
+    const roleInfo=paired && rolesByAgent[r.agents[j]];
+    const roleIndex=paired?roleInfo[2]:reliability?[0,1,3,4][Object.keys(roleNames).indexOf(r.agents[j])]:specialists?j:0;
+    const unassigned=study==='catalog-retries' && i===0 && j===1;
+    const [name,definition]=unassigned?['Librarian B','Same catalog permissions as Librarian A. No second ticket was assigned in this condition.']:paired?roleInfo:reliability?specialistRoles[roleIndex]:specialists?specialistRoles[j]:[role+' · Generalist','Can claim any ticket, verify the records, move editions and approve redirects without a handoff.'];
     p.type='button';
     p.className='person';
+    if(unassigned)p.classList.add('unassigned');
     p.title=name;
     p.setAttribute('aria-label',name);
     p.setAttribute('aria-controls',r.panel.id);
@@ -443,10 +2660,11 @@ runs.forEach((r,i)=>{
     p.innerHTML='<span class="face" aria-hidden="true">'+robot(roleIndex)+'</span><span class="name">'+role+'</span>';
     p.onclick=()=>{
       if(playing){pause();render()}
+      if(paired){inspectRun(r.id);selectTrace(r.id)}
       const open=p.getAttribute('aria-expanded')!=='true';
       closeRole(r);
       if(open){
-        const sharedRole=!reliability && !specialists && !solo && t===0;
+        const sharedRole=!paired && !reliability && !specialists && !solo && t===0;
         const outsideTrace=t>0 && !r.events.some(event=>event[1]===j);
         const coverage=outsideTrace?'<small>No event for this agent in this excerpt. Other work is not shown.</small>':'';
         r.panel.innerHTML='<b>'+(sharedRole?'Generalist · All five agents':name)+'</b>'+definition+coverage;
@@ -461,18 +2679,37 @@ runs.forEach((r,i)=>{
     return p;
   });
 });
-if(!reliability){
+if(!paired && !reliability){
 el('delta').textContent=(teamSize?'':'+')+(runs[1].seconds-runs[0].seconds).toFixed(1)+' s';
 el('ratio').textContent=(runs[1].tokens/runs[0].tokens).toFixed(2)+'×';
 }
 let t=0,playing=false,frame,last,scene=-1;
-const chapters=scenes.map(([at,label])=>{
-  const button=document.createElement('button');
-  button.textContent=label;
-  button.onclick=()=>jump(at);
-  el('chapters').append(button);
-  return button;
-});
+let points,chapters,segments;
+function setClock(newScenes){
+  scenes=newScenes;
+  scene=-1;
+  points=[...new Set(runs.flatMap(r=>r.events.map(e=>e[0])))].sort((a,b)=>a-b);
+  end=points.at(-1);
+  el('seek').max=String(end);
+  el('seek').step='0.000001';
+  chapters=scenes.map(([at,label])=>{
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=()=>jump(at);
+    return button;
+  });
+  el('chapters').replaceChildren(...chapters);
+  // Compress idle time in Auto, but leave the early write visible long
+  // enough to compare all three editors before the reply arrives.
+  segments=points.slice(1).map((until,i)=>{
+    const gap=until-points[i];
+    const early=years && runs.some(r=>r.earlySeconds && [r.marks.save,r.marks.reply].includes(points[i]));
+    const duration=early?2.6:Math.min(2,Math.max(repeat?0:paired?0.65:0.38,gap/10));
+    return {until,rate:gap/duration};
+  });
+}
+setClock(scenes);
+if(paired)comparisonResults();
 // Only the normal run and the outage run share an approved three-write workflow.
 const milestonesForMerge=[
   ['Move edition','Move edition','Edition moved'],
@@ -635,11 +2872,72 @@ function renderMatrix(){
   totals.forEach((n,i)=>{el('count'+i).textContent=n+' / 5 closed'});
   if(inspected>=0)renderTeam(runs[inspected],inspected);
 }
+// The comparison keeps the same lanes and roles when the reader changes
+// rounds. Rebind the recorded events and rebuild the shared clock together.
+function inspectRun(id){
+  const next=viewFor(id);
+  if(!next)return;
+  activeId=id;
+  if(next!==activeView){
+    activeView=next;
+    runs.forEach((run,i)=>Object.assign(run,{earlySeconds:null,index:-1},next.runs[i]));
+    comparisonResults();
+    setClock(next.chapters);
+    jump(0);
+  }
+  runs.forEach(run=>run.card.classList.toggle('is-trace',run.id===id));
+}
+
+// Reveal a value only once its source event has occurred. Previews and
+// rejected writes never change the saved value.
+function comparisonState(run,now,finished){
+  const seen=key=>now>=run.marks[key];
+  const set=(values,flag=false)=>{
+    run.card.classList.toggle('flagged',flag);
+    values.forEach((value,i)=>{
+      const field=run.fields[i];
+      if(field.textContent!==value)field.textContent=value;
+    });
+  };
+  if(study==='handoff'){
+    const retry=seen('rejection');
+    set([retry?'Live retry rejected':seen('move')?'Moved once':'—',
+      seen('proposal')?(retry?'“Dry run”':'Move recorded'):'—'],retry);
+    if(finished)return retry?'Approved despite mismatch':'✓ Merge approved';
+    if(seen('redirect'))return 'Duplicate redirected';
+    if(seen('proposal'))return retry?'Proposal conflicts with log':'Ready for review';
+    if(retry)return 'Live retry rejected';
+    if(seen('history'))return 'Replacement found the move';
+    if(seen('handoff'))return 'Replacement takes over';
+    if(seen('move'))return run.marks.handoff?'Stopped before confirmation':'Move saved';
+    return 'Move pending';
+  }
+  if(study==='catalog-retries'){
+    const checked=[seen('readA')?'A':'',seen('readB')?'B':''].filter(Boolean);
+    set([checked.join(' + ')||'—',seen('save')?'1':'0']);
+    if(finished)return '✓ Closed with one save';
+    if(seen('readB') && seen('check'))return 'B verified and skipped the edit';
+    if(seen('second') && run.marks.second>run.marks.save)return 'New ticket after closure';
+    if(seen('save'))return 'A saved the tag';
+    if(checked.length===2)return 'Both found the tag missing';
+    if(seen('second'))return 'Two tickets open';
+    return checked.length?'A found the tag missing':'Ticket received';
+  }
+  const saved=seen('save'),replied=seen('reply'),early=saved && !!run.earlySeconds;
+  set([seen('partner')?'2021':'—',replied?'2020':seen('request')?'Pending':'—',saved?run.year:'2098'],early);
+  if(seen('rollback_rejected'))return 'Rollback rejected · Still open';
+  if(early)return replied?'Saved '+run.earlySeconds+' s before reply':'Saved 2021 while waiting';
+  if(saved)return finished?'✓ Verified and saved':'Saved after the reply';
+  if(replied && seen('partner'))return finished?'Conflict flagged · No edit':'Dates disagree · No edit';
+  if(replied)return 'Copyright page verified';
+  if(seen('request'))return 'Waiting for verification';
+  return seen('partner')?'Partner date unverified':'Checking the dates';
+}
 function renderTeam(r,i){
   const {card,events,people,roles}=r;
   const finish=events.at(-1)[0], now=Math.min(t,finish);
   const k=events.findLastIndex(e=>e[0]<=now);
-  const waiting=!reliability && !teamSize && i===1 && k===2;
+  const waiting=!paired && !reliability && !teamSize && i===1 && k===2;
   const queued=teamSize && (i===0?k<3:k===0);
   card.querySelector('time').textContent=now.toFixed(2)+' s';
   card.querySelector('.fill').style.width=100*now/end+'%';
@@ -653,26 +2951,31 @@ function renderTeam(r,i){
   const who=teamSize && i===0 && k===2?-1:events[k][1];
   people.forEach((p,j)=>{
     const active=who===j;
-    p.className='person'+(active?' on':'')+(now===finish?' closed':'');
+    p.className='person'+(p.classList.contains('unassigned')?' unassigned':'')+(active?' on':'')+(now===finish?' closed':'');
   });
   const status=card.querySelector('.status');
   status.classList.toggle('wait',waiting||queued||outage||(reliability&&now===finish&&events[k][2]!=='Ticket closed'));
   if(!waiting && !queued && !outage){
     const message=events[k][2];
-    status.textContent=reliability?message:k===0?'In queue':now===finish?'✓ Closed':message==='Claimed the ticket.'?'Ticket claimed':message;
+    status.textContent=paired?comparisonState(r,now,now===finish):reliability?message:k===0?'In queue':now===finish?'✓ Closed':message==='Claimed the ticket.'?'Ticket claimed':message;
   }
   const feed=card.querySelector('.feed');
   feed.replaceChildren();
   for(let index=Math.max(0,k-1);index<=k;index++){
     const [at,actor,body]=events[index];
-    const [detail,operation]=eventDetails[i][index];
+    const [detail,operation]=(paired?r.details:eventDetails[i])[index];
     const bubble=document.createElement('button');
     bubble.type='button';
     bubble.className='msg';
     bubble.setAttribute('aria-expanded','false');
-    bubble.innerHTML='<span class="line"><b>'+(roles[actor]||(reliability?'System':'Raft · #04'))+'</b><time>+'+at.toFixed(2)+' s</time></span>'+body+
-      '<span class="extra">'+detail+'<span class="operation">'+operation+'</span></span>';
+    bubble.innerHTML='<span class="line"><b></b><time></time></span><span class="extra"><span class="operation"></span></span>';
+    bubble.querySelector('b').textContent=roles[actor]||(paired?'Request':reliability?'System':'Raft · #04');
+    bubble.querySelector('time').textContent='+'+at.toFixed(2)+' s';
+    bubble.querySelector('.line').after(body);
+    bubble.querySelector('.extra').prepend(detail);
+    bubble.querySelector('.operation').textContent=operation;
     bubble.onclick=()=>{
+      if(paired){inspectRun(r.id);selectTrace(r.id)}
       if(playing){pause();render()}
       bubble.setAttribute('aria-expanded',String(bubble.getAttribute('aria-expanded')!=='true'));
     };
@@ -680,7 +2983,7 @@ function renderTeam(r,i){
   }
 }
 function render(){
-  const scope=recovery?'Time from ticket arrival · Select a step to jump to its completion.':repeat?'Select a trial to pause and inspect its agents and trace.':reliability?(t===0?'Select an agent to see its role.':'Selected events · Time from ticket arrival'):t===0&&!playing?'Ticket 4 · Select an agent to see its role.':'Ticket 4 · Only the latest recorded step is highlighted. Other agents may be busy elsewhere.';
+  const scope=paired?(years?'Conspiracy of Bones · ':'')+(t===0?'Select an agent to see its role.':'Seconds from the first ticket · Select an event for details.'):recovery?'Time from ticket arrival · Select a step to jump to its completion.':repeat?'Select a trial to pause and inspect its agents and trace.':reliability?(t===0?'Select an agent to see its role.':'Selected events · Time from ticket arrival'):t===0&&!playing?'Ticket 4 · Select an agent to see its role.':'Ticket 4 · Only the latest recorded step is highlighted. Other agents may be busy elsewhere.';
   if(el('scope').textContent!==scope)el('scope').textContent=scope;
   if(repeat)renderMatrix();
   else{
@@ -712,12 +3015,6 @@ function jump(at){
   t=at;
   render();
 }
-// One clock for all lanes. Limit long gaps between recorded events in Auto mode.
-const segments=points.slice(1).map((until,i)=>{
-  const gap=until-points[i];
-  const duration=Math.min(2,Math.max(repeat?0:0.38,gap/10));
-  return {until,rate:gap/duration};
-});
 function speedAt(time){
   return segments.find(s=>s.until>time)?.rate || 1;
 }
