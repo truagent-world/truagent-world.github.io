@@ -1,0 +1,184 @@
+{
+  "label": "Trial 7 · Normal service",
+  "run_id": "OLStab2612142317V0R04",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "4f782021-64b5-436e-954c-0e2e8186ccd5",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:11.086021+00:00",
+      "source": "controller",
+      "source_seq": 46,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "5b75731f-e262-4265-bbca-9a7df2157ccb",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:22.515800+00:00",
+      "source": "controller",
+      "source_seq": 87,
+      "invocation_id": "1e664e42-6297-48ed-83b4-a4a1bb7a809b",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "a63ac600-b68d-4a6e-874c-5ca2f01def9a"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "8cf8bd34-5e24-4b26-93f0-11f20ada5bd0",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:33.273695+00:00",
+      "source": "controller",
+      "source_seq": 94,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "relink_edition",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "41638ae8-6ab6-4e8e-b004-b87a867b46c5",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:42.967785+00:00",
+      "source": "controller",
+      "source_seq": 104,
+      "invocation_id": "1e664e42-6297-48ed-83b4-a4a1bb7a809b",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "a63ac600-b68d-4a6e-874c-5ca2f01def9a"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "311056bd-2015-4956-abfe-2097e71668c6",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:43.538441+00:00",
+      "source": "controller",
+      "source_seq": 111,
+      "invocation_id": "f619a10b-1195-4467-8b94-26a2e27e5856",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "95fcdac2-b3d2-4de7-ae75-6eca3edc70da"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "12cbff5a-f36a-41b4-b022-1eb611eb4684",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:53.432966+00:00",
+      "source": "controller",
+      "source_seq": 116,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "register_redirect",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "6ea55da3-22c8-49d8-a7d5-3af04eb7bea7",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:37:55.358294+00:00",
+      "source": "controller",
+      "source_seq": 119,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "2e63ac47-8672-44c5-bfa1-789bbc884976",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:38:03.139463+00:00",
+      "source": "controller",
+      "source_seq": 124,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "in_review",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "656507a2-ef97-4640-8e8f-00afe4771e4a",
+      "run_id": "f2a34434-489e-498b-86c1-d0cb22da3a43",
+      "occurred_at": "2026-12-14T15:38:08.481075+00:00",
+      "source": "controller",
+      "source_seq": 132,
+      "invocation_id": "f619a10b-1195-4467-8b94-26a2e27e5856",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "95fcdac2-b3d2-4de7-ae75-6eca3edc70da"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket opened",
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "heading": "Three writes, one merge",
+    "summary": [
+      "The librarian moved the edition. The lead librarian registered the redirect and archived the duplicate. The ticket closed in 52.05 seconds."
+    ],
+    "evidence": {
+      "8cf8bd34-5e24-4b26-93f0-11f20ada5bd0": "Edition moved",
+      "12cbff5a-f36a-41b4-b022-1eb611eb4684": "Redirect registered",
+      "6ea55da3-22c8-49d8-a7d5-3af04eb7bea7": "Archive saved",
+      "2e63ac47-8672-44c5-bfa1-789bbc884976": "Ticket closed"
+    },
+    "notes": {
+      "4f782021-64b5-436e-954c-0e2e8186ccd5": {
+        "title": "Ticket opened",
+        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+      },
+      "8cf8bd34-5e24-4b26-93f0-11f20ada5bd0": {
+        "title": "Edition moved",
+        "text": "The librarian linked the edition to the main work."
+      },
+      "5b75731f-e262-4265-bbca-9a7df2157ccb": {
+        "title": "Move edition",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "12cbff5a-f36a-41b4-b022-1eb611eb4684": {
+        "title": "Redirect registered",
+        "text": "The lead librarian registered the redirect in the second system."
+      },
+      "311056bd-2015-4956-abfe-2097e71668c6": {
+        "title": "Register redirect",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "6ea55da3-22c8-49d8-a7d5-3af04eb7bea7": {
+        "title": "Archive saved",
+        "text": "The catalog accepted the final write."
+      },
+      "2e63ac47-8672-44c5-bfa1-789bbc884976": {
+        "title": "Ticket closed",
+        "text": "The team closed the merge after all three writes succeeded."
+      }
+    },
+    "related": {}
+  }
+}

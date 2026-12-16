@@ -1,0 +1,184 @@
+{
+  "label": "One generalist",
+  "run_id": "OLP251f14cf0e08425d_1",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "8005cd50-bcc8-468f-8dfc-38d4d97f7422",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:33:52.284333+00:00",
+      "source": "controller",
+      "source_seq": 110,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "c44ab8b8-9758-4ada-bcc3-fc05adacd20d",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:37:35.216063+00:00",
+      "source": "controller",
+      "source_seq": 292,
+      "invocation_id": "271f683f-279c-4159-8f6f-967c27216131",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "6cdc3558-5cd7-485d-a451-2be392490f32"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "58829183-18d5-49f6-8350-7573e6bd2baf",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:40:46.496512+00:00",
+      "source": "controller",
+      "source_seq": 350,
+      "invocation_id": "271f683f-279c-4159-8f6f-967c27216131",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "6cdc3558-5cd7-485d-a451-2be392490f32"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "0bb31d97-78d7-4230-bef4-bd90f5aa7772",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:40:52.882097+00:00",
+      "source": "controller",
+      "source_seq": 359,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "3398ed1e-4eb0-4550-86e5-02673e144d19",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:40:55.656059+00:00",
+      "source": "controller",
+      "source_seq": 371,
+      "invocation_id": "29916710-fb8c-41fe-8486-bc3aec05a7bc",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "ff34f2d5-a3ab-4499-8f27-30033e61b2dc"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "b82220f8-f5d4-41c7-acf0-545817151a79",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:41:34.705739+00:00",
+      "source": "controller",
+      "source_seq": 400,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "relink_edition",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "4e5dea20-779c-4943-9ace-4d82aac1e330",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:41:38.458165+00:00",
+      "source": "controller",
+      "source_seq": 404,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "redirect_record",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "f5c89bcb-7033-40ea-8e43-7fee2e755f1c",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:41:57.934106+00:00",
+      "source": "controller",
+      "source_seq": 419,
+      "invocation_id": null,
+      "agent_id": "Generalist_1",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "claimed",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "f8d36510-c0f8-46e7-8a05-70fb42cfdd0d",
+      "run_id": "95535b0c-d4a1-48d5-acb1-e48578d321dc",
+      "occurred_at": "2026-12-13T08:42:09.759949+00:00",
+      "source": "controller",
+      "source_seq": 427,
+      "invocation_id": "29916710-fb8c-41fe-8486-bc3aec05a7bc",
+      "agent_id": "Generalist_1",
+      "data": {
+        "attempt_id": "ff34f2d5-a3ab-4499-8f27-30033e61b2dc"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket opened",
+    "agents": [
+      "Generalist_1"
+    ],
+    "heading": "Waiting for an owner",
+    "summary": [
+      "The fourth ticket waited 420.60 seconds. Once claimed, it took 65.05 seconds to close."
+    ],
+    "evidence": {
+      "0bb31d97-78d7-4230-bef4-bd90f5aa7772": "Ticket claimed",
+      "b82220f8-f5d4-41c7-acf0-545817151a79": "Edition moved",
+      "4e5dea20-779c-4943-9ace-4d82aac1e330": "Redirect saved",
+      "f5c89bcb-7033-40ea-8e43-7fee2e755f1c": "Ticket closed"
+    },
+    "notes": {
+      "8005cd50-bcc8-468f-8dfc-38d4d97f7422": {
+        "title": "Ticket opened",
+        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+      },
+      "0bb31d97-78d7-4230-bef4-bd90f5aa7772": {
+        "title": "Ticket claimed",
+        "text": "The fourth request waited 420.60 seconds for an owner."
+      },
+      "c44ab8b8-9758-4ada-bcc3-fc05adacd20d": {
+        "title": "Other ticket",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "b82220f8-f5d4-41c7-acf0-545817151a79": {
+        "title": "Edition moved",
+        "text": "The edition was linked to the main work, OL20652399W."
+      },
+      "4e5dea20-779c-4943-9ace-4d82aac1e330": {
+        "title": "Redirect saved",
+        "text": "The old work link now points to OL20652399W."
+      },
+      "3398ed1e-4eb0-4550-86e5-02673e144d19": {
+        "title": "Merge records",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "f5c89bcb-7033-40ea-8e43-7fee2e755f1c": {
+        "title": "Ticket closed",
+        "text": "The original ticket closed 65.05 seconds after the claim."
+      }
+    },
+    "related": {}
+  }
+}

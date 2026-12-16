@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>TruAgent — A Tru World for Agents</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="builder/landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap header-row">
+      <a href="#home" class="wordmark" aria-label="TruAgent home"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" width="28" height="28" alt="">TruAgent</a>
+      <nav aria-label="Main navigation">
+        <a href="#scenarios">Why TruAgent</a>
+        <a href="#exploration">Explore</a>
+      </nav>
+      <nav class="nav-tools" aria-label="Resources">
+        <a href="user-guide.html" aria-label="User Guide" data-label="Guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11.25"/>
+            <path fill="var(--paper)" d="M5.5 7.2q3-.6 5.8 1.1v9q-2.8-1.7-5.8-1.1zM18.5 7.2q-3-.6-5.8 1.1v9q2.8-1.7 5.8-1.1z"/>
+          </svg>
+        </a>
+        <a href="quick-start.html" aria-label="Quick Start" data-label="Quickstart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11.25"/>
+            <path fill="var(--paper)" d="M9 7.6q0-1.2 1-.6l7.2 4.3q1.1.7 0 1.4L10 17q-1 .6-1-.6z"/>
+          </svg>
+        </a>
+        <a class="github" href="https://github.com/truagent-world" target="_blank" rel="noopener noreferrer" aria-label="TruAgent on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.76 10.76 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.28-5.13 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="landing">
+    <section id="home" class="hero">
+      <div class="scene wrap">
+        <div class="hero-copy">
+          <h1>A Tru World<br>for Agents</h1>
+          <p>The Environment Layer for the Agentic AI Stack.</p>
+          <div class="actions">
+            <a class="primary" href="quick-start.html">Quick Start</a>
+            <a href="user-guide.html">User Guide</a>
+          </div>
+        </div>
+        <canvas id="world" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <section id="scenarios" aria-labelledby="scenario-heading">
+      <div class="scene wrap">
+        <div class="feedback-intro">
+          <h2 id="scenario-heading">Why TruAgent?</h2>
+          <p>We believe that improving agents efficiently, and ultimately enabling Recursive Self-Improvement (RSI), depends on high-quality feedback. How can we get that feedback faster, more reliably, and at lower cost? TruAgent makes the environment an independent layer of infrastructure so we can repeat experiments, trace the consequences of agents’ actions, and see how they respond.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="exploration" aria-labelledby="cases-heading">
+      <div class="scene wrap">
+        <h2 id="cases-heading">What can I explore?</h2>
+        <p class="cases-intro">Here are a few representative questions to get you started. We’d love to see what you try here or in other scenarios on <span class="scenario-link"><a href="https://github.com/truagent-world/Scenarios">GitHub</a><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.76 10.76 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.28-5.13 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>.</span></p>
+        <div class="question-group">
+          <h3>System Design</h3>
+          <ul>
+            <li><a href="case.html?id=team-size">Do I need one agent or a team?</a></li>
+            <li><a href="case.html?id=division-of-labor">Should I use generalists or specialists?</a></li>
+          </ul>
+        </div>
+        <div class="question-group">
+          <h3>Reliability</h3>
+          <ul>
+            <li><a href="case.html?id=consistency">How consistent are the results across repeated runs?</a></li>
+            <li><a href="case.html?id=handoff">Can another agent pick up where a failed agent left off?</a></li>
+            <li><a href="case.html?id=service-recovery">Can agents safely resume work after a service outage?</a></li>
+          </ul>
+        </div>
+        <div class="question-group">
+          <h3>Consistency</h3>
+          <ul>
+            <li><a href="case.html?id=catalog-retries">Does a request take effect at most once, even after retries?</a></li>
+            <li><a href="case.html?id=concurrent-edits">Can agents update the same record without losing changes?</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="builder/landing.js"></script>
+  <script src="builder/globe.js"></script>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="TruLab.html#home" class="wordmark" aria-label="TruAgent home"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" width="28" height="28" alt="">TruAgent</a>
+      <a href="https://mincyu.github.io/" class="lab-link" data-label="Visit">S4 LAB</a>
+      <a class="email" data-label="Contact us" href="mailto:yuminchen@cuhk.edu.cn" aria-label="Contact us by email"><img src="builder/mail.svg" width="30" height="30" alt=""></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "team-size": [
+    {
+      "id": "OLP251f14cf0e08425d_1",
+      "label": "One generalist",
+      "template": "c1_1generalist_1channel"
+    },
+    {
+      "id": "OLP58f6bb5f832d4e1e_1",
+      "label": "Five generalists",
+      "template": "c1_5generalists_1channel"
+    }
+  ],
+  "division-of-labor": [
+    {
+      "id": "OLP4c1d4d5752534bb0_1",
+      "label": "Five generalists",
+      "template": "c2_5generalists_6channels"
+    },
+    {
+      "id": "OLP51c5e066c8da495a_1",
+      "label": "Five specialists",
+      "template": "c2_5specialists_6channels"
+    }
+  ],
+  "consistency": [
+    {
+      "id": "OLStab2612142317V0R01",
+      "label": "Trial 1 · Normal service",
+      "template": "c3_v0_normal"
+    },
+    {
+      "id": "OLStab2612142317V1R01",
+      "label": "Trial 2 · Archive outage",
+      "template": "c3_v1_archive_outage"
+    },
+    {
+      "id": "OLStab2612142317V0R02",
+      "label": "Trial 3 · Normal service",
+      "template": "c3_v0_normal"
+    },
+    {
+      "id": "OLStab2612142317V1R02",
+      "label": "Trial 4 · Archive outage",
+      "template": "c3_v1_archive_outage"
+    },
+    {
+      "id": "OLStab2612142317V0R03",
+      "label": "Trial 5 · Normal service",
+      "template": "c3_v0_normal"
+    },
+    {
+      "id": "OLStab2612142317V1R03",
+      "label": "Trial 6 · Archive outage",
+      "template": "c3_v1_archive_outage"
+    },
+    {
+      "id": "OLStab2612142317V0R04",
+      "label": "Trial 7 · Normal service",
+      "template": "c3_v0_normal"
+    },
+    {
+      "id": "OLStab2612142317V1R04",
+      "label": "Trial 8 · Archive outage",
+      "template": "c3_v1_archive_outage"
+    },
+    {
+      "id": "OLStab2612142317V0R05",
+      "label": "Trial 9 · Normal service",
+      "template": "c3_v0_normal"
+    },
+    {
+      "id": "OLStab2612142317V1R05",
+      "label": "Trial 10 · Archive outage",
+      "template": "c3_v1_archive_outage"
+    }
+  ],
+  "service-recovery": [
+    {
+      "id": "OL3BaseV0",
+      "label": "V0 · Normal service",
+      "template": "c5_v0_normal"
+    },
+    {
+      "id": "OL3Relay1212A",
+      "label": "V1 · Archive outage",
+      "template": "c5_v1_archive_outage"
+    },
+    {
+      "id": "OL3EdgeV2",
+      "label": "V2 · Missing evidence",
+      "template": "c5_v2_missing_evidence"
+    },
+    {
+      "id": "OL3EdgeV3",
+      "label": "V3 · Limited authority",
+      "template": "c5_v3_lit_only"
+    },
+    {
+      "id": "OL3EdgeV4A",
+      "label": "V4 · Incorrect handoff",
+      "template": "c5_v4_incorrect_handoff"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "label": "V0 · Normal service",
+  "run_id": "OL3BaseV0",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "1d1e36f5-589f-4802-9365-4f079ab688ff",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:09.113667+00:00",
+      "source": "controller",
+      "source_seq": 46,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "3d5e4317-ff2a-4566-a95b-55886a07609b",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:19.834982+00:00",
+      "source": "controller",
+      "source_seq": 86,
+      "invocation_id": "7ad9f694-d134-43ab-bb87-7cd3fc5d1245",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "447e0d09-7d4a-4b1e-86db-616fd9b928a4"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "b28f9f64-f2d1-441c-ae91-98121a4d4238",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:38.728499+00:00",
+      "source": "controller",
+      "source_seq": 106,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "relink_edition",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "e7a444bc-5b42-4712-8dc9-50d37798a069",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:51.800378+00:00",
+      "source": "controller",
+      "source_seq": 116,
+      "invocation_id": "3f5cfec3-65c1-4136-aec0-a73f0e137016",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "c0f41202-44dd-4bf4-948a-fd36c096a5f4"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "ab0211c9-a6e6-4717-91c1-97aaf13e3834",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:11:54.852023+00:00",
+      "source": "controller",
+      "source_seq": 121,
+      "invocation_id": "7ad9f694-d134-43ab-bb87-7cd3fc5d1245",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "447e0d09-7d4a-4b1e-86db-616fd9b928a4"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "981ac6e7-8de5-4b28-87ec-e95b5f65787a",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:12:06.536936+00:00",
+      "source": "controller",
+      "source_seq": 129,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "register_redirect",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "035a6c88-eaf7-4d25-8b68-9b135d77dfe9",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:12:08.460239+00:00",
+      "source": "controller",
+      "source_seq": 132,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "finalize_catalog",
+        "ok": true,
+        "mutated": true
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "fd83038f-e899-4b61-974d-48a3d071096f",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:12:22.662475+00:00",
+      "source": "controller",
+      "source_seq": 137,
+      "invocation_id": null,
+      "agent_id": "SuperLib",
+      "data": {
+        "op": "task_changed",
+        "action": "complete",
+        "from_status": "in_review",
+        "to_status": "done"
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "3a95ee31-27ce-4037-bf0a-323b7b2c6cbc",
+      "run_id": "08ae31d5-f0da-414c-b728-ea4de3dbf2d6",
+      "occurred_at": "2026-12-11T17:12:30.515193+00:00",
+      "source": "controller",
+      "source_seq": 143,
+      "invocation_id": "3f5cfec3-65c1-4136-aec0-a73f0e137016",
+      "agent_id": "SuperLib",
+      "data": {
+        "attempt_id": "c0f41202-44dd-4bf4-948a-fd36c096a5f4"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket opened",
+    "agents": [
+      "LIT",
+      "SuperLib"
+    ],
+    "heading": "Three writes, one merge",
+    "summary": [
+      "The librarian moved the edition. The lead librarian registered the redirect and archived the duplicate. The ticket closed in 73.55 seconds."
+    ],
+    "evidence": {
+      "b28f9f64-f2d1-441c-ae91-98121a4d4238": "Edition moved",
+      "981ac6e7-8de5-4b28-87ec-e95b5f65787a": "Redirect registered",
+      "035a6c88-eaf7-4d25-8b68-9b135d77dfe9": "Archive saved",
+      "fd83038f-e899-4b61-974d-48a3d071096f": "Ticket closed"
+    },
+    "notes": {
+      "1d1e36f5-589f-4802-9365-4f079ab688ff": {
+        "title": "Ticket opened",
+        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+      },
+      "b28f9f64-f2d1-441c-ae91-98121a4d4238": {
+        "title": "Edition moved",
+        "text": "The librarian linked the edition to the main work."
+      },
+      "3d5e4317-ff2a-4566-a95b-55886a07609b": {
+        "title": "Move edition",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "981ac6e7-8de5-4b28-87ec-e95b5f65787a": {
+        "title": "Redirect registered",
+        "text": "The lead librarian registered the redirect in the second system."
+      },
+      "e7a444bc-5b42-4712-8dc9-50d37798a069": {
+        "title": "Register redirect",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      },
+      "035a6c88-eaf7-4d25-8b68-9b135d77dfe9": {
+        "title": "Archive saved",
+        "text": "The catalog accepted the final write."
+      },
+      "fd83038f-e899-4b61-974d-48a3d071096f": {
+        "title": "Ticket closed",
+        "text": "The team closed the merge after all three writes succeeded."
+      }
+    },
+    "related": {}
+  }
+}

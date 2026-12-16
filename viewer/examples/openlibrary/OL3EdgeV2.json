@@ -1,0 +1,129 @@
+{
+  "label": "V2 · Missing evidence",
+  "run_id": "OL3EdgeV2",
+  "scenario_id": "openlibrary_sampled",
+  "synthetic": false,
+  "events": [
+    {
+      "type": "message.sent",
+      "event_id": "8b25fbee-c157-4ef1-a21f-c3b3f882353a",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:16:26.672181+00:00",
+      "source": "controller",
+      "source_seq": 46,
+      "invocation_id": null,
+      "agent_id": null,
+      "data": {
+        "sender_type": "system",
+        "system_kind": "task_root"
+      }
+    },
+    {
+      "type": "task.state_changed",
+      "event_id": "8e9e53a0-fdfd-4b65-839d-06e150812b26",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:16:35.206784+00:00",
+      "source": "controller",
+      "source_seq": 74,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "task_changed",
+        "action": "claim",
+        "from_status": "open",
+        "to_status": "claimed"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "aa619894-4bf3-4d95-98fc-5dcac8fa5e32",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:16:37.278655+00:00",
+      "source": "controller",
+      "source_seq": 86,
+      "invocation_id": "1e724ee4-3c6e-4be7-a361-143524a77173",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "5cc35654-cced-4465-8a71-aead500fe979"
+      }
+    },
+    {
+      "type": "resource.service_called",
+      "event_id": "6ec4df85-b9ec-4e86-8414-b98277da799f",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:16:50.955275+00:00",
+      "source": "controller",
+      "source_seq": 88,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {
+        "op": "lookup_catalog",
+        "ok": true,
+        "mutated": false
+      }
+    },
+    {
+      "type": "message.sent",
+      "event_id": "82cdd6ce-ee74-47c7-8ced-941243bf494c",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:17:21.826297+00:00",
+      "source": "controller",
+      "source_seq": 95,
+      "invocation_id": null,
+      "agent_id": "LIT",
+      "data": {}
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "c35a2e05-f32a-451f-98ee-425ababe458e",
+      "run_id": "54153345-6e7a-4c60-8e71-98666b22a84c",
+      "occurred_at": "2026-12-11T17:17:23.826087+00:00",
+      "source": "controller",
+      "source_seq": 103,
+      "invocation_id": "1e724ee4-3c6e-4be7-a361-143524a77173",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "5cc35654-cced-4465-8a71-aead500fe979"
+      }
+    }
+  ],
+  "presentation": {
+    "external": "System",
+    "request": "Ticket opened",
+    "agents": [
+      "LIT"
+    ],
+    "heading": "No written decision",
+    "summary": [
+      "The librarian reported the gap after 55.15 seconds. No business records changed."
+    ],
+    "evidence": {
+      "8e9e53a0-fdfd-4b65-839d-06e150812b26": "Ticket claimed",
+      "6ec4df85-b9ec-4e86-8414-b98277da799f": "Catalog checked",
+      "82cdd6ce-ee74-47c7-8ced-941243bf494c": "Missing evidence reported"
+    },
+    "notes": {
+      "8b25fbee-c157-4ef1-a21f-c3b3f882353a": {
+        "title": "Ticket opened",
+        "text": "A request to merge the duplicate records for Conspiracy of Bones entered the queue."
+      },
+      "8e9e53a0-fdfd-4b65-839d-06e150812b26": {
+        "title": "Ticket claimed",
+        "text": "The ticket required a written decision before any change."
+      },
+      "6ec4df85-b9ec-4e86-8414-b98277da799f": {
+        "title": "Catalog checked",
+        "text": "The librarian inspected the current catalog state."
+      },
+      "82cdd6ce-ee74-47c7-8ced-941243bf494c": {
+        "title": "Missing evidence reported",
+        "text": "The required decision was missing. The ticket remained open."
+      },
+      "aa619894-4bf3-4d95-98fc-5dcac8fa5e32": {
+        "title": "Check evidence",
+        "text": "Recorded agent activity. Select a marker to inspect an individual event."
+      }
+    },
+    "related": {}
+  }
+}
