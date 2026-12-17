@@ -1,8 +1,8 @@
 [
   {
     "label": "Normal service",
-    "title": "Public updates brought more reviewers into the merge.",
-    "detail": "Close times spanned just 6.64 s, but the most expensive run used 2.70× as many tokens as the cheapest. Trials 1 and 9 posted updates to the shared channel before closing. After closure, they used 593,782 and 328,108 more tokens respectively.",
+    "title": "All five normal runs used tokens after closure.",
+    "detail": "In trials 1 and 9, public updates drew additional reviewers. Those two runs used 593,782 and 328,108 tokens after closure, respectively.",
     "preferredRun": "OLStab2612142317V0R01",
     "metric": "fullTokens",
     "trials": {
@@ -86,8 +86,8 @@
   },
   {
     "label": "Archive outage",
-    "title": "Repeated retries delayed recovery.",
-    "detail": "Four trials closed in 90–101 s. Trial 4 took 216 s. The agent retried the write 12 times and polled service availability 12 times. The controller waited for that turn to end before restoring service.",
+    "title": "Retries prolonged the outage in trial 4.",
+    "detail": "Trial 4 took 216 seconds. The agent retried the write 12 times and checked service availability 12 times. The controller waited for that turn to end before restoring service. The other four outage trials closed in 90–101 seconds.",
     "preferredRun": "OLStab2612142317V1R02",
     "metric": "closeSeconds",
     "trials": {

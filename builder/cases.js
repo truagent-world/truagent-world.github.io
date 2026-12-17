@@ -98,19 +98,46 @@ const cases = {
 const id = new URLSearchParams(location.search).get('id');
 const get = name => document.getElementById(name);
 
-function showReport(html) {
-  const content = get('case-content');
-  content.classList.add('case-report');
-  content.innerHTML = html;
-  const conclusion = content.querySelector('.case-conclusion');
-  if (conclusion) get('case-trace').after(conclusion);
-  for (const table of content.querySelectorAll('table')) {
-    const headers = table.tHead.rows[0].cells;
-    for (const row of table.tBodies[0].rows) {
-      for (const cell of row.cells) cell.dataset.column = headers[cell.cellIndex].textContent;
+function showStudy(example) {
+  const trace = get('case-trace');
+  trace.dataset.study = id;
+  trace.hidden = false;
+  get('trace-heading').textContent = 'Trace';
+  get('trace-hint').textContent = 'Select a topic to highlight its events.';
+  get('example').classList.add('system-design');
+  get('main').classList.toggle('division-of-labor', id === 'division-of-labor');
+  get('trace-link').closest('.actions').remove();
+
+  // The replay owns the task, experiment design and results. The discussion follows the trace.
+  const replay = document.createElement('iframe');
+  replay.setAttribute('aria-label', 'Replay · ' + example.title);
+  replay.src = 'replay.html?id=' + id + '&v=split-4';
+  const systemDesign = id === 'team-size' || id === 'division-of-labor';
+  const requested = new URLSearchParams(location.search).get('trace');
+  if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
+  replay.addEventListener('load', () => {
+    const main = replay.contentDocument?.querySelector('main');
+    if (!main) return;
+    if (!systemDesign) {
+      const active = new URL(replay.contentWindow.location.href).searchParams.get('trace');
+      if (active && /^[a-zA-Z0-9_]+$/.test(active)) document.dispatchEvent(new CustomEvent('replay-run', {detail:active}));
     }
-  }
-  return conclusion;
+    new ResizeObserver(() => {
+      replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
+    }).observe(main);
+    // These figures live inside the replay, which grows to its full height on load.
+    if (id === 'catalog-retries') {
+      const showFigures = () => {
+        if (['#figures','#workflows'].includes(location.hash)) {
+          main.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
+        }
+      };
+      window.addEventListener('hashchange',showFigures);
+      requestAnimationFrame(() => requestAnimationFrame(showFigures));
+    }
+  });
+  get('case-content').replaceWith(replay);
+  trace.insertAdjacentHTML('afterend', example.report);
 }
 
 function showExample(example) {
@@ -139,63 +166,9 @@ if (!Object.hasOwn(cases, id)) {
   const example = cases[id];
   document.title = example.title + ' · TruAgent';
   get('scenario-name').textContent = example.label || example.scenario;
-  const systemDesign = id === 'team-size' || id === 'division-of-labor';
-  get('main').classList.toggle('division-of-labor', id === 'division-of-labor');
-  const hasReplay = Object.hasOwn(openLibraryReports, id);
-  get('example').classList.toggle('system-design', hasReplay);
   get('case-title').textContent = example.title;
-  if (example.report) {
-    const conclusion = showReport(example.report);
-    if (hasReplay) {
-      const content = get('case-content');
-      const replay = document.createElement('iframe');
-      replay.title = example.title;
-      replay.src = 'replay.html?id=' + id;
-      const requested = new URLSearchParams(location.search).get('trace');
-      if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
-      replay.style.cssText = 'display:block;width:100%;height:660px;border:0;margin-top:24px';
-      const details = document.createElement('details');
-      details.className = 'experiment-report';
-      const summary = document.createElement('summary');
-      summary.textContent = id === 'division-of-labor' ? 'Experiment details'
-        : systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
-      content.before(replay);
-      if (id === 'catalog-retries') {
-        const examples = content.querySelector('.case-examples');
-        if (examples) replay.before(examples);
-        const diagrams = content.querySelector('.case-workflows p:has(img)');
-        if (diagrams) {
-          const workflow = document.createElement('div');
-          workflow.className = 'case-report case-workflows';
-          const heading = document.createElement('h2');
-          heading.textContent = 'How did the librarians divide the work?';
-          const note = document.createElement('p');
-          note.textContent = 'Both librarians investigated the same request. A saved the tag. B checked again, saw the change and skipped the edit. The proposed workflow assigns roles before work starts. We haven’t tested it yet.';
-          workflow.append(heading, note, diagrams);
-          replay.after(workflow);
-        }
-      }
-      const reportAnchor = id === 'division-of-labor' ? get('case-trace') : conclusion || get('case-trace');
-      reportAnchor.after(details);
-      get('trace-link').closest('.actions').remove();
-      details.append(summary, content);
-      replay.addEventListener('load', () => {
-        const main = replay.contentDocument?.querySelector('main');
-        if (!main) return;
-        if (!systemDesign) {
-          const active = new URL(replay.contentWindow.location.href).searchParams.get('trace');
-          if (active && /^[a-zA-Z0-9_]+$/.test(active)) document.dispatchEvent(new CustomEvent('replay-run', {detail:active}));
-        }
-        new ResizeObserver(() => {
-          replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
-        }).observe(main);
-      });
-    }
-    const trace = get('case-trace');
-    trace.dataset.study = id;
-    trace.hidden = false;
-    get('trace-heading').textContent = 'Trace';
-    get('trace-hint').textContent = 'Select a takeaway to highlight its events.';
+  if (Object.hasOwn(openLibraryReports, id)) {
+    showStudy(example);
   } else {
     showExample(example);
     const diagrams = {

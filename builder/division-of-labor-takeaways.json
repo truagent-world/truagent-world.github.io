@@ -1,8 +1,8 @@
 [
   {
     "label": "Waiting",
-    "title": "One busy agent held up the merge for 207 seconds.",
-    "detail": "Three roles could move the edition. The contributor asked only the importer, who was already working on ticket 5.",
+    "title": "The merge waited 207 seconds for the importer.",
+    "detail": "The contributor asked the importer to move the edition on ticket 4 while the importer was still working on ticket 5.",
     "comparison": {
       "id": "waiting",
       "run": "OLP51c5e066c8da495a_1",
@@ -25,8 +25,8 @@
   },
   {
     "label": "Approval",
-    "title": "Approval took 45 seconds with a handoff and 5 without.",
-    "detail": "One generalist handled both steps. The importer spent 31.5 seconds checking the move and reporting it before the lead librarian could review it.",
+    "title": "The handoff extended the time to approval.",
+    "detail": "Approval took 5 seconds for the generalist and 45 seconds for the specialists. On the specialist team, the importer spent 31.5 seconds verifying and reporting the move before the lead librarian could review it.",
     "comparison": {
       "id": "approval",
       "run": "OLP51c5e066c8da495a_1",
@@ -47,8 +47,8 @@
   },
   {
     "label": "Revision cost",
-    "title": "After the first draft, the specialist used 7.8× as many tokens.",
-    "detail": "The generalist revised the proposal 4 times. The maintainer made 12 edits before the lead librarian replied and 6 more afterward.",
+    "title": "The specialist used more tokens on revisions.",
+    "detail": "The generalist revised the proposal four times. The maintainer made 12 edits before receiving feedback and six more afterward, using 7.8 times as many tokens after the first draft.",
     "comparison": {
       "id": "revision-cost",
       "run": "OLP51c5e066c8da495a_1",
@@ -74,8 +74,8 @@
   },
   {
     "label": "Competition",
-    "title": "Specialists competed less for the same tickets.",
-    "detail": "A failed claim means another agent had already taken the ticket. This happened six times for generalists and once for specialists.",
+    "title": "Specialists made fewer competing claims.",
+    "detail": "Each mark shows a claim that failed because a teammate already held the ticket. The generalists made six such attempts and the specialists made one.",
     "comparison": {
       "id": "competition",
       "run": "OLP4c1d4d5752534bb0_1",

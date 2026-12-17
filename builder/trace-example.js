@@ -31,7 +31,7 @@
   // Use the existing example viewer for excerpts from recorded runs. The
   // index maps each report to the same run IDs as the experiment's runs.csv.
   let picker, takeaways, selectedTakeaway;
-  let caseComparison, refreshExplorer;
+  let caseComparison;
   const comparedRuns = new Map();
   const runLabels = new Map();
   function syncTrial() {
@@ -51,7 +51,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=split-3', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -73,10 +73,13 @@
         load();
       });
       label.append(picker);
-      frame.before(label);
+      const tools = make('div','trace-tools');
+      tools.append(label,document.getElementById('trace-hint'));
+      frame.before(tools);
+      const topic = new URLSearchParams(location.search).get('takeaway');
+      if (topic) selectedTakeaway = takeaways?.find(t => t.comparison?.id === topic);
     }
-    // Keep the question fixed when comparing teams. A run can have several excerpts.
-    if (!caseComparison && !selectedTakeaway?.evidence[picker.value]) {
+    if (!selectedTakeaway?.evidence[picker.value]) {
       selectedTakeaway = takeaways?.find(t => t.evidence[picker.value]);
     }
     return 'openlibrary/' + encodeURIComponent(picker.value);
@@ -112,19 +115,8 @@
       readExample('openlibrary/'+encodeURIComponent(id),signal)));
     if (signal.aborted) return;
     for (const run of runs) comparedRuns.set(run.run_id,run);
-    caseComparison = TraceComparison.mount({
-      trace,frame,picker,takeaways,runs,make,button,
-      onChange(card,run) {
-        selectedTakeaway = card;
-        picker.value = run;
-        load();
-      },
-      onOpen() { refreshExplorer?.(); }
-    });
-    selectedTakeaway = caseComparison.active;
-    if (!runLabels.has(new URLSearchParams(location.search).get('trace'))) {
-      picker.value = selectedTakeaway.comparison.run;
-    }
+    caseComparison = make('div','comparison-panel');
+    frame.after(caseComparison);
   }
 
   async function load() {
@@ -607,17 +599,12 @@
       const grouped = ['handoff','catalog-retries','uncertainty'].includes(study);
       const groupOf = id => runLabels.get(id)?.split(' · ')[0];
       let current = selectedTakeaway;
-      document.getElementById('trace-hint').textContent = grouped
-        ? 'Time starts at the first ticket message. Select a takeaway to highlight its events, or choose another run to compare.'
-        : study === 'team-size'
-        ? 'All six tickets share one clock. Queue time runs from arrival to the first catalog check, excluding help commands.'
-        : study === 'consistency'
-        ? 'Time starts when the ticket arrives. Select a takeaway, then compare the five trials in that group.'
-        : study === 'division-of-labor'
+      document.getElementById('trace-hint').textContent = study === 'division-of-labor'
         ? 'Time starts with the run. Drag to pan or select an event to inspect it.'
-        : presentation.timeNote || 'Select a takeaway to see its trace, then select an event to inspect it. Time starts when the ticket arrived.';
+        : presentation.timeNote || (study === 'team-size'
+          ? 'All six tickets share one clock. Select a highlighted event to inspect it.'
+          : 'Time starts at ticket arrival. Select a highlighted event to inspect it.');
       let ids = current?.evidence[run] || [];
-      let expanded = !!current;
       const left = make('div','analysis-events takeaway-list');
       const right = make('div','analysis-events takeaway-evidence');
       const inspector = make('div','analysis-copy trace-inspector');
@@ -626,20 +613,20 @@
       const heading = make('h4','','Events');
       heading.append(count);
       left.append(make('h4','','Takeaways'));
+      right.id = 'trace-evidence';
       right.append(heading);
       async function switchRun(id,focus,takeaway=current) {
         selectedTakeaway = takeaway;
         picker.value = id;
         syncTrial();
         await load();
-        if (picker.value === id) info.querySelector(focus)?.focus({preventScroll:true});
+        if (picker.value === id) trace.querySelector(focus)?.focus({preventScroll:true});
       }
-      const choices = (caseComparison ? [] : takeaways).map((takeaway,index) => {
+      const choices = takeaways.map((takeaway,index) => {
         const runs = Object.keys(takeaway.evidence);
         const row = button('takeaway-row',null,() => {
           const peer = grouped && runs.find(id=>groupOf(id)===groupOf(run));
           if (!runs.includes(run)) return switchRun(peer || takeaway.preferredRun || runs[0],'.takeaway-row[aria-expanded=true]',takeaway);
-          expanded = current !== takeaway || !expanded || viewport.manual || !!selected;
           const changed = current !== takeaway;
           selectedTakeaway = current = takeaway;
           ids = current.evidence[run];
@@ -647,16 +634,16 @@
           choose(null);
         });
         const detail = make('span','takeaway-detail',takeaway.detail);
-        row.append(make('span','takeaway-version',String(index+1).padStart(2,'0')+' · '+takeaway.label),
-          make('strong','',takeaway.title),detail);
-        row.setAttribute('aria-controls','timeline event-info');
+        detail.id = 'takeaway-detail-'+index;
+        row.append(make('strong','',takeaway.title),detail);
+        row.setAttribute('aria-controls',detail.id+' timeline trace-evidence');
         left.append(row);
         return {row,detail,takeaway};
       });
       const comparison = make('div','takeaway-comparison');
-      if (!caseComparison) right.append(comparison);
+      right.append(comparison);
       function updateComparison() {
-        if (caseComparison) return caseComparison.focusTopic(current);
+        if (caseComparison) TraceComparison.draw(caseComparison,current,[...comparedRuns.values()],make);
         comparison.replaceChildren();
         if (!current) {
           comparison.append(make('p','trace-baseline',presentation.summary[0]));
@@ -676,7 +663,6 @@
             const tabLabel = grouped ? (peers.length > 1 ? runLabels.get(id).split(' · ')[1] : groupOf(id)) : runLabels.get(id);
             const tab = button('takeaway-run',trial ? 'Trial '+trial.number : tabLabel,() => {
               if (run !== id) return switchRun(id,'.takeaway-run[aria-pressed=true]');
-              expanded = true;
               choose(null);
             });
             if (trial) {
@@ -708,38 +694,28 @@
         list.append(row);
         return row;
       });
-      if (caseComparison) info.replaceChildren(right);
-      else info.replaceChildren(left,right);
-      resetSelection = () => {
-        expanded = false;
-        if (caseComparison) {
-          current = selectedTakeaway = null;
-          ids = [];
-          caseComparison.focusTopic(null);
-        }
-        choose(null);
-      };
+      info.replaceChildren(left,right);
+      resetSelection = () => choose(null);
       timeline.onclick = event => {
         if (!event.target.closest('button,.trace-navigator')) resetSelection();
       };
-      if (caseComparison) refreshExplorer = () => choose(selected);
       return item => {
         const id = item?.e.event_id;
         choices.forEach(({row,detail,takeaway}) => {
-          const active = expanded && takeaway === current;
+          const active = takeaway === current;
           row.setAttribute('aria-expanded',String(active));
-          row.classList.toggle('related-takeaway',!active && !!takeaway.evidence[run]?.includes(id));
           detail.hidden = !active;
+          row.classList.toggle('related-takeaway',!active && !!takeaway.evidence[run]?.includes(id));
         });
         records.forEach((record,index) => {
-          const linked = expanded && ids.includes(record.e.event_id);
+          const linked = ids.includes(record.e.event_id);
           marks.get(record)?.classList.toggle('takeaway-linked',linked);
           rows[index].classList.toggle('takeaway-linked',linked);
           rows[index].setAttribute('aria-expanded',String(item === record));
           if (item === record) rows[index].setAttribute('aria-current','true');
           else rows[index].removeAttribute('aria-current');
         });
-        count.textContent = expanded ? ids.length + ' of ' + records.length + ' linked' : '';
+        count.textContent = ids.length + ' of ' + records.length + ' linked';
         inspector.replaceChildren();
         inspector.hidden = !item;
         if (item) {
@@ -755,23 +731,15 @@
           list.append(inspector);
         }
         const focus = current?.comparison;
-        const anchor = !item && expanded && focus?.run===run && byId.get(focus.focus);
-        const target = item || anchor || (expanded && records.find(record => ids.includes(record.e.event_id)));
+        const ticket = current?.focusTicket;
+        const firstCheck = ticket && presentation.links.find(link =>
+          presentation.notes[link.from]?.ticket === ticket)?.firstCheck;
+        const focusId = focus?.run === run ? focus.focus : firstCheck || current?.focusEvents?.[run];
+        const anchor = !item && byId.get(focusId);
+        const target = item || anchor || records.find(record => ids.includes(record.e.event_id));
         const row = rows[records.indexOf(target)] || (item && inspector);
-        list.style.height = '';
-        list.style.paddingBottom = '';
-        if (row && !item) {
-          // A short run can end just below the first linked event. Allow the
-          // list to scroll that row to the top without moving the whole page.
-          const height = list.clientHeight;
-          const extra = row.offsetTop + height - list.scrollHeight;
-          if (extra > 0) {
-            list.style.height = height+'px';
-            list.style.paddingBottom = extra+'px';
-          }
-        }
         list.scrollTop = row ? Math.max(0,row.offsetTop-(item ? list.clientHeight*.25 : 0)) : 0;
-        viewport.focus(item,expanded ? ids : [],anchor || null);
+        viewport.focus(item,ids,anchor || null);
       };
     }
     function choose(i, restoreFocus=false) {
@@ -803,5 +771,14 @@
     choose(null);
   }
 
-  load();
+  // Wait for the embedded replay before positioning either section below it.
+  const firstTrace = load();
+  const section = location.hash;
+  if (['#discussion','#case-trace','#event-info'].includes(section)) {
+    const ready = document.readyState === 'complete' ? Promise.resolve()
+      : new Promise(resolve => window.addEventListener('load',resolve,{once:true}));
+    Promise.all([ready,firstTrace]).then(() => requestAnimationFrame(() => {
+      if (location.hash === section) document.getElementById(section.slice(1))?.scrollIntoView({behavior:'instant'});
+    }));
+  }
 })();

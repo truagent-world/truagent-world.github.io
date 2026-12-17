@@ -59,6 +59,8 @@ def recorded_run(study, row):
 
     assert steps == sorted(steps, key=lambda step: step[0])
     run = dict(id=key, agents=agents, events=steps, details=details, marks=marks)
+    if study == 'catalog-retries':
+        run['fullTokens'] = int(row['full_run_tokens'])
     if study == 'uncertainty':
         assert marks['request'] < marks['reply']
         if row['condition'] == 'B':
@@ -120,6 +122,7 @@ def results(study, rows):
     return {
         'Catalog saves': [f"{mean(int(r['saves']) for r in g):g}" for g in groups],
         'Service calls': [f"{mean(int(r['world_calls']) for r in g):.1f}" for g in groups],
+        'Time to last closure': [f"{mean(float(r['all_done_s']) for r in g):.2f} s" for g in groups],
         'Full-run tokens': [f'{t:,.0f}' for t in tokens],
         'Tokens vs. one ticket': ['1×'] + [f'{t / tokens[0]:.2f}×' for t in tokens[1:]],
     }

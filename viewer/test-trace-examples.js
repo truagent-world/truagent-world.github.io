@@ -36,6 +36,7 @@ function checkRecoveryTakeaways() {
         const wake = linked.find(i => i.e.data.wake_method === 'thread_wake');
         const archive = linked.find(i => i.e.data.op === 'finalize_catalog' && i.e.data.mutated);
         const closed = linked.find(i => i.e.data.to_status === 'done');
+        assert.equal(takeaways[0].focusEvents[id],wake.e.event_id);
         assert.equal(((archive.start - wake.start)/1000).toFixed(2),'3.95');
         assert.equal(((closed.start - wake.start)/1000).toFixed(2),'10.58');
       }
@@ -298,6 +299,11 @@ function checkRepeatabilityTakeaways() {
   const times = byCost.map(t=>t.closeSeconds);
   assert.equal((Math.max(...times)-Math.min(...times)).toFixed(2),'6.64');
   assert.equal((byCost[0].fullTokens/byCost.at(-1).fullTokens).toFixed(2),'2.70');
+  const high = byCost[0], low = byCost.at(-1);
+  const throughClosure = trial => trial.fullTokens - trial.afterCloseTokens;
+  assert.deepEqual([high.number,low.number],[1,3]);
+  assert.equal((throughClosure(high)/throughClosure(low)).toFixed(2),'1.24');
+  assert.equal(Math.round(100*(high.afterCloseTokens-low.afterCloseTokens)/(high.fullTokens-low.fullTokens)),89);
   assert.deepEqual(byCost.slice(0,2).map(t=>[t.number,t.afterCloseTokens]),[[1,593782],[9,328108]]);
   assert.deepEqual(Object.values(outage.trials).map(t=>Math.round(t.closeSeconds)),[95,216,92,101,90]);
 }

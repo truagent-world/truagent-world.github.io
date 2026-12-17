@@ -48,7 +48,15 @@ class ComparisonTests(unittest.TestCase):
         with (root / 'assets/openlibrary/catalog-retries/runs.csv').open() as f:
             rows = list(csv.DictReader(f))
         self.assertEqual([r['saves'] for r in rows], ['1'] * 9)
+        self.assertEqual({r['id']: r['fullTokens'] for v in tickets['views'] for r in v['runs']},
+                         {r['run_id']: int(r['full_run_tokens']) for r in rows})
+        overlap = tickets['views'][1]['runs'][1]
+        sent, = [t for (t, actor, _), (_, op) in zip(overlap['events'], overlap['details'])
+                 if actor == 0 and op == 'message.sent']
+        self.assertEqual(round(sent - overlap['marks']['check'], 2), 5.47)
         means = [sum(int(r['full_run_tokens']) for r in rows if r['condition'] == group) / 3 for group in 'ABC']
+        times = [sum(float(r['all_done_s']) for r in rows if r['condition'] == group) / 3 for group in 'ABC']
+        self.assertEqual(tickets['results']['Time to last closure'], [f'{n:.2f} s' for n in times])
         self.assertEqual(tickets['results']['Full-run tokens'], [f'{n:,.0f}' for n in means])
         self.assertEqual(tickets['results']['Tokens vs. one ticket'][1], f'{means[1]/means[0]:.2f}×')
 
@@ -61,6 +69,7 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual([r['year'] for r in b['runs']], ['2098', '2021', '2098'])
         self.assertEqual([r['open'] for r in b['runs']], [False, True, False])
         for r in a['runs']:
+            self.assertLess(r['marks']['request'], r['marks']['reply'])
             self.assertLess(r['marks']['reply'], r['marks']['save'])
         for r in b['runs']:
             m = r['marks']
@@ -73,8 +82,11 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(mid['earlySeconds'], 11.8)
         self.assertEqual(dict((label, at) for at, label in b['chapters'])['Early save'], m['save'])
 
-    def test_conclusions_visible_outside_the_folded_report(self):
+    def test_each_study_ends_with_one_discussion(self):
         reports = (root / 'builder/openlibrary-reports.js').read_text()
-        for key in comparisons:
+        for key in index:
             report = reports.split(f"  '{key}': {{", 1)[1].split('\n  }', 1)[0]
             self.assertEqual(report.count('class="case-report case-conclusion"'), 1)
+            self.assertEqual(report.count('id="discussion"'), 1)
+            self.assertNotIn('<details', report)
+            self.assertNotIn('<table', report)

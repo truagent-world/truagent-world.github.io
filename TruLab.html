@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>TruAgent — A Tru World for Agents</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
-  <link rel="stylesheet" href="builder/landing.css">
+  <link rel="icon" href="assets/truagent.svg?v=rings-4" type="image/svg+xml">
+  <link rel="stylesheet" href="builder/landing.css?v=environment-4">
+  <script defer src="builder/brand.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap header-row">
-      <a href="#home" class="wordmark" aria-label="TruAgent home"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" width="28" height="28" alt="">TruAgent</a>
+      <a href="#home" class="wordmark" aria-label="TruAgent home"><img src="assets/truagent.svg?v=rings-4" width="28" height="28" alt="">TruAgent</a>
       <nav aria-label="Main navigation">
-        <a href="#scenarios">Why TruAgent</a>
+        <a href="#scenarios">About</a>
         <a href="#exploration">Explore</a>
       </nav>
       <nav class="nav-tools" aria-label="Resources">
@@ -56,7 +57,98 @@
       <div class="scene wrap">
         <div class="feedback-intro">
           <h2 id="scenario-heading">Why TruAgent?</h2>
-          <p>We believe that improving agents efficiently, and ultimately enabling Recursive Self-Improvement (RSI), depends on high-quality feedback. How can we get that feedback faster, more reliably, and at lower cost? TruAgent makes the environment an independent layer of infrastructure so we can repeat experiments, trace the consequences of agents’ actions, and see how they respond.</p>
+          <p>We believe that improving agents efficiently, and ultimately enabling Recursive Self-Improvement (RSI), depends on high-quality feedback. How can we get that feedback faster, more reliably, and at lower cost?</p>
+          <p>TruAgent provides realistic environments where we can quickly gather feedback from agents’ behavior. We can repeat the same scenario with different tools, permissions, or service interruptions and observe how agents adapt.</p>
+        </div>
+        <div class="behavior-example" role="img" aria-label="Agents act in a shared environment. Traces of their actions inform feedback that goes back to the agents.">
+          <svg viewBox="0 0 440 366" aria-hidden="true">
+            <defs>
+              <pattern id="environment-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="7" cy="7" r="1" fill="#92aec2" opacity=".25"/>
+              </pattern>
+              <g id="feedback-agent">
+                <path d="M4 4h8v1h2v3h1v3h-1v2h-2v1H4v-1H2v-2H1V8h1V5h2z"/>
+                <path fill="white" d="M4 7h8v5H4z"/>
+                <path d="M5 8h2v2H5zM9 8h2v2H9z"/>
+                <path fill="#f8bd8a" d="M4 10h2v1H4zM10 10h2v1h-2z"/>
+              </g>
+            </defs>
+            <rect x="2" y="2" width="436" height="202" rx="32" fill="#f1f6f8"/>
+            <rect x="2" y="2" width="436" height="202" rx="32" fill="url(#environment-grid)" stroke="#9fb9cc" stroke-dasharray="5 5" stroke-width="1.5"/>
+            <text x="178" y="47" font-size="20" font-weight="600" fill="#324f65">Environment</text>
+            <text x="220" y="177" text-anchor="middle" font-size="17" font-weight="500">Agents</text>
+            <g transform="translate(115 71) scale(2.5)" shape-rendering="crispEdges">
+              <g transform="translate(8.5 0)" fill="#3e6b92">
+                <use href="#feedback-agent"/>
+                <path d="M7 1h2v3H7z"/>
+              </g>
+              <g transform="translate(25.5 0)" fill="#94603c">
+                <use href="#feedback-agent"/>
+                <path d="M4 2h2v2H4zM7 1h2v3H7zM10 2h2v2h-2z"/>
+              </g>
+              <g transform="translate(42.5 0)" fill="#326f6c">
+                <use href="#feedback-agent"/>
+                <path d="M3 1h2v1h2v2H5V3H3z M13 1h-2v1H9v2h2V3h2z"/>
+              </g>
+              <g transform="translate(59.5 0)" fill="#74619e">
+                <use href="#feedback-agent"/>
+                <path d="M5 2h6v2H5zM7 0h2v2H7z"/>
+              </g>
+              <g transform="translate(0 16)" fill="#31654f">
+                <use href="#feedback-agent"/>
+                <path d="M2 6V4h2V3h2V2h3V1h4v2h-1v2h-2v1H8v1H6v1H3v1H2z"/>
+                <path fill="#519574" d="M3 6h2V5h2V4h2V3h2V2h2v2h-2v1H9v1H7v1H5v1H3z"/>
+              </g>
+              <g transform="translate(17 16)" fill="#584996">
+                <use href="#feedback-agent"/>
+                <path d="M1 12V5h1V4h1V3h2V2h6v1h2v1h1v1h1v7h-3V7H4v5z"/>
+                <path fill="#8875c5" d="M4 4h2v3H4zM7 3h2v4H7zM10 4h2v3h-2z"/>
+              </g>
+              <g transform="translate(34 16)" fill="#335979">
+                <use href="#feedback-agent"/>
+                <path d="M6 1h4v2H9v1H7V3H6z"/>
+              </g>
+              <g transform="translate(51 16)" fill="#995538">
+                <use href="#feedback-agent"/>
+                <path d="M4 2h7v1h2v2h2v1H3V3h1z"/>
+                <path fill="#cb875e" d="M3 5h12v1H3z"/>
+              </g>
+              <g transform="translate(68 16)" fill="#30736d">
+                <use href="#feedback-agent"/>
+                <path d="M5 1h2v3H5zM9 1h2v3H9z"/>
+              </g>
+            </g>
+            <g stroke="#527fa5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M149 162C116 180 108 211 108 250m-8-9 8 9 8-9"/>
+              <path d="M207 296h68m-9-8 9 8-9 8"/>
+              <path d="M332 250C332 211 324 180 291 162m4 12-4-12 13-3"/>
+            </g>
+            <g transform="translate(32 274)">
+              <g fill="none" stroke-width="2">
+                <path d="M0 2H48L96 42H152" stroke="#82b29e"/>
+                <path d="M0 42H58L106 2H152" stroke="#ab9ed1"/>
+              </g>
+              <g fill="#31654f">
+                <circle cy="2" r="5"/><circle cx="48" cy="2" r="5"/>
+                <circle cx="96" cy="42" r="5"/><circle cx="152" cy="42" r="5"/>
+              </g>
+              <g fill="#655298">
+                <circle cy="42" r="5"/><circle cx="58" cy="42" r="5"/>
+                <circle cx="106" cy="2" r="5"/><circle cx="152" cy="2" r="5"/>
+              </g>
+            </g>
+            <g transform="translate(302 262) scale(3)" shape-rendering="crispEdges">
+              <path fill="#46708d" d="M7 3h6v1h2v2h1v6h-1v2h-2v3H7v-3H5v-2H4V6h1V4h2zM7 18h6v2H7zM8 21h4v1H8z"/>
+              <path fill="#f3c472" d="M7 5h6v1h1v6h-2v1h-1v2H9v-2H8v-1H6V6h1z"/>
+              <path fill="#fff4cc" d="M7 7h1V6h2v1H9v1H8v2H7z"/>
+              <path fill="#dc9e49" d="M9 0h2v2H9zM0 8h3v2H0zM17 8h3v2h-3zM2 2h2v1h1v2H3V4H2zM18 2h-2v1h-1v2h2V4h1z"/>
+            </g>
+            <g text-anchor="middle" font-size="17" font-weight="500">
+              <text x="108" y="354">Agent traces</text>
+              <text x="332" y="354">Feedback</text>
+            </g>
+          </svg>
+          <canvas id="feedback-world" aria-hidden="true"></canvas>
         </div>
       </div>
     </section>
@@ -91,40 +183,51 @@
     </section>
 
   </main>
-  <script src="builder/landing.js"></script>
-  <script src="builder/globe.js"></script>
+  <script defer src="builder/landing.js?v=compact-2"></script>
+  <script src="builder/globe.js?v=pixel-6"></script>
   <footer id="team">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a href="TruLab.html#home" class="wordmark" aria-label="TruAgent home"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E" width="28" height="28" alt="">TruAgent</a>
+        <a href="TruLab.html#home" class="wordmark" aria-label="TruAgent home"><img src="assets/truagent.svg?v=rings-4" width="28" height="28" alt="">TruAgent</a>
         <p class="footer-tagline">The Environment Layer for the Agentic AI Stack.</p>
       </div>
       <div class="footer-credits">
         <p class="footer-powered">Powered by <a href="https://mincyu.github.io/" class="lab-link" target="_blank" rel="noopener noreferrer">S4 Lab</a></p>
         <ul class="team-list" aria-label="Project contributors and contact">
           <li>
-            <span class="member-name">ZHENG Yihao</span>
-            <a class="member-email" href="mailto:225040496@link.cuhk.edu.cn">225040496@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:225040496@link.cuhk.edu.cn">
+              <span class="member-name">ZHENG Yihao</span>
+              <span class="member-email">225040496@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">ZHAO Jiamu</span>
-            <a class="member-email" href="mailto:225040485@link.cuhk.edu.cn">225040485@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:225040485@link.cuhk.edu.cn">
+              <span class="member-name">ZHAO Jiamu</span>
+              <span class="member-email">225040485@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">FU Tianlin</span>
-            <a class="member-email" href="mailto:tianlinfu@link.cuhk.edu.cn">tianlinfu@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:tianlinfu@link.cuhk.edu.cn">
+              <span class="member-name">FU Tianlin</span>
+              <span class="member-email">tianlinfu@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">WU Bohui</span>
-            <a class="member-email" href="mailto:bohuiwu1@link.cuhk.edu.cn">bohuiwu1@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:bohuiwu1@link.cuhk.edu.cn">
+              <span class="member-name">WU Bohui</span>
+              <span class="member-email">bohuiwu1@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">YU Minchen</span>
-            <a class="member-email" href="mailto:yuminchen@cuhk.edu.cn">yuminchen@cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:yuminchen@cuhk.edu.cn">
+              <span class="member-name">YU Minchen</span>
+              <span class="member-email">yuminchen@cuhk.edu.cn</span>
+            </a>
           </li>
         </ul>
       </div>
     </div>
   </footer>
+  <script src="builder/contacts.js?v=2"></script>
 </body>
 </html>

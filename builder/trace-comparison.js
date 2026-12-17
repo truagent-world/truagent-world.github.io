@@ -157,72 +157,9 @@ const TraceComparison = (() => {
       }
       figure.append(team);
     });
-    host.replaceChildren(make('h3','',card.title),make('p','',card.detail),figure);
+    host.replaceChildren(figure);
   }
-
-  function mount({trace,frame,picker,takeaways,runs,make,button,onChange,onOpen}) {
-    const cards = Object.keys(views).map(id=>takeaways.find(t=>t.comparison.id===id));
-    const initial = new URLSearchParams(location.search).get('takeaway');
-    const heading = document.getElementById('trace-heading');
-    const hint = document.getElementById('trace-hint');
-    const top = make('div','comparison-head');
-    const tabs = make('div','comparison-tabs');
-    const panel = make('div','comparison-panel');
-    const footer = make('div','comparison-footer');
-    const explorer = make('details','comparison-explorer');
-    const summary = make('summary','','Explore trace and events');
-    const controls = make('div','comparison-controls');
-    const filter = make('label','trace-picker','Highlight');
-    const select = make('select');
-    select.add(new Option('All events',''));
-    cards.forEach((card,i)=>select.add(new Option(card.label,String(i))));
-    filter.append(select);
-    controls.append(picker.parentElement,filter);
-    explorer.append(summary,hint,controls,frame);
-    heading.textContent = 'What did we find?';
-    top.append(heading,tabs);
-    trace.append(top,panel,footer,explorer);
-    panel.id = 'comparison-panel';
-    panel.setAttribute('aria-live','polite');
-    explorer.id = 'trace-explorer';
-    explorer.addEventListener('toggle',()=>{ if (explorer.open) onOpen(); });
-    let active;
-    function focusTopic(card) {
-      select.value = card ? String(cards.indexOf(card)) : '';
-    }
-    function show(card) {
-      active = card;
-      tabs.querySelectorAll('button').forEach((tab,i)=>tab.setAttribute('aria-pressed',String(card===cards[i])));
-      draw(panel,card,runs,make);
-      focusTopic(card);
-    }
-    cards.forEach((card,i)=>{
-      const tab = button('comparison-tab',null,()=>{
-        show(card);
-        onChange(card,card.comparison.run);
-      });
-      tab.append(make('span','',String(i+1).padStart(2,'0')),make('strong','',card.label));
-      tab.setAttribute('aria-controls',panel.id);
-      tabs.append(tab);
-    });
-    const jump = button('comparison-jump','View in trace',()=>{
-      explorer.open = true;
-      focusTopic(active);
-      onChange(active,active.comparison.run);
-      summary.focus({preventScroll:true});
-      summary.scrollIntoView({block:'start'});
-    });
-    jump.setAttribute('aria-controls',explorer.id);
-    footer.append(jump);
-    select.addEventListener('change',()=>{
-      const card = cards[select.value];
-      if (card) show(card);
-      onChange(card,picker.value);
-    });
-    show(cards.find(c=>c.comparison.id===initial) || cards[0]);
-    return {get active() { return active; },focusTopic};
-  }
-  return {mount,series,agent};
+  return {draw,series,agent};
 })();
 
 if (typeof module!=='undefined') module.exports = TraceComparison;

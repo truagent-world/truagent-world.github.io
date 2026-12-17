@@ -1,11 +1,10 @@
-// Rebuild from a sibling Scenarios checkout with Node 22.12+ and marked 17.
+// Rebuild from a sibling Scenarios checkout with Node 22.12+.
 // node builder/build-openlibrary-reports.cjs [path/to/Scenarios] [study IDs...]
 // To leave the other reports (including site-specific edits) and presets intact:
 // node builder/build-openlibrary-reports.cjs ../Scenarios handoff catalog-retries uncertainty
 // Serve the generated reports, chart assets and Quick Start presets together.
 const { copyFileSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { resolve } = require('node:path');
-const { marked } = require('marked');
 
 const root = process.argv[2] || resolve(__dirname, '../../Scenarios');
 const cases = {
@@ -18,81 +17,81 @@ const cases = {
   'uncertainty': 'case_7_evidence_checks',
 };
 
-// The interactive Takeaways replace the narrative results in the web edition.
-const interactiveReports = {
-  handoff: {
-    question: 'How should we check a handoff?',
-    conclusion: '**Check the handoff against the request log.** A dry run and a rejected write can leave the same final record. The log shows what the agent actually tried.',
-  },
-  'catalog-retries': {
-    question: 'What should businesses measure?',
-    conclusion: '**One edit hid the cost of two investigations.** Count tokens across all tickets for the same issue. Linking duplicates early and assigning one investigator and one reviewer could cut repeated work. The 3.56× total includes verification and replies, so actual savings need a separate test.',
-  },
-  uncertainty: {
-    question: 'How much autonomy should businesses give agents?',
-    conclusion: '**Which actions must the workflow control?** The same evidence arrived in the same order, yet the editor didn’t always wait. Let the agent propose a date. When verification is required, the workflow must block submission until checks pass and conflicts are resolved.',
-  },
-  'consistency': {
-    results: 'How much did time and token use vary?',
-    question: 'What should we track beyond the success rate?',
-    heading: 'How can we make delivery more predictable?',
-    conclusion: '**All ten merges were correct, yet completion time and cost varied.** Set a limit on retries and tell agents when to wait for a recovery notice. Specify who needs to review a change and when to notify the wider team.',
-  },
+// The replay presents the results. Each closing discussion interprets one observation from the trace.
+const conclusions = {
   'team-size': {
-    results: 'What changed across all six tickets?',
-    question: 'How should we size the team?',
-    conclusion: '**The right team size depends on how many tickets can be handled at once.** Adding agents shortened the queue. When few tickets overlapped, extra agents repeated checks and competed for the same work. Adjust team size as the arrival rate and the number of tickets that can run in parallel change.',
-  },
-  'service-recovery': {
-    results: 'How did the team respond to each problem?',
-    question: 'Which decisions can agents make on their own?',
-    conclusion: '**Match agent autonomy to decision authority.** Let agents resume approved work when recovery steps are clear. When records conflict or evidence is missing, define the decision rule and when a human must step in.',
+    heading: 'The benefit of a larger team depends on when requests arrive',
+    paragraphs: [
+      'All six tickets arrived within three minutes. On the last ticket, the five-agent team began checking the catalog nearly ten minutes earlier than the single agent did. Once the check began, the team took 38 seconds longer to finish.',
+      'When requests arrive in quick succession, much of a reader’s wait can come from work on other tickets. A larger team can reduce that delay even when individual tasks take longer to process. As the interval between requests grows, there is less waiting time for parallel work to eliminate.',
+    ],
   },
   'division-of-labor': {
-    // The replay and four comparisons already show the design and results.
-    details: [
-      '**Channel access** — Each generalist could see all six channels. Specialists could see one to five, depending on their role.',
-      '**Work limits** — Each agent could claim one ticket per turn. Both teams needed approval to take on extra work.',
-      '**Measurement** — Team time and token counts stop when the last ticket closes, even if the run continues.',
+    heading: 'How assignments create dependencies between unrelated tasks',
+    paragraphs: [
+      'Three roles could move the edition on ticket 4. The contributor asked only the importer, who was working on ticket 5. The importer began the move 207 seconds later. The next step, approving the redirect, required the lead librarian.',
+      'Both steps involved a handoff, but only the second followed from the team’s permissions. The first arose from a choice of recipient. Even when several agents share the same authority, directing work to one of them can make progress on one task depend on the completion of another.',
     ],
-    question: 'Which steps need independent review?',
-    heading: 'How should teams balance clear roles and flexible assignments?',
-    conclusion: '**Define responsibilities clearly and keep scheduling flexible.** Specialization reduced competing claims, but rigid assignments blocked work and added handoff and review costs. Let any available agent with the right permissions do the work. Reserve independent review for key business decisions.',
+  },
+  consistency: {
+    heading: 'Repeatability depends on where measurement stops',
+    paragraphs: [
+      'Across five runs under normal service, completion times spanned just 6.64 seconds. At closure, trial 1 had used 24% more tokens than trial 3. By the end of the runs, that difference had grown to 170%. Activity after closure accounted for 89% of the final gap in token counts.',
+      'For the reader, the task ends when the ticket closes. For other agents in the shared channel, a message announcing completion can initiate another round of review. A team can therefore deliver a consistent response time while the cost of handling the same request varies substantially from run to run.',
+    ],
+  },
+  handoff: {
+    heading: 'Reliability depends on both the agent and the service',
+    paragraphs: [
+      'In the second handoff, the replacement read the record of the completed move and then tried to move the edition again. The catalog rejected the request. The replacement described it as a dry run, and the reviewer confirmed that the edition had moved only once.',
+      'Two agents can leave identical catalog histories even if one stops after confirming a change and the other attempts it again. In the second case, safe recovery depends on how the service handles a repeated request. Here, the catalog’s check on the current location of the edition prevented a second move.',
+    ],
+  },
+  'service-recovery': {
+    heading: 'Recovery requires evidence of both progress and intent',
+    paragraphs: [
+      'After the outage, the team knew which record to keep. The saved move and redirect left only the archive step to complete. In the trial with a faulty handoff, the lead librarian found three editions on one record and one on the other, rejected the handoff, then proposed moving the three editions to the wrong record.',
+      'The split was enough to establish that the merge was incomplete. Choosing which way to finish it required a separate fact about the library’s original decision. The same catalog state calls for opposite actions depending on which record the library intended to keep.',
+    ],
+  },
+  'catalog-retries': {
+    heading: 'A single edit can conceal duplicate work',
+    paragraphs: [
+      'In all three Group B runs, we delayed the first save until both librarians had independently checked the book and found the tag missing. In round 2, Librarian B saw the new tag on a second check, 5.47 seconds before Librarian A sent a message confirming the edit.',
+      'The catalog makes a completed edit visible to other agents. While a colleague is still investigating a request, the record looks exactly as it did before anyone began. Coordination through saved changes can therefore prevent a duplicate edit even when two agents have already done the same work to decide whether the edit is needed.',
+    ],
+  },
+  uncertainty: {
+    heading: 'When verification can influence a decision',
+    paragraphs: [
+      'The editor requested a check before each of the four edits to Conspiracy of Bones. In all three Group A runs, the contributor confirmed 2020 before the editor saved it. In round 2 of Group B, the contributor’s reply arrived 11.8 seconds after the editor saved 2021.',
+      'A count of verification requests would treat all four edits alike. Yet only three decisions could have drawn on the contributor’s evidence. The timing of a reply determines the role verification can play, from preventing an error before publication to detecting one afterward.',
+    ],
   },
 };
 
-// Only these studies have charts and per-run CSVs prepared for the static site.
-const charts = {
-  handoff: 'Compare completion times in all three pairs',
-  'catalog-retries': 'Compare token use across nine runs',
-  'uncertainty': 'Compare the three checks in Group B'
-};
-
-// Allow only these local figures in the introduction. Keep repository
-// links, arbitrary images and executable HTML out of the public page.
-const workflows = { 'catalog-retries': ['group-b.svg', 'proposed.svg'] };
-
-function render(markdown, id) {
-  return marked.parse(markdown, {
-    async: false,
-    walkTokens(token) {
-      if (token.type === 'image' && workflows[id]?.includes(token.href)) {
-        token.href = 'assets/openlibrary/' + id + '/' + token.href;
-        return;
-      }
-      if (['html', 'link', 'image'].includes(token.type)) {
-        throw new Error('Unexpected markup in report body: ' + token.raw);
-      }
-    },
-  }).trim();
+function formatReport(id, label, title) {
+  const {heading, paragraphs} = conclusions[id];
+  return `  '${id}': {
+    scenario: 'Open Library',
+    label: ${JSON.stringify(label)},
+    title: ${JSON.stringify(title)},
+    report: \`
+<section id="discussion" class="case-report case-conclusion">
+<h2>${heading}</h2>
+<div>
+${paragraphs.map(text => `<p>${text}</p>`).join('\n')}
+</div>
+</section>
+\`
+  }`;
 }
 
 function report(id, folder) {
-  const path = resolve(root, 'openlibrary_sampled/reports', folder, 'README.md');
-  const source = readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trim();
-  const [intro, ...sections] = source.split(/^## /m);
-  const [breadcrumb, heading, ...paragraphs] = intro.trim().split(/\n\n+/);
-  if (!breadcrumb.startsWith('[Open Library]') || !heading.startsWith('# ') || !sections.length) {
+  const dir = resolve(root, 'openlibrary_sampled/reports', folder);
+  const path = resolve(dir, 'README.md');
+  const [breadcrumb, heading] = readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trim().split(/\n\n+/);
+  if (!breadcrumb.startsWith('[Open Library]') || !heading?.startsWith('# ')) {
     throw new Error('Unexpected report structure in ' + path);
   }
   const title = {
@@ -100,47 +99,15 @@ function report(id, folder) {
     'division-of-labor': 'Should I use generalists or specialists?',
   }[id] || heading.slice(2);
   const label = breadcrumb.replace(/^\[Open Library\]\([^)]+\)/, 'Open Library');
-  // Show the two real-world examples before the animated experiment.
-  const examples = id === 'catalog-retries' ? paragraphs.splice(0, 2) : [];
-  const interactive = interactiveReports[id];
-  const introHtml = render((interactive?.details || paragraphs).join('\n\n'), id);
-  const body = [workflows[id] ? `<div class="case-workflows">\n${introHtml}\n</div>` : introHtml];
-  if (examples.length) body.unshift(`<div class="case-report case-workflows case-examples">\n${render(examples.join('\n\n'))}\n</div>`);
-  for (const section of sections) {
-    const [question, ...content] = section.trim().split('\n');
-    const afterTrace = question === interactive?.question;
-    if (question === interactive?.results || (interactive?.details && !afterTrace)) continue;
-    const start = afterTrace ? '<section class="case-report case-conclusion">' : '<section>';
-    const heading = afterTrace && interactive.heading || question;
-    const markdown = afterTrace ? interactive.conclusion : content.join('\n');
-    const html = render(id === 'service-recovery' ? markdown.replace(/^\| V\d+ · /gm, '| ') : markdown);
-    let chart = '';
-    if (section === sections[0] && charts[id]) {
-      const dir = resolve(__dirname, '../assets/openlibrary', id);
-      mkdirSync(dir, {recursive: true});
-      for (const file of ['figure.svg', 'runs.csv', ...(workflows[id] || [])]) {
-        copyFileSync(resolve(root, 'openlibrary_sampled/reports', folder, file), resolve(dir, file));
-      }
-      const url = 'assets/openlibrary/' + id;
-      chart = `
-<details class="case-measurements">
-<summary>${charts[id]}</summary>
-<a href="${url}/figure.svg" target="_blank" rel="noopener"><img src="${url}/figure.svg" alt="${charts[id]} (full size)" loading="lazy"></a>
-<a href="${url}/runs.csv" download="${id}-runs.csv">Download run data (CSV)</a>
-</details>`;
+  if (['handoff', 'catalog-retries', 'uncertainty'].includes(id)) {
+    const dest = resolve(__dirname, '../assets/openlibrary', id);
+    mkdirSync(dest, {recursive: true});
+    const diagrams = id === 'catalog-retries' ? ['group-b.svg', 'proposed.svg'] : [];
+    for (const file of ['figure.svg', 'runs.csv', ...diagrams]) {
+      copyFileSync(resolve(dir, file), resolve(dest, file));
     }
-    body.push(`${start}\n${render('## ' + heading)}\n<div>\n${html}${chart}\n</div>\n</section>`);
   }
-  // Keep generated HTML readable in diffs without interpolating report text.
-  const html = body.join('\n').replace(/(\\|`|\$\{)/g, '\\$1');
-  return `  '${id}': {
-    scenario: 'Open Library',
-    label: ${JSON.stringify(label)},
-    title: ${JSON.stringify(title)},
-    report: \`
-${html}
-\`
-  }`;
+  return formatReport(id, label, title);
 }
 
 const output = resolve(__dirname, 'openlibrary-reports.js');

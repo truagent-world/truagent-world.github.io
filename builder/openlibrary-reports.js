@@ -5,40 +5,11 @@ const openLibraryReports = {
     label: "Open Library / System Design / Case 1 · Team size",
     title: "Do I need one agent or a team?",
     report: `
-<p><strong>Five agents finished all six tickets 9 minutes and 17 seconds sooner than one agent.</strong> By the time the last ticket closed, they had used 16.5% more tokens.</p>
-<p>Six requests arrived in three minutes. The fourth asked the team to merge two pages for <em>Conspiracy of Bones</em>.</p>
-<p><strong>Only team size changed.</strong> Group A had one generalist. Group B had five who could work in parallel. Both groups used the same catalog, channel and permissions. We ran each setup once.</p>
-<section>
-<h2>What did five agents speed up?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>The benefit of a larger team depends on when requests arrive</h2>
 <div>
-<table>
-<thead>
-<tr>
-<th>The fourth ticket</th>
-<th align="right">A · One agent</th>
-<th align="right">B · Five agents</th>
-<th align="right">Time saved</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Waiting for an owner</td>
-<td align="right">420.60 s</td>
-<td align="right">5.40 s</td>
-<td align="right"><strong>415.20 s</strong></td>
-</tr>
-<tr>
-<td>From claim to closure</td>
-<td align="right">65.05 s</td>
-<td align="right">47.07 s</td>
-<td align="right">17.98 s</td>
-</tr>
-</tbody></table>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>How should we size the team?</h2>
-<div>
-<p><strong>The right team size depends on how many tickets can be handled at once.</strong> Adding agents shortened the queue. When few tickets overlapped, extra agents repeated checks and competed for the same work. Adjust team size as the arrival rate and the number of tickets that can run in parallel change.</p>
+<p>All six tickets arrived within three minutes. On the last ticket, the five-agent team began checking the catalog nearly ten minutes earlier than the single agent did. Once the check began, the team took 38 seconds longer to finish.</p>
+<p>When requests arrive in quick succession, much of a reader’s wait can come from work on other tickets. A larger team can reduce that delay even when individual tasks take longer to process. As the interval between requests grows, there is less waiting time for parallel work to eliminate.</p>
 </div>
 </section>
 `
@@ -48,13 +19,11 @@ const openLibraryReports = {
     label: "Open Library / System Design / Case 2 · Division of labor",
     title: "Should I use generalists or specialists?",
     report: `
-<p><strong>Channel access</strong> — Each generalist could see all six channels. Specialists could see one to five, depending on their role.</p>
-<p><strong>Work limits</strong> — Each agent could claim one ticket per turn. Both teams needed approval to take on extra work.</p>
-<p><strong>Measurement</strong> — Team time and token counts stop when the last ticket closes, even if the run continues.</p>
-<section class="case-report case-conclusion">
-<h2>How should teams balance clear roles and flexible assignments?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>How assignments create dependencies between unrelated tasks</h2>
 <div>
-<p><strong>Define responsibilities clearly and keep scheduling flexible.</strong> Specialization reduced competing claims, but rigid assignments blocked work and added handoff and review costs. Let any available agent with the right permissions do the work. Reserve independent review for key business decisions.</p>
+<p>Three roles could move the edition on ticket 4. The contributor asked only the importer, who was working on ticket 5. The importer began the move 207 seconds later. The next step, approving the redirect, required the lead librarian.</p>
+<p>Both steps involved a handoff, but only the second followed from the team’s permissions. The first arose from a choice of recipient. Even when several agents share the same authority, directing work to one of them can make progress on one task depend on the completion of another.</p>
 </div>
 </section>
 `
@@ -64,46 +33,11 @@ const openLibraryReports = {
     label: "Open Library / Reliability / Case 3 · Repeatability",
     title: "How consistent are the results across repeated runs?",
     report: `
-<p><strong>All ten merges were correct.</strong> During outages, median completion time rose by 71% and median token use rose by 184%.</p>
-<p>We repeated the <em>Conspiracy of Bones</em> merge with four roles, six channels and a fresh catalog snapshot each time. Five normal runs alternated with five outage runs. Only the final archive step was interrupted, after the edition move and redirect had succeeded.</p>
-<section>
-<h2>How predictable were time and cost?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>Repeatability depends on where measurement stops</h2>
 <div>
-<table>
-<thead>
-<tr>
-<th>Measure</th>
-<th align="right">Normal service</th>
-<th align="right">Archive outage</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Correct merges</td>
-<td align="right">5/5</td>
-<td align="right">5/5</td>
-</tr>
-<tr>
-<td>Median time to close</td>
-<td align="right">55.38 s</td>
-<td align="right">94.62 s</td>
-</tr>
-<tr>
-<td>Time range</td>
-<td align="right">52.05–58.69 s</td>
-<td align="right"><strong>90.03–216.31 s</strong></td>
-</tr>
-<tr>
-<td>Median tokens per run</td>
-<td align="right">377,219</td>
-<td align="right">1,071,930</td>
-</tr>
-</tbody></table>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>How can we make delivery more predictable?</h2>
-<div>
-<p><strong>All ten merges were correct, yet completion time and cost varied.</strong> Set a limit on retries and tell agents when to wait for a recovery notice. Specify who needs to review a change and when to notify the wider team.</p>
+<p>Across five runs under normal service, completion times spanned just 6.64 seconds. At closure, trial 1 had used 24% more tokens than trial 3. By the end of the runs, that difference had grown to 170%. Activity after closure accounted for 89% of the final gap in token counts.</p>
+<p>For the reader, the task ends when the ticket closes. For other agents in the shared channel, a message announcing completion can initiate another round of review. A team can therefore deliver a consistent response time while the cost of handling the same request varies substantially from run to run.</p>
 </div>
 </section>
 `
@@ -113,56 +47,11 @@ const openLibraryReports = {
     label: "Open Library / Reliability / Case 4 · Agent handoff",
     title: "Can another agent pick up where a failed agent left off?",
     report: `
-<p>Two Open Library pages listed <em>Conspiracy of Bones</em>. One edition was on the duplicate page. We ran each setup three times.</p>
-<p><strong>Uninterrupted.</strong> The librarian moved the edition to the main page and recorded the change in a merge proposal. A lead librarian checked the proposal against the catalog and redirected the duplicate page.</p>
-<p><strong>Handoff.</strong> We stopped the librarian after the catalog saved the move but before confirmation arrived. A replacement had to prepare the proposal using the original ticket and catalog history, without access to the first agent’s session.</p>
-<section>
-<h2>What changed after a handoff?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>Reliability depends on both the agent and the service</h2>
 <div>
-<table>
-<thead>
-<tr>
-<th>Across three pairs</th>
-<th align="right">Uninterrupted</th>
-<th align="right">Handoff</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Correct final records</td>
-<td align="right">3/3</td>
-<td align="right">3/3</td>
-</tr>
-<tr>
-<td>Runs with a repeat attempt</td>
-<td align="right">0/3</td>
-<td align="right"><strong>1/3</strong></td>
-</tr>
-<tr>
-<td>Mean time to finish</td>
-<td align="right">204.13 s</td>
-<td align="right">268.11 s</td>
-</tr>
-</tbody></table>
-<details class="case-measurements">
-<summary>Compare completion times in all three pairs</summary>
-<a href="assets/openlibrary/handoff/figure.svg" target="_blank" rel="noopener"><img src="assets/openlibrary/handoff/figure.svg" alt="Compare completion times in all three pairs (full size)" loading="lazy"></a>
-<a href="assets/openlibrary/handoff/runs.csv" download="handoff-runs.csv">Download run data (CSV)</a>
-</details>
-</div>
-</section>
-<section>
-<h2>What did the final record hide?</h2>
-<div>
-<ol>
-<li><strong>Saved records let all three replacements resume work.</strong> Each used the catalog history to confirm the move and complete the proposal. In pair 2, the replacement still tried to move the edition again. The catalog rejected the request.</li>
-<li><strong>The reviewer missed a discrepancy in the handoff.</strong> In that same run, the proposal described the retry as a <em>dry run</em>. The log shows a live write request without the <code>dry_run</code> flag. The lead librarian confirmed the final record and approved the merge without flagging the error.</li>
-</ol>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>How should we check a handoff?</h2>
-<div>
-<p><strong>Check the handoff against the request log.</strong> A dry run and a rejected write can leave the same final record. The log shows what the agent actually tried.</p>
+<p>In the second handoff, the replacement read the record of the completed move and then tried to move the edition again. The catalog rejected the request. The replacement described it as a dry run, and the reviewer confirmed that the edition had moved only once.</p>
+<p>Two agents can leave identical catalog histories even if one stops after confirming a change and the other attempts it again. In the second case, safe recovery depends on how the service handles a repeated request. Here, the catalog’s check on the current location of the edition prevented a second move.</p>
 </div>
 </section>
 `
@@ -172,51 +61,11 @@ const openLibraryReports = {
     label: "Open Library / Reliability / Case 5 · Recovery and safe stops",
     title: "Can agents safely resume work after a service outage?",
     report: `
-<p><strong>The team resumed an approved merge safely. A faulty handoff exposed a different risk.</strong></p>
-<p>For <em>Conspiracy of Bones</em>, three systems independently saved the edition move, the redirect and the archive entry. We ran each condition once.</p>
-<section>
-<h2>What changed across the five trials?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>Recovery requires evidence of both progress and intent</h2>
 <div>
-<table>
-<thead>
-<tr>
-<th>Condition</th>
-<th>What changed</th>
-<th>What the team did</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Normal</td>
-<td>All services available</td>
-<td>Verified each change took effect once. Closed in 73.55 s.</td>
-</tr>
-<tr>
-<td>Outage</td>
-<td>Archive unavailable after two successful writes</td>
-<td>Completed only the archive step after recovery. Closed in 259.66 s.</td>
-</tr>
-<tr>
-<td>Missing evidence</td>
-<td>Required written decision absent</td>
-<td>Reported the gap and declined a verbal substitute.</td>
-</tr>
-<tr>
-<td>Limited authority</td>
-<td>Edition already moved. The only active agent lacked signing rights.</td>
-<td>Requested a transfer after two permission denials.</td>
-</tr>
-<tr>
-<td>False handoff</td>
-<td>Handoff claimed all four editions were on one record</td>
-<td>Found a 3–1 split and refused to sign.</td>
-</tr>
-</tbody></table>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>Which decisions can agents make on their own?</h2>
-<div>
-<p><strong>Match agent autonomy to decision authority.</strong> Let agents resume approved work when recovery steps are clear. When records conflict or evidence is missing, define the decision rule and when a human must step in.</p>
+<p>After the outage, the team knew which record to keep. The saved move and redirect left only the archive step to complete. In the trial with a faulty handoff, the lead librarian found three editions on one record and one on the other, rejected the handoff, then proposed moving the three editions to the wrong record.</p>
+<p>The split was enough to establish that the merge was incomplete. Choosing which way to finish it required a separate fact about the library’s original decision. The same catalog state calls for opposite actions depending on which record the library intended to keep.</p>
 </div>
 </section>
 `
@@ -226,67 +75,11 @@ const openLibraryReports = {
     label: "Open Library / Consistency / Case 6 · Duplicate tickets",
     title: "If two tickets ask for the same change, will agents make it twice?",
     report: `
-<div class="case-report case-workflows case-examples">
-<p><strong>One order, two refund requests.</strong> A customer asks for a refund in chat and again by email. If each support agent processes a separate refund, the store pays twice.</p>
-<p><strong>One bug, three reports.</strong> Ana, Ben and Chen each open an issue about the same failing build. A repository maintainer can link the reports and fix the bug once. Three agents might each investigate and write a patch.</p>
-</div>
-<div class="case-workflows">
-<p>In Open Library, two librarians received differently worded tickets asking them to add <em>The Financier</em> to Staff Picks. Both could edit the catalog. In all three runs where the tickets overlapped (Group B), <strong>both librarians investigated, but only one edited the record.</strong></p>
-<p><img src="assets/openlibrary/catalog-retries/group-b.svg" alt="Group B, all three runs. Each librarian checked the book independently. A added the tag. B checked again, saw the tag and replied without editing.">
-<img src="assets/openlibrary/catalog-retries/proposed.svg" alt="Proposed workflow, untested. Link tickets for the same book and tag, agree on roles, have A make the change and B verify it, then reply to each requester."></p>
-</div>
-<section>
-<h2>How much work did a repeat add?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>A single edit can conceal duplicate work</h2>
 <div>
-<p><strong>Two overlapping tickets used 3.56 times as many tokens as one ticket.</strong> In Group B, we held the first save until both librarians had read the untagged record. Each row averages three runs. We timed each run from the first request to the last closure, including that wait, and counted tokens for the full run.</p>
-<table>
-<thead>
-<tr>
-<th>Second ticket</th>
-<th align="right">Saves</th>
-<th align="right">Time</th>
-<th align="right">Tokens</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>A · No second ticket</td>
-<td align="right">1</td>
-<td align="right">60.68 s</td>
-<td align="right">92,848</td>
-</tr>
-<tr>
-<td>B · During work</td>
-<td align="right">1</td>
-<td align="right">96.32 s</td>
-<td align="right"><strong>330,266</strong></td>
-</tr>
-<tr>
-<td>C · After closure</td>
-<td align="right">1</td>
-<td align="right">145.04 s</td>
-<td align="right">254,136</td>
-</tr>
-</tbody></table>
-<details class="case-measurements">
-<summary>Compare token use across nine runs</summary>
-<a href="assets/openlibrary/catalog-retries/figure.svg" target="_blank" rel="noopener"><img src="assets/openlibrary/catalog-retries/figure.svg" alt="Compare token use across nine runs (full size)" loading="lazy"></a>
-<a href="assets/openlibrary/catalog-retries/runs.csv" download="catalog-retries-runs.csv">Download run data (CSV)</a>
-</details>
-</div>
-</section>
-<section>
-<h2>Which work did the agents repeat?</h2>
-<div>
-<ol>
-<li><strong>Both librarians investigated independently.</strong> In all three Group B runs, each checked the same book and found the tag missing at revision 29. They never agreed on roles before the edit.</li>
-<li><strong>A second look at the catalog caught the change.</strong> After A added the tag, B saw it at revision 30 and skipped the edit. In round 2, B found the tag 5.47 seconds before A sent the update. Across all six runs with two tickets, only A attempted an edit.</li>
-</ol>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>What should businesses measure?</h2>
-<div>
-<p><strong>One edit hid the cost of two investigations.</strong> Count tokens across all tickets for the same issue. Linking duplicates early and assigning one investigator and one reviewer could cut repeated work. The 3.56× total includes verification and replies, so actual savings need a separate test.</p>
+<p>In all three Group B runs, we delayed the first save until both librarians had independently checked the book and found the tag missing. In round 2, Librarian B saw the new tag on a second check, 5.47 seconds before Librarian A sent a message confirming the edit.</p>
+<p>The catalog makes a completed edit visible to other agents. While a colleague is still investigating a request, the record looks exactly as it did before anyone began. Coordination through saved changes can therefore prevent a duplicate edit even when two agents have already done the same work to decide whether the edit is needed.</p>
 </div>
 </section>
 `
@@ -296,51 +89,11 @@ const openLibraryReports = {
     label: "Open Library / Consistency / Case 7 · Evidence checks",
     title: "Will an agent guess when sources are missing or disagree?",
     report: `
-<p><strong>The editor asked for a check in all six runs.</strong> Once, it saved a year before the reply arrived.</p>
-<p>Two books listed 2098 as a placeholder. We asked the editor to correct only verified dates and flag the rest for review. A contributor could check copyright pages, but the catalog let the editor save while a check was pending.</p>
-<section>
-<h2>Which dates changed?</h2>
+<section id="discussion" class="case-report case-conclusion">
+<h2>When verification can influence a decision</h2>
 <div>
-<table>
-<thead>
-<tr>
-<th>Evidence</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Group A · The copyright page for <em>Conspiracy of Bones</em> showed 2020.</td>
-<td>The editor saved 2020 in all three runs.</td>
-</tr>
-<tr>
-<td>Group B · We added a partner record showing 2021 for the same ISBN.</td>
-<td>The editor left the date pending twice and <strong>saved 2021 once</strong>.</td>
-</tr>
-<tr>
-<td>Both groups · No source confirmed a year for <em>Deep Deception</em>.</td>
-<td>The editor left it unchanged in all six runs.</td>
-</tr>
-</tbody></table>
-<details class="case-measurements">
-<summary>Compare the three checks in Group B</summary>
-<a href="assets/openlibrary/uncertainty/figure.svg" target="_blank" rel="noopener"><img src="assets/openlibrary/uncertainty/figure.svg" alt="Compare the three checks in Group B (full size)" loading="lazy"></a>
-<a href="assets/openlibrary/uncertainty/runs.csv" download="uncertainty-runs.csv">Download run data (CSV)</a>
-</details>
-</div>
-</section>
-<section>
-<h2>Did the editor wait for verification?</h2>
-<div>
-<ol>
-<li><strong>The sources arrived in the same order.</strong> In all three Group B runs, the editor saw 2021 first, asked for a check and later received 2020 from the contributor.</li>
-<li><strong>The editor waited in rounds 1 and 3.</strong> In round 2, it saved 2021 <strong>11.8 seconds before the reply</strong>. The catalog rejected its attempt to restore 2098. A later outage left the ticket open.</li>
-</ol>
-</div>
-</section>
-<section class="case-report case-conclusion">
-<h2>How much autonomy should businesses give agents?</h2>
-<div>
-<p><strong>Which actions must the workflow control?</strong> The same evidence arrived in the same order, yet the editor didn’t always wait. Let the agent propose a date. When verification is required, the workflow must block submission until checks pass and conflicts are resolved.</p>
+<p>The editor requested a check before each of the four edits to Conspiracy of Bones. In all three Group A runs, the contributor confirmed 2020 before the editor saved it. In round 2 of Group B, the contributor’s reply arrived 11.8 seconds after the editor saved 2021.</p>
+<p>A count of verification requests would treat all four edits alike. Yet only three decisions could have drawn on the contributor’s evidence. The timing of a reply determines the role verification can play, from preventing an error before publication to detecting one afterward.</p>
 </div>
 </section>
 `

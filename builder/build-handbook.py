@@ -102,15 +102,7 @@ LEGACY_ANCHORS = {
     "reference": "reference/overview",
 }
 
-FAVICON_URI = (
-    "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20"
-    "viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20"
-    "rx%3D%228%22%20fill%3D%22%23eee9df%22%2F%3E%3Cpath%20d%3D%22M7%2016h18M16%207v18"
-    "M9.6%209.6l12.8%2012.8m0-12.8L9.6%2022.4%22%20stroke%3D%22%23262523%22%20"
-    "stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2216%22%20"
-    "cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%23eee9df%22%20stroke%3D%22%23262523%22%20"
-    "stroke-width%3D%221.75%22%2F%3E%3C%2Fsvg%3E"
-)
+FAVICON_URI = "assets/truagent.svg?v=rings-4"
 
 
 def resolve_handbook_dir(cli_arg: Optional[str]) -> Path:
@@ -626,8 +618,9 @@ def build_handbook_html(default_page: Dict[str, object], next_page: Optional[Dic
   <meta name="theme-color" content="#faf9f6">
   <title>Handbook · TruAgent</title>
   <link rel="icon" href="{FAVICON_URI}" type="image/svg+xml">
-  <link rel="stylesheet" href="builder/landing.css">
+  <link rel="stylesheet" href="builder/landing.css?v=contacts-6">
   <link rel="stylesheet" href="builder/handbook.css">
+  <script defer src="builder/brand.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -635,7 +628,7 @@ def build_handbook_html(default_page: Dict[str, object], next_page: Optional[Dic
     <div class="wrap header-row">
       <a href="TruLab.html#home" class="wordmark" aria-label="TruAgent home"><img src="{FAVICON_URI}" width="28" height="28" alt="">TruAgent</a>
       <nav aria-label="Main navigation">
-        <a href="TruLab.html#scenarios">Why TruAgent</a>
+        <a href="TruLab.html#scenarios">About</a>
         <a href="TruLab.html#exploration">Explore</a>
       </nav>
       <nav class="nav-tools" aria-label="Resources">
@@ -710,29 +703,40 @@ def build_handbook_html(default_page: Dict[str, object], next_page: Optional[Dic
         <p class="footer-powered">Powered by <a href="https://mincyu.github.io/" class="lab-link" target="_blank" rel="noopener noreferrer">S4 Lab</a></p>
         <ul class="team-list" aria-label="Project contributors and contact">
           <li>
-            <span class="member-name">ZHENG Yihao</span>
-            <a class="member-email" href="mailto:225040496@link.cuhk.edu.cn">225040496@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:225040496@link.cuhk.edu.cn">
+              <span class="member-name">ZHENG Yihao</span>
+              <span class="member-email">225040496@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">ZHAO Jiamu</span>
-            <a class="member-email" href="mailto:225040485@link.cuhk.edu.cn">225040485@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:225040485@link.cuhk.edu.cn">
+              <span class="member-name">ZHAO Jiamu</span>
+              <span class="member-email">225040485@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">FU Tianlin</span>
-            <a class="member-email" href="mailto:tianlinfu@link.cuhk.edu.cn">tianlinfu@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:tianlinfu@link.cuhk.edu.cn">
+              <span class="member-name">FU Tianlin</span>
+              <span class="member-email">tianlinfu@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">WU Bohui</span>
-            <a class="member-email" href="mailto:bohuiwu1@link.cuhk.edu.cn">bohuiwu1@link.cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:bohuiwu1@link.cuhk.edu.cn">
+              <span class="member-name">WU Bohui</span>
+              <span class="member-email">bohuiwu1@link.cuhk.edu.cn</span>
+            </a>
           </li>
           <li>
-            <span class="member-name">YU Minchen</span>
-            <a class="member-email" href="mailto:yuminchen@cuhk.edu.cn">yuminchen@cuhk.edu.cn</a>
+            <a class="member-contact" href="mailto:yuminchen@cuhk.edu.cn">
+              <span class="member-name">YU Minchen</span>
+              <span class="member-email">yuminchen@cuhk.edu.cn</span>
+            </a>
           </li>
         </ul>
       </div>
     </div>
   </footer>
+  <script src="builder/contacts.js?v=2"></script>
 </body>
 </html>
 """

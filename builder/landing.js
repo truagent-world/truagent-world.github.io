@@ -17,11 +17,11 @@ function updatePage() {
   sections.forEach((section, i) => {
     const rect = bounds[i];
     if (rect.top < top + height * .42) current = '#' + section.id;
-    if (!motion.matches) return;
-    // The page scrolls natively. Only the content moves as it enters or leaves view.
+    if (section.id !== 'home' || !motion.matches || rect.bottom <= 0) return;
+    // Only the hero animates. Keep the text and case links fixed in the document.
     const enter = clamp((rect.top - top) / height);
     // Keep the hero at its full layout width until the page starts scrolling.
-    const exitHeight = section.id === 'home' ? Math.min(height, rect.height) : height;
+    const exitHeight = Math.min(height, rect.height);
     const exit = clamp(1 - (rect.bottom - top) / exitHeight);
     const amount = Math.max(enter, exit);
     const style = section.firstElementChild.style;
@@ -31,7 +31,8 @@ function updatePage() {
   });
   if (footer) {
     const rect = footer.getBoundingClientRect();
-    if (rect.top < top + height * .55 || innerHeight + scrollY >= document.documentElement.scrollHeight - 8) {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 8;
+    if (rect.top < top + height * .55 || (atEnd && location.hash === '#team')) {
       current = '#' + footer.id;
     }
   }
@@ -50,4 +51,5 @@ window.addEventListener('scroll', scheduleUpdate, {passive:true});
 motion.addEventListener('change', scheduleUpdate);
 new ResizeObserver(scheduleUpdate).observe(document.body);
 window.addEventListener('resize', scheduleUpdate);
+window.addEventListener('hashchange', scheduleUpdate);
 updatePage();

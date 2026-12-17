@@ -1,8 +1,8 @@
 [
   {
     "label": "Queue time",
-    "title": "Five agents saved time in the queue.",
-    "detail": "Across six tickets, the average wait for the first catalog check fell from 315.81 s to 14.83 s. Ticket 6 waited 599.82 s less, then took 38.34 s longer to finish.",
+    "title": "Five agents shortened the queue.",
+    "detail": "Across six tickets, the average wait for the first catalog check fell from 315.81 seconds with one agent to 14.83 seconds with five.",
     "focusTicket": 6,
     "evidence": {
       "OLP251f14cf0e08425d_1": [
@@ -49,8 +49,8 @@
   },
   {
     "label": "Competing claims",
-    "title": "Five agents competed for tickets. Only four got one.",
-    "detail": "Of 19 attempts, 6 succeeded and 13 lost to a teammate. The team spent 800,000 tokens on 11 queue checks that led to no work. That includes 392,000 tokens for the five checks by Generalist 5, who never claimed a ticket.",
+    "title": "Only four of the five agents claimed tickets.",
+    "detail": "On the five-agent team, 13 of 19 claims failed because a teammate already held the ticket. Eleven queue checks yielded no work and used about 800,000 tokens. Agent 5 accounted for nearly half of those tokens and never claimed a ticket.",
     "evidence": {
       "OLP251f14cf0e08425d_1": [
         "5f29a7f0-84c8-4c84-b69d-f4cfce8e91eb",
