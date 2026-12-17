@@ -105,7 +105,7 @@ export function runPanel() {
       <div id="environment-issues" role="status" hidden>
         <div id="environment"></div>
         <span id="handler-notice" hidden></span>
-        <a id="run-help" href="user-guide.html#troubleshooting" target="_blank" rel="noopener">Troubleshooting ↗</a>
+        <a id="run-help" href="handbook.html#troubleshooting" target="_blank" rel="noopener">Troubleshooting ↗</a>
       </div>
     </div>
   </li>

@@ -57,7 +57,7 @@ All mutating `POST` / `DELETE` requests require `X-Quickstart-Request: 1` (excep
   - Both require `api_key`, `duration` (60–3600s), and optional `runtime = {"harness": "pi", "provider": "google", "model": "gemini-2.5-flash"}`.
 - `GET /api/runs?scenario=<ref>`: Lists Runs sorted newest-first by `updated_at`, optionally filtered by `<scenario>` or `<scenario>/<case>`. Includes `run_id`, `status`, `scenario`, `task_summary`, `size_bytes`, `updated_at`, `worker_active`, and `files`.
 - `GET /api/runs/:id`: Returns live status, tasks, agents, latest 200 controller events, `chat_url`, `trace_url`, `trace_json_url`, `task_summary`, and `worker_active` (polled every 1.5s).
-- `usage` on Run list/detail returns the latest token snapshot (may be empty before generation), matching `usage.json`; see [Token Usage Specification](https://github.com/truagent-world/Documentation/blob/main/reference/usage.md).
+- `usage` on Run list/detail returns the latest token snapshot (may be empty before generation), matching `usage.json`; see [Token Usage Specification](https://github.com/truagent-world/Handbook/blob/main/reference/usage.md).
 - `POST /api/runs/:id/stop`: Requests clean worker shutdown.
 - `DELETE /api/runs/:id`: Deletes the full Run bundle (`runs/<id>` and `state/web-runs/<run_id>`); requires `X-Quickstart-Request: 1` and returns `409` if the worker is active. `GET /api/runs/:id/artifacts` lists downloadable artifacts (`artifacts/chat.html`, `artifacts/trace.html`, `files/...`, `report.md`, `usage.json`, `trace/merged.json`, `events.jsonl`, `state.json`); `GET /api/runs/:id/artifact?path=...` downloads one file.
 - `GET /runs/:id/chat.html`: Standalone Chat view generated on demand from `state.json` and event logs.
@@ -89,7 +89,7 @@ CLI equivalents use `trulab scenario`, `trulab scenario case`, and `trulab runs`
 
 Staged scenario copies live in `state/web-runs/<run_id>/scenario`; Run artifacts live in `runs/<run_id>/`. Each Web Run allows one active worker; restarting the web server does not resume active runs and marks orphaned jobs as failed.
 
-API keys pass from the request body to the worker over `stdin` and are never written to CLI args, `localStorage`, or persisted config. Local admin authorization is handled in the terminal; Python 3.11+ supports `python3 -m trulab.web --session-admin --port 8766` (see [03 Environment & Troubleshooting](https://github.com/truagent-world/Documentation/blob/main/guide/03-troubleshooting.md)).
+API keys pass from the request body to the worker over `stdin` and are never written to CLI args, `localStorage`, or persisted config. Local admin authorization is handled in the terminal; Python 3.11+ supports `python3 -m trulab.web --session-admin --port 8766` (see [03 Environment & Troubleshooting](https://github.com/truagent-world/Handbook/blob/main/guide/03-troubleshooting.md)).
 
 ## Execution & Traces
 

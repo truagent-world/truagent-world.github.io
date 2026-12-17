@@ -53,7 +53,7 @@ There is exactly one optional `.py` file per scenario, covering both layers:
 
 The World step shows additional database and workspace settings under **Defined in Code**. In Tasks, open **Rules** to inspect the task machine, templates and event rules. Use **Code** at the top of any step to edit the Python configuration.
 
-Without `--allow-custom-handler`, a package whose Custom Code declares an L2 handler is rejected with `CUSTOM_HANDLER_DISABLED`. `/api/health` reports the current `capabilities.custom_handler` value so Quick Start can disable Start until the server supports the package. A failed environment check also disables Start. Follow the Troubleshooting link to the User Guide and use Environment to retry. `capabilities.custom_scenarios` and `capabilities.custom_code` are always true.
+Without `--allow-custom-handler`, a package whose Custom Code declares an L2 handler is rejected with `CUSTOM_HANDLER_DISABLED`. `/api/health` reports the current `capabilities.custom_handler` value so Quick Start can disable Start until the server supports the package. A failed environment check also disables Start. Follow the Troubleshooting link to the Handbook and use Environment to retry. `capabilities.custom_scenarios` and `capabilities.custom_code` are always true.
 
 ## Files
 

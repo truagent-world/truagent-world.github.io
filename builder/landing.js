@@ -3,6 +3,7 @@
 if (['#case', '#questions'].includes(location.hash)) location.replace('#exploration');
 if (location.hash === '#traces') location.replace('case.html?id=concurrent-edits#case-trace');
 const sections = [...document.querySelectorAll('.landing section')];
+const footer = document.querySelector('footer[id]');
 const navLinks = document.querySelectorAll('nav a[href^="#"]');
 const header = document.querySelector('header');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -28,6 +29,12 @@ function updatePage() {
     style.setProperty('--scale', (1 - amount * .035).toFixed(4));
     style.setProperty('--opacity', (1 - Math.pow(amount, 3) * .86).toFixed(3));
   });
+  if (footer) {
+    const rect = footer.getBoundingClientRect();
+    if (rect.top < top + height * .55 || innerHeight + scrollY >= document.documentElement.scrollHeight - 8) {
+      current = '#' + footer.id;
+    }
+  }
   for (const link of navLinks) {
     if (link.hash === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

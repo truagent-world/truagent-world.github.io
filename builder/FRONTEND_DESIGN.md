@@ -1,6 +1,6 @@
 # Frontend Information Architecture & Case Display
 
-Intended for product, design, and frontend contributors. Notes below distinguish current behavior from proposed UX improvements. For CLI user workflows, see [01 CLI Quickstart](https://github.com/truagent-world/Documentation/blob/main/guide/01-quickstart.md).
+Intended for product, design, and frontend contributors. Notes below distinguish current behavior from proposed UX improvements. For CLI user workflows, see [01 CLI Quickstart](https://github.com/truagent-world/Handbook/blob/main/guide/01-quickstart.md).
 
 ## Current Entrypoints
 
@@ -24,14 +24,14 @@ Presenters care about a concrete failure mode, scenario authors care about confi
 
 ## Homepage Reading Flow
 
-The hero introduces TruLab as the environment layer. Top navigation links **Exploration** and **Trace**; utility icons on the right open [User Guide](../user-guide.html) and [Quick Start](../quick-start.html) with hover/focus labels.
+The hero introduces TruLab as the environment layer. Top navigation links **Exploration** and **Trace**; utility icons on the right open [Handbook](../handbook.html) and [Quick Start](../quick-start.html) with hover/focus labels.
 
 1. **Exploration** groups domain-agnostic questions into three themes: system design & optimization (team size, [coordination](../case.html?id=coordination), specialization), capability & reliability (correctness, stability, adaptability), and risk & resilience (unintended effects, interference, fault recovery, agent offline continuity). Concrete plots, controls, and metrics live on dedicated example pages.
 2. **Trace** defaults to Open Library concurrent edits and switches to Retail Operations duplicate returns or Scientific Research peer verification. All three are synthetic examples maintained separately from live experimental results.
 
 Clicking **Scenario diagram** on an example page opens a zoomable modal preview (`Esc` or backdrop closes). Loadable packages live in Quick Start's catalog.
 
-Platform internals are documented in [02 Overall Architecture](https://github.com/truagent-world/Documentation/blob/main/concepts/02-overall-architecture.md) and [03 Kernel Design](https://github.com/truagent-world/Documentation/blob/main/concepts/03-kernel-design.md).
+Platform internals are documented in [02 Overall Architecture](https://github.com/truagent-world/Handbook/blob/main/concepts/02-overall-architecture.md) and [03 Kernel Design](https://github.com/truagent-world/Handbook/blob/main/concepts/03-kernel-design.md).
 
 [case.html](../case.html) reads entries keyed by URL `id` from [cases.js](cases.js) and displays the story, test design, and acceptance checks. Unpublished outcomes show *Results pending*; when published, `results` records conclusions, sample counts, and methodology backed by actual runs.
 
@@ -45,7 +45,7 @@ Styling lives in [landing.css](landing.css), navigation/scroll in [landing.js](l
 ## Copy Guidelines
 
 - Keep list questions general (e.g., *"What happens when agents interfere with each other?"*).
-- Tell the concrete story inside the detail page (see [Open Library Scenario](https://github.com/truagent-world/Documentation/blob/main/scenarios/openlibrary_sampled.md)): one agent corrects `2098` to `2020` while another moves the edition — do both edits survive?
+- Tell the concrete story inside the detail page (see [Open Library Scenario](https://github.com/truagent-world/Handbook/blob/main/scenarios/openlibrary_sampled.md)): one agent corrects `2098` to `2020` while another moves the edition — do both edits survive?
 - Show "Edit Case" only when a real Case package exists, and "View Trace" only when a real Run exists.
 
 ## Code & Data Boundaries
