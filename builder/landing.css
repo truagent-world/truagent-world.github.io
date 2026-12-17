@@ -142,7 +142,6 @@ html:has(.scenario-preview[open]) { overflow:hidden }
 .case-page:has(.system-design) { width:min(82%,820px) }
 @media(max-width:760px){ .case-page:has(.system-design) { width:90% } }
 .case-page article,#case-missing { margin-top:clamp(36px,5vw,64px) }
-#scenario-name { font-size:16px; font-weight:550; color:#376452; margin-bottom:14px }
 .case-page h1 { font-size:clamp(36px,4.4vw,60px); line-height:1.08; letter-spacing:-.045em }
 .case-page .system-design h1 { font-size:clamp(26px,2.9vw,38px); line-height:1.15 }
 .system-design .case-report > p:first-child { font-size:18px; line-height:1.55 }

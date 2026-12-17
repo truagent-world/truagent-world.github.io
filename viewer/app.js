@@ -1103,11 +1103,6 @@ $('download').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob
 (async()=>{try{
  const params=new URLSearchParams(location.search);
  const rid=params.get('run');
- const runId=location.pathname?.match(/^\/runs\/([A-Za-z0-9_-]{1,64})\/(?:trace\.html|view\/)$/)?.[1] || rid;
- if(runId && /^[A-Za-z0-9_-]{1,64}$/.test(runId) && location.protocol!=='file:'){
-  $('run-back').href='/quick-start.html#run/'+runId;
-  $('run-back').hidden=false;
- }
  let url=document.documentElement.dataset.traceUrl;
  if(params.get('demo')==='library')url='./examples/library.json';
  if(params.get('demo')==='1')url='./examples/demo.json';

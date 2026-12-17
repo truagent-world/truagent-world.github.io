@@ -141,8 +141,6 @@ if (!Object.hasOwn(cases, id)) {
   get('scenario-name').textContent = example.label || example.scenario;
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
   const hasReplay = Object.hasOwn(openLibraryReports, id);
-  get('scenario-name').hidden = hasReplay;
-  if (hasReplay) get('case-quick-start').remove();
   get('example').classList.toggle('system-design', hasReplay);
   get('case-title').textContent = example.title;
   if (example.report) {
