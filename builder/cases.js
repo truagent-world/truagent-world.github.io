@@ -140,6 +140,7 @@ if (!Object.hasOwn(cases, id)) {
   document.title = example.title + ' · TruAgent';
   get('scenario-name').textContent = example.label || example.scenario;
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
+  get('main').classList.toggle('division-of-labor', id === 'division-of-labor');
   const hasReplay = Object.hasOwn(openLibraryReports, id);
   get('example').classList.toggle('system-design', hasReplay);
   get('case-title').textContent = example.title;
@@ -156,7 +157,8 @@ if (!Object.hasOwn(cases, id)) {
       const details = document.createElement('details');
       details.className = 'experiment-report';
       const summary = document.createElement('summary');
-      summary.textContent = systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
+      summary.textContent = id === 'division-of-labor' ? 'Experiment details'
+        : systemDesign ? 'How the two teams handled all six tickets' : 'Full experiment report';
       content.before(replay);
       if (id === 'catalog-retries') {
         const examples = content.querySelector('.case-examples');
@@ -173,7 +175,8 @@ if (!Object.hasOwn(cases, id)) {
           replay.after(workflow);
         }
       }
-      (conclusion || get('case-trace')).after(details);
+      const reportAnchor = id === 'division-of-labor' ? get('case-trace') : conclusion || get('case-trace');
+      reportAnchor.after(details);
       get('trace-link').closest('.actions').remove();
       details.append(summary, content);
       replay.addEventListener('load', () => {

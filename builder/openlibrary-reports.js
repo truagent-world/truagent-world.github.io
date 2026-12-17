@@ -48,43 +48,9 @@ const openLibraryReports = {
     label: "Open Library / System Design / Case 2 · Division of labor",
     title: "Should I use generalists or specialists?",
     report: `
-<p><strong>Both teams completed all six tickets correctly. The specialists took two minutes longer and used 2.24 times as many tokens by the time all six tickets closed.</strong></p>
-<p>We gave each team five agents, six channels and the same six tickets. Generalists could claim and finish any ticket. Specialists had role-specific notes, channel access and permissions. Both teams needed approval for extra work. We ran each setup once.</p>
-<section>
-<h2>Where did the handoffs add time?</h2>
-<div>
-<p>The fourth ticket concerned two pages for <em>Conspiracy of Bones</em>. A generalist could move the edition and approve the redirect. On the specialist team, only the lead librarian could approve it.</p>
-<table>
-<thead>
-<tr>
-<th>Measure</th>
-<th align="right">Generalists</th>
-<th align="right">Specialists</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Failed claims across six tickets</td>
-<td align="right">6</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>Fourth ticket, claim to close</td>
-<td align="right">97.04 s</td>
-<td align="right">404.83 s</td>
-</tr>
-<tr>
-<td>Edition move to redirect approval</td>
-<td align="right">5.45 s</td>
-<td align="right">44.58 s</td>
-</tr>
-<tr>
-<td>All six tickets closed</td>
-<td align="right">392.0 s</td>
-<td align="right">512.9 s</td>
-</tr>
-</tbody></table>
-</div>
-</section>
+<p><strong>Channel access</strong> — Each generalist could see all six channels. Specialists could see one to five, depending on their role.</p>
+<p><strong>Work limits</strong> — Each agent could claim one ticket per turn. Both teams needed approval to take on extra work.</p>
+<p><strong>Measurement</strong> — Team time and token counts stop when the last ticket closes, even if the run continues.</p>
 <section class="case-report case-conclusion">
 <h2>How should teams balance clear roles and flexible assignments?</h2>
 <div>

@@ -259,6 +259,7 @@ nav{flex-wrap:wrap}
   .comparison th,.comparison td{overflow-wrap:anywhere;padding:8px 2px}
 }
 </style>
+<link rel="stylesheet" href="builder/trace-comparison.css">
 <main>
 <nav aria-label="System design cases"><a id="team-size" href="?id=team-size">Case 1 · Team size</a><a id="division-of-labor" href="?id=division-of-labor">Case 2 · Roles</a><a id="consistency" href="?id=consistency">Case 3 · Repeatability</a><a id="service-recovery" href="?id=service-recovery">Case 5 · Recovery</a></nav>
 <h1>Should I use generalists or specialists?</h1>
@@ -371,6 +372,7 @@ const sizeDetails=sizeRuns.map((r,i)=>[
 ]);
 const params=new URLSearchParams(location.search);
 const study=params.get('id')||'division-of-labor';
+document.body.classList.toggle('division-of-labor',study==='division-of-labor');
 // START PAIRED DATA
 const comparisons = {
   "handoff": {

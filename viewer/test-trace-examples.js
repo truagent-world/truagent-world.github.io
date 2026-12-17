@@ -113,6 +113,74 @@ function checkDivisionTakeaways() {
 }
 checkDivisionTakeaways();
 
+function checkComparisonFigures() {
+  const {series} = require('../builder/trace-comparison.js');
+  const cards = require('../builder/division-of-labor-takeaways.json');
+  const runs = require('./examples/openlibrary/index.json')['division-of-labor'];
+  const find = id => cards.find(c=>c.comparison?.id===id);
+  const waiting = find('waiting'), competition = find('competition');
+  const approval = find('approval'), revisions = find('revision-cost');
+  for (const [team,{id}] of runs.entries()) {
+    const main = require('./examples/openlibrary/'+id+'.json');
+    const claims = require('./examples/openlibrary/claims/'+id+'.json');
+    const edits = require('./examples/openlibrary/revisions/'+id+'.json');
+    const merged = {...main,events:[...main.events,...claims.events,...edits.events],
+      presentation:{...main.presentation,after_draft:edits.presentation.after_draft,
+        notes:{...main.presentation.notes,...claims.presentation.notes,...edits.presentation.notes}}};
+    const attempt = series(merged,competition);
+    assert.equal(attempt.origin,main.events[0]);
+    assert.deepEqual([...attempt.lanes.keys()],main.presentation.agents);
+    assert.equal(attempt.value,[6,1][team]);
+    const failures = [...attempt.lanes.values()].flat();
+    assert.deepEqual(failures.map(m=>m.from.event_id).sort(),[...competition.evidence[id]].sort());
+    assert.ok(failures.every(m=>m.kind==='failure' && m.from===m.to));
+    const merge = series(merged,waiting);
+    assert.equal(merge.value,[97,405][team]);
+    assert.equal(merge.origin.event_id,waiting.evidence[id][0]);
+    const marks = [...merge.lanes.values()].flat();
+    assert.equal(merge.lanes.size,team ? 3 : 1);
+    assert.ok(marks.every(m=>m.from && m.to && Date.parse(m.from.occurred_at)<=Date.parse(m.to.occurred_at)));
+    if (team) {
+      const wait = marks.find(m=>m.kind==='wait'), busy = marks.find(m=>m.kind==='busy');
+      assert.equal(wait.label,'207s wait');
+      assert.equal(wait.from.event_id,waiting.comparison.focus);
+      assert.equal(wait.to.agent_id,busy.from.agent_id);
+      const times = [busy.from,wait.from,busy.to,wait.to].map(e=>Date.parse(e.occurred_at));
+      assert.deepEqual(times,[...times].sort((a,b)=>a-b));
+    }
+    const handoff = series(merged,approval);
+    const steps = [...handoff.lanes.values()].flat();
+    assert.equal(handoff.value,[5.45,44.58][team]);
+    assert.equal(handoff.origin.data.op,'relink_edition');
+    assert.equal(steps.at(-1).to.data.op,'redirect_record');
+    assert.deepEqual([steps[0].from,...steps.map(step=>step.to)].map(e=>e.event_id),approval.evidence[id]);
+    if (team) {
+      assert.deepEqual(steps.map(m=>m.kind),['work','wait','work']);
+      assert.deepEqual(steps.map(m=>(Date.parse(m.to.occurred_at)-Date.parse(m.from.occurred_at))/1000),
+        [31.46,5.616,7.5]);
+    }
+    const cost = series(merged,revisions);
+    const groups = [...cost.lanes.values()].flat();
+    assert.equal(cost.origin.event_id,revisions.evidence[id][0]);
+    assert.equal(cost.tokens,[484174,3790826][team]);
+    assert.equal(cost.value,['484K','3.79M'][team]);
+    assert.equal(cost.edits,[4,18][team]);
+    assert.deepEqual(groups.filter(m=>m.kind==='edits').map(m=>m.label),
+      team ? ['12 edits','6 edits'] : ['4 edits']);
+    assert.equal(groups.find(m=>m.kind==='last-call').to.event_id,revisions.evidence[id].at(-1));
+    if (team) {
+      const reply = groups.find(m=>m.kind==='feedback').from;
+      assert.equal(reply.agent_id,'SuperLib');
+      assert.equal(groups[1].from,reply);
+      assert.equal(merged.presentation.notes[groups[0].to.event_id].title,'12th revision');
+    }
+  }
+  for (const {comparison,evidence} of cards) {
+    assert.ok(evidence[comparison.run].includes(comparison.focus));
+  }
+}
+checkComparisonFigures();
+
 function checkTeamSize() {
   const runs = require('./examples/openlibrary/index.json')['team-size'];
   const [queue,claims] = require('../builder/team-size-takeaways.json');

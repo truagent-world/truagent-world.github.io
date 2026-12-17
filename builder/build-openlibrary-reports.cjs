@@ -49,7 +49,12 @@ const interactiveReports = {
     conclusion: '**Match agent autonomy to decision authority.** Let agents resume approved work when recovery steps are clear. When records conflict or evidence is missing, define the decision rule and when a human must step in.',
   },
   'division-of-labor': {
-    results: 'What changed when agents specialized?',
+    // The replay and four comparisons already show the design and results.
+    details: [
+      '**Channel access** — Each generalist could see all six channels. Specialists could see one to five, depending on their role.',
+      '**Work limits** — Each agent could claim one ticket per turn. Both teams needed approval to take on extra work.',
+      '**Measurement** — Team time and token counts stop when the last ticket closes, even if the run continues.',
+    ],
     question: 'Which steps need independent review?',
     heading: 'How should teams balance clear roles and flexible assignments?',
     conclusion: '**Define responsibilities clearly and keep scheduling flexible.** Specialization reduced competing claims, but rigid assignments blocked work and added handoff and review costs. Let any available agent with the right permissions do the work. Reserve independent review for key business decisions.',
@@ -95,20 +100,16 @@ function report(id, folder) {
     'division-of-labor': 'Should I use generalists or specialists?',
   }[id] || heading.slice(2);
   const label = breadcrumb.replace(/^\[Open Library\]\([^)]+\)/, 'Open Library');
-  // Use the same cutoff as the replay (17,807,099 vs 7,953,543 tokens).
-  if (id === 'division-of-labor') {
-    paragraphs[0] = paragraphs[0].replace('used 2.23 times as many tokens.', 'used 2.24 times as many tokens by the time all six tickets closed.');
-  }
   // Show the two real-world examples before the animated experiment.
   const examples = id === 'catalog-retries' ? paragraphs.splice(0, 2) : [];
-  const introHtml = render(paragraphs.join('\n\n'), id);
+  const interactive = interactiveReports[id];
+  const introHtml = render((interactive?.details || paragraphs).join('\n\n'), id);
   const body = [workflows[id] ? `<div class="case-workflows">\n${introHtml}\n</div>` : introHtml];
   if (examples.length) body.unshift(`<div class="case-report case-workflows case-examples">\n${render(examples.join('\n\n'))}\n</div>`);
-  const interactive = interactiveReports[id];
   for (const section of sections) {
     const [question, ...content] = section.trim().split('\n');
-    if (question === interactive?.results) continue;
     const afterTrace = question === interactive?.question;
+    if (question === interactive?.results || (interactive?.details && !afterTrace)) continue;
     const start = afterTrace ? '<section class="case-report case-conclusion">' : '<section>';
     const heading = afterTrace && interactive.heading || question;
     const markdown = afterTrace ? interactive.conclusion : content.join('\n');

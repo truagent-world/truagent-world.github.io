@@ -1,8 +1,13 @@
 [
   {
-    "label": "Assignment",
-    "title": "Routing work to one busy agent blocked the ticket.",
-    "detail": "Three roles could move the edition. The contributor asked only the importer, who was busy with ticket 5. Work on the request started 207 s later. Ticket 4 took 405 s from claim to close versus 97 s for generalists.",
+    "label": "Waiting",
+    "title": "One busy agent held up the merge for 207 seconds.",
+    "detail": "Three roles could move the edition. The contributor asked only the importer, who was already working on ticket 5.",
+    "comparison": {
+      "id": "waiting",
+      "run": "OLP51c5e066c8da495a_1",
+      "focus": "d49efbc7-8616-4365-b9c6-b95797e70e79"
+    },
     "evidence": {
       "OLP4c1d4d5752534bb0_1": [
         "c961323a-b6e0-4cf0-9309-6078db6358e2",
@@ -20,8 +25,13 @@
   },
   {
     "label": "Approval",
-    "title": "Handing off approval added a second delay.",
-    "detail": "On ticket 4, approval took 44.58 s after the move versus 5.45 s for generalists. Checks and reporting took 31.5 s, the wait for review took 5.6 s and approval took 7.5 s.",
+    "title": "Approval took 45 seconds with a handoff and 5 without.",
+    "detail": "One generalist handled both steps. The importer spent 31.5 seconds checking the move and reporting it before the lead librarian could review it.",
+    "comparison": {
+      "id": "approval",
+      "run": "OLP51c5e066c8da495a_1",
+      "focus": "177a66a7-9170-4301-b092-d6f70e08e4a2"
+    },
     "evidence": {
       "OLP4c1d4d5752534bb0_1": [
         "3e9a6138-b2c3-4693-aaf2-5bba7160e26c",
@@ -37,8 +47,13 @@
   },
   {
     "label": "Revision cost",
-    "title": "Repeated edits and growing context drove up token use.",
-    "detail": "On ticket 3, the maintainer made 12 edits before feedback and 6 more after it. The last input approached 120,000 tokens. After the first draft, the maintainer used 3.79M tokens versus 484K for the generalist (7.8×).",
+    "title": "After the first draft, the specialist used 7.8× as many tokens.",
+    "detail": "The generalist revised the proposal 4 times. The maintainer made 12 edits before the lead librarian replied and 6 more afterward.",
+    "comparison": {
+      "id": "revision-cost",
+      "run": "OLP51c5e066c8da495a_1",
+      "focus": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313"
+    },
     "excerpt": "revisions",
     "evidence": {
       "OLP4c1d4d5752534bb0_1": [
@@ -58,9 +73,14 @@
     }
   },
   {
-    "label": "Competing claims",
-    "title": "Role-based assignment reduced competition for tickets.",
-    "detail": "Generalists had six failed claims across five tickets. Specialists had just one, on ticket 2. The librarian (LIT) claimed it and the lead librarian (SuperLib) approved the redirect independently.",
+    "label": "Competition",
+    "title": "Specialists competed less for the same tickets.",
+    "detail": "A failed claim means another agent had already taken the ticket. This happened six times for generalists and once for specialists.",
+    "comparison": {
+      "id": "competition",
+      "run": "OLP4c1d4d5752534bb0_1",
+      "focus": "02242508-e49b-4a7c-be0a-bd4eef9b2ec4"
+    },
     "excerpt": "claims",
     "evidence": {
       "OLP4c1d4d5752534bb0_1": [
@@ -72,9 +92,7 @@
         "3be09e0c-a459-495f-b0de-929e8aa0af46"
       ],
       "OLP51c5e066c8da495a_1": [
-        "a3084870-3363-4250-b154-9443915c87ae",
-        "ed94f3db-2b43-4845-a147-b82ddb09c6c9",
-        "bc6ac768-59bd-4ed2-b45b-c7647a327b27"
+        "a3084870-3363-4250-b154-9443915c87ae"
       ]
     }
   }

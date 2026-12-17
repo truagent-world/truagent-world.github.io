@@ -3,7 +3,7 @@
   const trace = document.querySelector('#case-trace[data-example], #case-trace[data-study]');
   if (!trace) return;
   const study = trace.dataset.study;
-  const windowSeconds = {'team-size':240, 'division-of-labor':180, consistency:45, 'service-recovery':45, handoff:120, 'catalog-retries':60, uncertainty:60}[study];
+  const windowSeconds = {'team-size':240, 'division-of-labor':240, consistency:45, 'service-recovery':45, handoff:120, 'catalog-retries':60, uncertainty:60}[study];
   const timeline = document.querySelector('#timeline');
   const info = document.querySelector('#event-info');
   const make = (tag, cls, text) => {
@@ -31,6 +31,8 @@
   // Use the existing example viewer for excerpts from recorded runs. The
   // index maps each report to the same run IDs as the experiment's runs.csv.
   let picker, takeaways, selectedTakeaway;
+  let caseComparison, refreshExplorer;
+  const comparedRuns = new Map();
   const runLabels = new Map();
   function syncTrial() {
     if (!['consistency','handoff','catalog-retries','uncertainty'].includes(study)) return;
@@ -74,7 +76,7 @@
       frame.before(label);
     }
     // Keep the question fixed when comparing teams. A run can have several excerpts.
-    if (!selectedTakeaway?.evidence[picker.value]) {
+    if (!caseComparison && !selectedTakeaway?.evidence[picker.value]) {
       selectedTakeaway = takeaways?.find(t => t.evidence[picker.value]);
     }
     return 'openlibrary/' + encodeURIComponent(picker.value);
@@ -90,7 +92,7 @@
     const folders = [...new Set(takeaways?.map(t => t.excerpt).filter(Boolean))];
     if (!folders.length) return read(file);
     const [main,...parts] = await Promise.all([read(file),...folders.map(folder =>
-      read('openlibrary/' + encodeURIComponent(folder) + '/' + encodeURIComponent(picker.value)))]);
+      read('openlibrary/' + encodeURIComponent(folder) + '/' + file.split('/').at(-1)))]);
     const events = new Map();
     const notes = {};
     for (const part of [main,...parts]) {
@@ -100,8 +102,29 @@
     }
     // The replay stops at closure. Its trace may include later reviewers.
     const extension = parts.find(part => part.presentation.links)?.presentation;
+    const afterDraft = parts.find(part => part.presentation.after_draft)?.presentation.after_draft;
     return {...main,events:[...events.values()].sort((a,b)=>TraceModel.time(a)-TraceModel.time(b)),
-      presentation:{...main.presentation,...extension,notes}};
+      presentation:{...main.presentation,...extension,after_draft:afterDraft,notes}};
+  }
+
+  async function prepareComparison(signal) {
+    const runs = await Promise.all([...runLabels.keys()].map(id=>
+      readExample('openlibrary/'+encodeURIComponent(id),signal)));
+    if (signal.aborted) return;
+    for (const run of runs) comparedRuns.set(run.run_id,run);
+    caseComparison = TraceComparison.mount({
+      trace,frame,picker,takeaways,runs,make,button,
+      onChange(card,run) {
+        selectedTakeaway = card;
+        picker.value = run;
+        load();
+      },
+      onOpen() { refreshExplorer?.(); }
+    });
+    selectedTakeaway = caseComparison.active;
+    if (!runLabels.has(new URLSearchParams(location.search).get('trace'))) {
+      picker.value = selectedTakeaway.comparison.run;
+    }
   }
 
   async function load() {
@@ -111,7 +134,11 @@
     frame.setAttribute('aria-label', document.getElementById('scenario-name').textContent + ' timeline');
     try {
       const file = study ? await selectRun(request.signal) : trace.dataset.example;
-      const example = await readExample(file,request.signal);
+      if (study==='division-of-labor' && !caseComparison) {
+        await prepareComparison(request.signal);
+        if (request.signal.aborted) return;
+      }
+      const example = comparedRuns.get(picker?.value) || await readExample(file,request.signal);
       // Recorded studies carry only verified endpoint IDs, never private context.
       const graph = study ? null : await MessageLinks.extractMessageLinks(example.events);
       if (request.signal.aborted) return;
@@ -140,7 +167,8 @@
     }
     const stamp = time => Number(((time - origin) / 1000).toFixed(fine.has(time) ? 3 : 2)) + 's';
     const position = time => 100 * (time - origin) / (end - origin) + '%';
-    const role = id => TraceModel.agentLabel(scenario_id, id)?.replace(/^Generalist_/, 'Generalist ') || presentation.external;
+    const role = id => caseComparison && id ? TraceComparison.agent(id)
+      : TraceModel.agentLabel(scenario_id, id)?.replace(/^Generalist_/, 'Generalist ') || presentation.external;
     const calls = items.filter(i => i.track === 'execution' && !i.terminal).sort((a,b) => a.start-b.start);
     // Curated excerpts can cite turn boundaries and token counts that the full
     // viewer normally folds into an execution bar or a model step.
@@ -470,7 +498,7 @@
       return {
         paint,
         get manual() { return manual; },
-        focus(item,ids) {
+        focus(item,ids,anchor) {
           highlighted = ids;
           records.forEach((record,index) => {
             dots[index].classList.toggle('linked',ids.includes(record.e.event_id));
@@ -478,7 +506,7 @@
           });
           const targets = item ? [item] : ids.map(id=>byId.get(id)).filter(Boolean);
           if (!targets.length) return setWindow(origin,span,false);
-          const first = Math.min(...targets.map(t=>t.start));
+          const first = anchor?.start ?? Math.min(...targets.map(t=>t.start));
           if (fixedWidth) {
             // Give the first linked event a little lead-in, even for long handoffs.
             const center = item ? first : first+fixedWidth*.4;
@@ -517,7 +545,7 @@
       row.append(make('span','stamp',stamp(i.start)),make('span','',text));
       const ticket = presentation.notes[i.e.event_id]?.ticket;
       if (ticket) row.children[1].prepend(make('span','event-ticket','Ticket '+ticket));
-      if (i.error) row.append(make('span','denied',study === 'team-size' ? role(i.e.agent_id) : 'Rejected'));
+      if (i.error) row.append(make('span','denied',study === 'team-size' || caseComparison ? role(i.e.agent_id) : 'Rejected'));
       else row.append(make('span','actor',role(i.e.agent_id)));
       return row;
     }
@@ -586,7 +614,7 @@
         : study === 'consistency'
         ? 'Time starts when the ticket arrives. Select a takeaway, then compare the five trials in that group.'
         : study === 'division-of-labor'
-        ? 'All six tickets share one clock from the start of the run. Select a takeaway to focus on its events.'
+        ? 'Time starts with the run. Drag to pan or select an event to inspect it.'
         : presentation.timeNote || 'Select a takeaway to see its trace, then select an event to inspect it. Time starts when the ticket arrived.';
       let ids = current?.evidence[run] || [];
       let expanded = !!current;
@@ -606,7 +634,7 @@
         await load();
         if (picker.value === id) info.querySelector(focus)?.focus({preventScroll:true});
       }
-      const choices = takeaways.map((takeaway,index) => {
+      const choices = (caseComparison ? [] : takeaways).map((takeaway,index) => {
         const runs = Object.keys(takeaway.evidence);
         const row = button('takeaway-row',null,() => {
           const peer = grouped && runs.find(id=>groupOf(id)===groupOf(run));
@@ -626,8 +654,9 @@
         return {row,detail,takeaway};
       });
       const comparison = make('div','takeaway-comparison');
-      right.append(comparison);
+      if (!caseComparison) right.append(comparison);
       function updateComparison() {
+        if (caseComparison) return caseComparison.focusTopic(current);
         comparison.replaceChildren();
         if (!current) {
           comparison.append(make('p','trace-baseline',presentation.summary[0]));
@@ -679,14 +708,21 @@
         list.append(row);
         return row;
       });
-      info.replaceChildren(left,right);
+      if (caseComparison) info.replaceChildren(right);
+      else info.replaceChildren(left,right);
       resetSelection = () => {
         expanded = false;
+        if (caseComparison) {
+          current = selectedTakeaway = null;
+          ids = [];
+          caseComparison.focusTopic(null);
+        }
         choose(null);
       };
       timeline.onclick = event => {
         if (!event.target.closest('button,.trace-navigator')) resetSelection();
       };
+      if (caseComparison) refreshExplorer = () => choose(selected);
       return item => {
         const id = item?.e.event_id;
         choices.forEach(({row,detail,takeaway}) => {
@@ -718,7 +754,9 @@
         } else {
           list.append(inspector);
         }
-        const target = item || (expanded && records.find(record => ids.includes(record.e.event_id)));
+        const focus = current?.comparison;
+        const anchor = !item && expanded && focus?.run===run && byId.get(focus.focus);
+        const target = item || anchor || (expanded && records.find(record => ids.includes(record.e.event_id)));
         const row = rows[records.indexOf(target)] || (item && inspector);
         list.style.height = '';
         list.style.paddingBottom = '';
@@ -733,7 +771,7 @@
           }
         }
         list.scrollTop = row ? Math.max(0,row.offsetTop-(item ? list.clientHeight*.25 : 0)) : 0;
-        viewport.focus(item,expanded ? ids : []);
+        viewport.focus(item,expanded ? ids : [],anchor || null);
       };
     }
     function choose(i, restoreFocus=false) {

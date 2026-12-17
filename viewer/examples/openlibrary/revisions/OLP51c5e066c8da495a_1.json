@@ -144,7 +144,8 @@
       "input": 3770111,
       "tokens": 3790826,
       "outputs": 37,
-      "edits": 18
+      "edits": 18,
+      "edits_before_feedback": 12
     }
   }
 }
