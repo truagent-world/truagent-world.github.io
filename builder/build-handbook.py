@@ -48,10 +48,9 @@ MODULES = [
         "id": "concepts",
         "title": "Concepts",
         "pages": [
-            ("concepts/design-philosophy", "01 Design Philosophy", "concepts/01-design-philosophy.md"),
-            ("concepts/overall-architecture", "02 Overall Architecture", "concepts/02-overall-architecture.md"),
-            ("concepts/kernel-design", "03 Kernel Design", "concepts/03-kernel-design.md"),
-            ("concepts/scenario-protocol", "04 Scenario Protocol", "concepts/04-scenario-protocol.md"),
+            ("concepts/design-and-architecture", "01 Design & Architecture", "concepts/01-design-and-architecture.md"),
+            ("concepts/kernel-design", "02 Kernel Design", "concepts/02-kernel-design.md"),
+            ("concepts/scenario-protocol", "03 Scenario Protocol", "concepts/03-scenario-protocol.md"),
         ],
     },
     {
@@ -82,7 +81,7 @@ DEFAULT_PAGE = "guide/overview"
 # Index-only markdown files that redirect to a rendered page when linked.
 FILE_ALIASES = {
     "README.md": "guide/overview",
-    "concepts/README.md": "concepts/design-philosophy",
+    "concepts/README.md": "concepts/design-and-architecture",
 }
 
 # Preserve anchors from the former single-page user-guide.html and module shortcuts.
@@ -98,7 +97,9 @@ LEGACY_ANCHORS = {
     "troubleshooting": "guide/troubleshooting",
     "custom-handler": "guide/troubleshooting:5-custom_handler_disabled-in-web-mode",
     "guide": "guide/overview",
-    "concepts": "concepts/design-philosophy",
+    "concepts": "concepts/design-and-architecture",
+    "concepts/design-philosophy": "concepts/design-and-architecture",
+    "concepts/overall-architecture": "concepts/design-and-architecture:overall-architecture",
     "reference": "reference/overview",
 }
 

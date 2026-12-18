@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="504" viewBox="0 0 1120 504" role="img" aria-label="Environment as a Service: TruAgent Design Model and Three Guiding Principles">
+  <rect x="0.5" y="0.5" width="1119.0" height="503.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Environment as a Service</text>
+  <text x="1092" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="end">Decoupled Experiment Layers · Three Guiding Principles</text>
+  <text x="28" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155">TruAgent gives each trial its own copy of a working environment.</text>
+  <line x1="28" y1="76" x2="1092" y2="76" stroke="#e2e8f0" stroke-width="1.0"/>
+
+  <!-- Upper container: Three Decoupled Choices -->
+  <rect x="28" y="92" width="1064" height="178" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.15"/>
+  <text x="46" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Three Decoupled Choices per Trial</text>
+  <text x="1074" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="end">Hold two constant and vary one to run clean A/B comparisons</text>
+
+  <!-- Card 1: Environment in the World -->
+  <rect x="46" y="132" width="328" height="120" rx="8" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2"/>
+  <rect x="46" y="132" width="4.5" height="120" rx="2" fill="#0369a1"/>
+  <text x="64" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#0369a1">Environment in the World</text>
+  <line x1="64" y1="173" x2="358" y2="173" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="64" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">Shared records, services, permissions</text>
+  <text x="64" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">and events</text>
+  <text x="64" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Files, SQLite DB, workspaces, mounts, L2 handler</text>
+
+  <!-- Card 2: Agent -->
+  <rect x="396" y="132" width="328" height="120" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="396" y="132" width="4.5" height="120" rx="2" fill="#2563eb"/>
+  <text x="414" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#1d4ed8">Agent</text>
+  <line x1="414" y1="173" x2="708" y2="173" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="414" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">Model, tools and instructions</text>
+  <text x="414" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">for each agent</text>
+  <text x="414" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Isolated OS sandbox, roles, groups, pluggable runtime</text>
+
+  <!-- Card 3: Task -->
+  <rect x="746" y="132" width="328" height="120" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="746" y="132" width="4.5" height="120" rx="2" fill="#0f766e"/>
+  <text x="764" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#0f766e">Task</text>
+  <line x1="764" y1="173" x2="1058" y2="173" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="764" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">Goal, workflow and checks</text>
+  <text x="764" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#0f172a">on the final state</text>
+  <text x="764" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">State machine, transition guards, acceptance checks</text>
+
+  <!-- Lower container: Three Guiding Principles -->
+  <rect x="28" y="286" width="1064" height="142" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.15"/>
+  <text x="46" y="311" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Three Guiding Principles</text>
+
+  <!-- Principle 1: Realism -->
+  <rect x="46" y="324" width="328" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.1"/>
+  <circle cx="72" cy="350" r="11" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>
+  <ellipse cx="72" cy="350" rx="5" ry="11" fill="none" stroke="#0369a1" stroke-width="1.1"/>
+  <line x1="61" y1="350" x2="83" y2="350" stroke="#0369a1" stroke-width="1.1"/>
+  <text x="92" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0369a1">Realism</text>
+  <text x="64" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Shared mutable records and real</text>
+  <text x="64" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">consequences beyond toy tasks.</text>
+
+  <!-- Principle 2: Observability -->
+  <rect x="396" y="324" width="328" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.1"/>
+  <rect x="412" y="339" width="22" height="22" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
+  <circle cx="419" cy="347" r="2.2" fill="#0f766e"/>
+  <circle cx="427" cy="345" r="2.2" fill="#0369a1"/>
+  <circle cx="424" cy="354" r="2.2" fill="#6366f1"/>
+  <text x="443" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0f766e">Observability</text>
+  <text x="414" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Full traces of every task</text>
+  <text x="414" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">— beyond pass or fail.</text>
+
+  <!-- Principle 3: Scalability -->
+  <rect x="746" y="324" width="328" height="88" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.1"/>
+  <circle cx="772" cy="350" r="10.5" fill="#e2e8f0" stroke="#1e3a5f" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+  <circle cx="772" cy="350" r="3.8" fill="#1e3a5f"/>
+  <text x="792" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1e3a5f">Scalability</text>
+  <text x="764" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Run many cases and repeated trials</text>
+  <text x="764" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">in parallel on lightweight copies.</text>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="28" y="444" width="1064" height="40" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.1"/>
+  <text x="560" y="469" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1e3a5f" text-anchor="middle">Reset the environment, <tspan fill="#0f766e">change one condition</tspan>, and compare the outcomes.</text>
+</svg>

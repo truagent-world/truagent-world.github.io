@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="532" viewBox="0 0 1120 532" role="img" aria-label="WorldGateway and Two-Tier World Extensions">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="544" viewBox="0 0 1120 544" role="img" aria-label="Zoom-In: WorldGateway and Two-Tier World Extensions">
   <defs>
-    <marker id="ar-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
-    </marker>
     <marker id="ar-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
     </marker>
@@ -12,102 +9,149 @@
     <marker id="ar-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
     </marker>
+    <marker id="ar-mint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#99f6e4"/>
+    </marker>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1119.0" height="531.0" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.0"/>
+  <rect x="0.5" y="0.5" width="1119" height="543" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="28.0" y="38.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">WorldGateway &amp; Two-Tier World Extensions</text>
-  <text x="1092.0" y="36.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="end">Four World Resources · L1 / L2 Extensions · Unidirectional Dependency</text>
-  <text x="28.0" y="62.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">WorldGateway enforces RBAC, exposes authorized tools, and audits every call. Scenarios extend worlds via L1 declarative rules and optional L2 handlers.</text>
-  <line x1="28.0" y1="76.0" x2="1092.0" y2="76.0" stroke="#e2e8f0" stroke-width="1.0"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Zoom-In: WorldGateway &amp; World Extensions</text>
+  <text x="1092" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="end">Entrypoints · 4-Step Pipeline · L1 Resources &amp; L2 Handler</text>
+  <text x="28" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155">Every World read, write, and guard check flows through the same four-step pipeline before touching L1 resources or an optional L2 handler.</text>
+  <line x1="28" y1="76" x2="1092" y2="76" stroke="#e2e8f0" stroke-width="1"/>
 
-  <!-- Left: Unified Gate -->
-  <rect x="28.0" y="92.0" width="380.0" height="420.0" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.15"/>
-  <circle cx="53.0" cy="115.0" r="10.5" fill="#0f172a"/>
-  <text x="53.0" y="119.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
-  <text x="70.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">WorldGateway &amp; Control Plane</text>
+  <!-- Left: Callers & 4-Step WorldGateway Pipeline -->
+  <rect x="28" y="92" width="388" height="432" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.15"/>
+  <circle cx="53" cy="115" r="10.5" fill="#0f172a"/>
+  <text x="53" y="119.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="70" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Callers &amp; Gateway Pipeline</text>
 
-  <rect x="42.0" y="138.0" width="170.0" height="96.0" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.15"/>
-  <rect x="42.0" y="138.0" width="4.0" height="96.0" rx="2" fill="#2563eb"/>
-  <text x="58.0" y="163.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0f172a" text-anchor="start">Agent Calls</text>
-  <line x1="58.0" y1="174.0" x2="200.0" y2="174.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="58.0" y="196.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#334155" text-anchor="start">Authorized tools only</text>
-  <text x="58.0" y="216.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Scoped by actor grants</text>
+  <!-- Caller: Agent Calls -->
+  <rect x="42" y="136" width="174" height="84" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.15"/>
+  <rect x="42" y="136" width="4" height="84" rx="2" fill="#2563eb"/>
+  <text x="56" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Agent Calls</text>
+  <rect x="142" y="145.5" width="66" height="17" rx="4" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="175" y="157.2" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="600" fill="#2563eb" text-anchor="middle">call · help</text>
+  <line x1="56" y1="169" x2="206" y2="169" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="400" fill="#334155">Authorized tools only</text>
+  <text x="56" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b">Scoped by actor grants</text>
 
-  <rect x="224.0" y="138.0" width="170.0" height="96.0" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.15"/>
-  <rect x="224.0" y="138.0" width="4.0" height="96.0" rx="2" fill="#b45309"/>
-  <text x="240.0" y="163.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0f172a" text-anchor="start">Control Plane</text>
-  <line x1="240.0" y1="174.0" x2="382.0" y2="174.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="240.0" y="196.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#334155" text-anchor="start">Task transition guards</text>
-  <text x="240.0" y="216.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Event triggers &amp; calls</text>
+  <!-- Caller: Control Plane -->
+  <rect x="228" y="136" width="174" height="84" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.15"/>
+  <rect x="228" y="136" width="4" height="84" rx="2" fill="#b45309"/>
+  <text x="242" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Control Plane</text>
+  <rect x="342" y="145.5" width="52" height="17" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="0.9"/>
+  <text x="368" y="157.2" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="600" fill="#b45309" text-anchor="middle">check()</text>
+  <line x1="242" y1="169" x2="392" y2="169" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="242" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="400" fill="#334155">Silent boolean guards</text>
+  <text x="242" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b">Event triggers &amp; calls</text>
 
-  <line x1="127.0" y1="236.0" x2="127.0" y2="270.0" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)"/>
-  <line x1="309.0" y1="236.0" x2="309.0" y2="270.0" stroke="#b45309" stroke-width="1.8" marker-end="url(#ar-amber)"/>
+  <line x1="129" y1="222" x2="129" y2="250" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ar-blue)"/>
+  <line x1="315" y1="222" x2="315" y2="250" stroke="#b45309" stroke-width="1.8" marker-end="url(#ar-amber)"/>
 
-  <rect x="42.0" y="274.0" width="352.0" height="222.0" rx="8" fill="#0f766e" stroke="#0f766e" stroke-width="1.2"/>
-  <text x="58.0" y="305.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="start">WorldGateway</text>
-  <rect x="304.0" y="287.0" width="76.0" height="20.0" rx="5" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.0"/>
-  <text x="342.0" y="301.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f766e" text-anchor="middle">Gateway</text>
-  <line x1="58.0" y1="320.0" x2="378.0" y2="320.0" stroke="#14b8a6" stroke-width="1.0"/>
-  <text x="58.0" y="352.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#f0fdfa" text-anchor="start">• Enforces per-actor &amp; group RBAC</text>
-  <text x="58.0" y="384.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#f0fdfa" text-anchor="start">• Supports none, optimistic locks &amp; invariants</text>
-  <text x="58.0" y="416.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#f0fdfa" text-anchor="start">• Records every tool call &amp; state mutation</text>
-  <text x="58.0" y="448.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#f0fdfa" text-anchor="start">• Decoupled from channels, tasks &amp; scheduling</text>
+  <!-- Dark Teal WorldGateway Container -->
+  <rect x="42" y="254" width="360" height="256" rx="8" fill="#0f766e" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="58" y="281" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">WorldGateway</text>
+  <rect x="288" y="264.5" width="100" height="20" rx="5" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1"/>
+  <text x="338" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="600" fill="#0f766e" text-anchor="middle">Single Boundary</text>
+  <line x1="56" y1="293" x2="388" y2="293" stroke="#14b8a6" stroke-width="1"/>
 
-  <line x1="410.0" y1="385.0" x2="438.0" y2="385.0" stroke="#0f766e" stroke-width="2.0" marker-end="url(#ar-teal)"/>
+  <!-- Step 1 -->
+  <rect x="56" y="303" width="332" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <circle cx="74" cy="321" r="8.5" fill="#0f766e"/>
+  <text x="74" y="324.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="90" y="317.8" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Resolve &amp; scope</text>
+  <text x="90" y="332.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="400" fill="#334155">Match provider; enforce actor &amp; group RBAC</text>
+
+  <line x1="222" y1="339" x2="222" y2="347.5" stroke="#99f6e4" stroke-width="1.5" marker-end="url(#ar-mint)"/>
+
+  <!-- Step 2 -->
+  <rect x="56" y="349" width="332" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <circle cx="74" cy="367" r="8.5" fill="#0f766e"/>
+  <text x="74" y="370.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="90" y="363.8" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Concurrency &amp; locks</text>
+  <text x="90" y="378.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="400" fill="#334155">Serialize provider; none or optimistic lock</text>
+
+  <line x1="222" y1="385" x2="222" y2="393.5" stroke="#99f6e4" stroke-width="1.5" marker-end="url(#ar-mint)"/>
+
+  <!-- Step 3 -->
+  <rect x="56" y="395" width="332" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <circle cx="74" cy="413" r="8.5" fill="#0f766e"/>
+  <text x="74" y="416.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="90" y="409.8" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Guards &amp; invariants</text>
+  <text x="90" y="424.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="400" fill="#334155">Run op; verify @guard &amp; @invariant pre-commit</text>
+
+  <line x1="222" y1="431" x2="222" y2="439.5" stroke="#99f6e4" stroke-width="1.5" marker-end="url(#ar-mint)"/>
+
+  <!-- Step 4 -->
+  <rect x="56" y="441" width="332" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <circle cx="74" cy="459" r="8.5" fill="#0f766e"/>
+  <text x="74" y="462.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="90" y="455.8" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Audit &amp; conflict log</text>
+  <text x="90" y="470.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="400" fill="#334155">Record read, write, CONFLICT &amp; target_keys</text>
+
+  <text x="222" y="497" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="500" fill="#ccfbf1" text-anchor="middle">Returns (result, audit) · decoupled from channels &amp; tasks</text>
+
+  <!-- Connector to L1/L2 -->
+  <line x1="418" y1="382" x2="440" y2="382" stroke="#0f766e" stroke-width="2" marker-end="url(#ar-teal)"/>
 
   <!-- Right: L1 Four Resources + L2 WorldHandler -->
-  <rect x="442.0" y="92.0" width="650.0" height="420.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <circle cx="467.0" cy="115.0" r="10.5" fill="#0f172a"/>
-  <text x="467.0" y="119.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-  <text x="484.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">L1 Declarative Rules &amp; L2 Domain Handler</text>
-  <text x="1076.0" y="119.5" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#64748b" text-anchor="end">4 world resources + optional logic</text>
+  <rect x="444" y="92" width="648" height="432" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="469" cy="115" r="10.5" fill="#0f172a"/>
+  <text x="469" y="119.2" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="486" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">L1 Declarative Rules &amp; L2 Domain Handler</text>
+  <text x="1076" y="119.5" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#64748b" text-anchor="end">4 world resources + optional logic</text>
 
   <!-- L1 Card 1: files -->
-  <rect x="456.0" y="138.0" width="304.0" height="114.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
-  <rect x="698.0" y="148.0" width="50.0" height="20.0" rx="5" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.0"/>
-  <text x="723.0" y="162.0" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#0f766e" text-anchor="middle">file.*</text>
-  <text x="470.0" y="163.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">world.files</text>
-  <line x1="470.0" y1="174.0" x2="748.0" y2="174.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="470.0" y="197.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" fill="#334155" text-anchor="start">Public guidelines, private notes &amp; collections</text>
-  <text x="470.0" y="219.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Unified text/binary namespace · deliveries</text>
+  <rect x="458" y="138" width="302" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="458" y="138" width="3.5" height="118" rx="1.5" fill="#0f766e"/>
+  <rect x="698" y="148" width="50" height="20" rx="5" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="723" y="162" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e" text-anchor="middle">file.*</text>
+  <text x="472" y="163.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a">world.files</text>
+  <line x1="472" y1="175" x2="748" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="472" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#334155">Public guidelines, private notes &amp; collections</text>
+  <text x="472" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Unified text/binary namespace · deliveries</text>
 
   <!-- L1 Card 2: database -->
-  <rect x="774.0" y="138.0" width="304.0" height="114.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
-  <rect x="1020.0" y="148.0" width="46.0" height="20.0" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.0"/>
-  <text x="1043.0" y="162.0" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#2563eb" text-anchor="middle">db.*</text>
-  <text x="788.0" y="163.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">world.database</text>
-  <line x1="788.0" y1="174.0" x2="1066.0" y2="174.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="788.0" y="197.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" fill="#334155" text-anchor="start">Table, row &amp; column RBAC + constraints</text>
-  <text x="788.0" y="219.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">none (overwrite) or optimistic lock checks</text>
+  <rect x="774" y="138" width="304" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="774" y="138" width="3.5" height="118" rx="1.5" fill="#2563eb"/>
+  <rect x="1020" y="148" width="46" height="20" rx="5" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1043" y="162" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">db.*</text>
+  <text x="788" y="163.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a">world.database</text>
+  <line x1="788" y1="175" x2="1066" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="788" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#334155">Table, row &amp; column RBAC + constraints</text>
+  <text x="788" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">none (overwrite) or optimistic lock checks</text>
 
   <!-- L1 Card 3: workspaces -->
-  <rect x="456.0" y="264.0" width="304.0" height="116.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
-  <rect x="702.0" y="274.0" width="46.0" height="20.0" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1.0"/>
-  <text x="725.0" y="288.0" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.0" font-weight="600" fill="#b45309" text-anchor="middle">ws.*</text>
-  <text x="470.0" y="289.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">world.workspaces</text>
-  <line x1="470.0" y1="300.0" x2="748.0" y2="300.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="470.0" y="322.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#334155" text-anchor="start">readonly · shared · isolated · git</text>
-  <text x="470.0" y="344.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Read-only / audited / copy / Git merge</text>
-  <text x="470.0" y="365.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b" text-anchor="start">Deliver artifacts through world.files</text>
+  <rect x="458" y="268" width="302" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="458" y="268" width="3.5" height="120" rx="1.5" fill="#b45309"/>
+  <rect x="702" y="278" width="46" height="20" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="725" y="292" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">ws.*</text>
+  <text x="472" y="293.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a">world.workspaces</text>
+  <line x1="472" y1="305" x2="748" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="472" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#334155">readonly · shared · isolated · git</text>
+  <text x="472" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Read-only / audited / copy / Git merge</text>
+  <text x="472" y="371" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#64748b">Deliver artifacts through world.files</text>
 
   <!-- L1 Card 4: mounts -->
-  <rect x="774.0" y="264.0" width="304.0" height="116.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
-  <rect x="992.0" y="274.0" width="74.0" height="20.0" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.0"/>
-  <text x="1029.0" y="288.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#475569" text-anchor="middle">Read-only</text>
-  <text x="788.0" y="289.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">world.mounts</text>
-  <line x1="788.0" y1="300.0" x2="1066.0" y2="300.0" stroke="#e2e8f0" stroke-width="1.0"/>
-  <text x="788.0" y="324.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.0" font-weight="400" fill="#334155" text-anchor="start">Read-only Web docs &amp; MCP servers</text>
-  <text x="788.0" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">Domain &amp; tool allowlists; no open egress</text>
+  <rect x="774" y="268" width="304" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.15"/>
+  <rect x="774" y="268" width="3.5" height="120" rx="1.5" fill="#475569"/>
+  <rect x="992" y="278" width="74" height="20" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1029" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#475569" text-anchor="middle">Read-only</text>
+  <text x="788" y="293.5" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="700" fill="#0f172a">world.mounts</text>
+  <line x1="788" y1="305" x2="1066" y2="305" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="788" y="329" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#334155">Read-only Web docs &amp; MCP servers</text>
+  <text x="788" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Domain &amp; tool allowlists; no open egress</text>
 
   <!-- L2 Card: WorldHandler -->
-  <rect x="456.0" y="392.0" width="622.0" height="104.0" rx="8" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.15"/>
-  <rect x="456.0" y="392.0" width="4.0" height="104.0" rx="2" fill="#7c3aed"/>
-  <rect x="954.0" y="402.0" width="112.0" height="20.0" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.0"/>
-  <text x="1010.0" y="416.0" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#7c3aed" text-anchor="middle">world/handler.py</text>
-  <text x="472.0" y="417.5" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">L2 · WorldHandler (Optional Domain Handler)</text>
-  <line x1="472.0" y1="428.0" x2="1066.0" y2="428.0" stroke="#e9d5ff" stroke-width="1.0"/>
-  <text x="472.0" y="451.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#334155" text-anchor="start">Atomic transactions &amp; invariants via @action, @query, @guard, and @invariant</text>
-  <text x="472.0" y="473.0" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#64748b" text-anchor="start">Accesses self.tx, self.files, and read-only self.workspaces</text>
+  <rect x="458" y="400" width="620" height="110" rx="8" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.15"/>
+  <rect x="458" y="400" width="4" height="110" rx="2" fill="#7c3aed"/>
+  <rect x="954" y="411" width="112" height="20" rx="5" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="1010" y="425" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.6" font-weight="600" fill="#7c3aed" text-anchor="middle">world/handler.py</text>
+  <text x="474" y="426.5" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">L2 · WorldHandler (Optional Domain Handler)</text>
+  <line x1="474" y1="438" x2="1066" y2="438" stroke="#e9d5ff" stroke-width="1"/>
+  <text x="474" y="462" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="400" fill="#334155">Atomic transactions &amp; invariants via @action, @query, @guard, and @invariant</text>
+  <text x="474" y="485" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="400" fill="#64748b">Accesses self.tx, self.files, and read-only self.workspaces</text>
 </svg>

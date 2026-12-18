@@ -31,7 +31,7 @@ The hero introduces TruLab as the environment layer. Top navigation links **Expl
 
 Clicking **Scenario diagram** on an example page opens a zoomable modal preview (`Esc` or backdrop closes). Loadable packages live in Quick Start's catalog.
 
-Platform internals are documented in [02 Overall Architecture](https://github.com/truagent-world/Handbook/blob/main/concepts/02-overall-architecture.md) and [03 Kernel Design](https://github.com/truagent-world/Handbook/blob/main/concepts/03-kernel-design.md).
+Platform internals are documented in [01 Design & Architecture](https://github.com/truagent-world/Handbook/blob/main/concepts/01-design-and-architecture.md#overall-architecture) and [02 Kernel Design](https://github.com/truagent-world/Handbook/blob/main/concepts/02-kernel-design.md).
 
 [case.html](../case.html) reads entries keyed by URL `id` from [cases.js](cases.js) and displays the story, test design, and acceptance checks. Unpublished outcomes show *Results pending*; when published, `results` records conclusions, sample counts, and methodology backed by actual runs.
 
