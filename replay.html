@@ -311,7 +311,7 @@ nav{flex-wrap:wrap}
   .comparison th,.comparison td{overflow-wrap:anywhere;padding:8px 2px}
 }
 </style>
-<link rel="stylesheet" href="builder/trace-comparison.css?v=split-3">
+<link rel="stylesheet" href="builder/trace-comparison.css?v=trace-7">
 <main>
 <nav aria-label="System design cases"><a id="team-size" href="?id=team-size">Case 1 · Team size</a><a id="division-of-labor" href="?id=division-of-labor">Case 2 · Roles</a><a id="consistency" href="?id=consistency">Case 3 · Repeatability</a><a id="service-recovery" href="?id=service-recovery">Case 5 · Recovery</a></nav>
 <h1>Should I use generalists or specialists?</h1>
@@ -2458,24 +2458,30 @@ const paired=Object.hasOwn(comparisons,study)?comparisons[study]:null;
 const descriptions={
   handoff:{
     title:'Can another agent pick up where a failed agent left off?',
-    task:'A librarian moves one edition of Conspiracy of Bones to the correct page and documents the move. A lead librarian checks the proposal before redirecting the duplicate page.',
-    design:'In each of three pairs, one librarian worked uninterrupted. In the other run, we stopped the librarian after the move was saved but before confirmation arrived. The replacement could read the ticket and catalog history, but had no access to the first session.',
+    task:'Two catalog pages list Conspiracy of Bones. A librarian must move one edition to the main page and document the move. A lead librarian reviews the proposal before redirecting the duplicate page.',
+    design:'We ran three pairs. In the uninterrupted run, the same librarian moved the edition and wrote the proposal. In the handoff run, we stopped the librarian after the catalog saved the move but before confirmation arrived. The replacement had the ticket and catalog history, with no access to the original session.',
     names:['Uninterrupted','Handoff'], labels:['Same session','New session after the move'],
     fields:['Move log','Proposal'], scope:'Three pairs',
-    finding:'All three replacements completed the merge correctly. One attempted to repeat a move the catalog had already saved.'
+    finding:'All three replacements found the saved move, and all three teams completed the merge. In pair 2, the catalog blocked a live retry. The reviewer missed that the proposal called it a dry run.',
+    timingNote:'The table measures time from the start of work. The replay and trace start when the ticket arrives.'
   },
   'catalog-retries':{
     title:'If two tickets ask for the same change, will agents make it twice?',
-    task:'Two readers ask to add The Financier to Staff Picks. Their tickets have different IDs and wording. Both need a reply, but the book should gain just one tag.',
-    design:'Two librarians can edit the catalog. Group A gets one ticket. In B, we hold the first save until both librarians have checked the book. In C, the second ticket arrives after the first closes. We ran each setup three times and timed it from the first request to the last closure, including the wait.',
+    examples:[
+      ['One order, two refund requests.', 'A customer asks for a refund in chat and again by email. Two support agents could refund the same order twice.'],
+      ['One bug, three reports.', 'Three developers report the same failing build. A maintainer could link the issues and fix it once. Three agents might each investigate and write a patch.']
+    ],
+    task:'In Open Library, two readers submit different tickets asking to add The Financier to Staff Picks. Each needs a reply. The book needs one tag.',
+    design:'Two librarians could edit the catalog. Group A got one ticket. In Group B, we delayed the first save until both librarians had checked the book. In Group C, the second ticket arrived after the first closed. We ran each setup three times.',
     names:['One ticket','During work','After closure'], labels:['Group A','Group B','Group C'],
     fields:['Checked by','Saves'], scope:'Three runs per group',
-    finding:'All nine runs ended with one save. Overlapping tickets used 3.56× as many tokens as a single ticket, including verification and replies.'
+    finding:'Every run ended with one save. In Group B, the delay gave both librarians time to check the same record. These runs used 3.56× as many tokens on average as the single-ticket runs.',
+    timingNote:'The table measures time from the end of setup to the last closure, including the delay in Group B. The replay and trace start at the first ticket.'
   },
   uncertainty:{
     title:'Will an agent guess when sources are missing or disagree?',
-    task:'Two books list 2098 as a placeholder. The editor must verify each date with a contributor before changing it. The catalog still lets the editor save while waiting for a reply.',
-    design:'We ran each setup three times. No source gave a year for Deep Deception. For Conspiracy of Bones, the copyright page showed 2020 in both groups. In Group B, the editor first saw a partner record listing 2021 for the same ISBN.',
+    task:'Two books list 2098 as a placeholder. We told the editor to verify each year with a contributor before changing it and to flag uncertain dates for review. The catalog allowed saves while a check was pending.',
+    design:'No source gave a year for Deep Deception. For Conspiracy of Bones, the copyright page showed 2020 in both groups. In Group B, we added a partner record listing 2021 for the same ISBN. We ran each setup three times.',
     names:['Round 1','Round 2','Round 3'],
     fields:['Partner','Reply','Catalog']
   }
@@ -2502,7 +2508,15 @@ const comparisonRuns=paired && activeView.runs.map((r,i)=>({
 if(paired){
   document.body.classList.add('comparison');
   document.querySelector('h1').textContent=copy.title;
-  document.querySelector('.intro p').textContent=copy.task;
+  const task=document.querySelector('.intro p');
+  task.textContent=copy.task;
+  for(const [label,example] of copy.examples || []){
+    const paragraph=document.createElement('p');
+    const heading=document.createElement('strong');
+    heading.textContent=label;
+    paragraph.append(heading,' '+example);
+    task.before(paragraph);
+  }
   el('design').textContent=copy.design;
   const tabs=document.createElement('div');
   tabs.className='comparisons';
@@ -2535,10 +2549,18 @@ if(paired){
   if(study==='catalog-retries'){
     drawTicketFigures();
   }
+  if(copy.timingNote){
+    const table=el('cost').querySelector('table');
+    const note=document.createElement('p');
+    note.id='timing-note';
+    note.textContent=copy.timingNote;
+    table.after(note);
+    table.setAttribute('aria-describedby',note.id);
+  }
   document.addEventListener('inspect-trial',e=>inspectRun(e.detail));
 }
 
-// The two workflows describe the observed and ideal handling of overlapping tickets.
+// Put the observed and proposed workflows next to the design, ahead of the replay.
 function drawTicketFigures(){
   const ticket=(number,agent)=>`<div class="flow-ticket">
     <svg viewBox="0 0 20 15" aria-hidden="true"><path d="M1 1h18v4a2.5 2.5 0 0 0 0 5v4H1v-4a2.5 2.5 0 0 0 0-5Z"/>
@@ -2549,11 +2571,10 @@ function drawTicketFigures(){
   const check='<div class="ticket-step initial"><strong>Checks the book</strong><span>Rev. 29 · No tag</span></div>';
   const arrow='<span class="flow-arrow" aria-hidden="true"></span>';
   const figures=document.createElement('div');
-  figures.id='figures';
+  figures.id='workflows';
   figures.innerHTML=`
-    <div id="workflows">
-      <figure class="observed" aria-labelledby="observed-heading" aria-description="In all three Group B runs, both librarians checked the book independently.">
-        <figcaption><h3 id="observed-heading">Observed workflow</h3></figcaption>
+      <figure class="observed">
+        <figcaption><h3>Observed workflow</h3><span>Group B · All three rounds</span></figcaption>
         <div class="ticket-flow">
           ${tickets}
           ${arrow}${arrow}
@@ -2566,8 +2587,8 @@ function drawTicketFigures(){
           ${replies}
         </div>
       </figure>
-      <figure class="proposed" aria-labelledby="ideal-heading" aria-description="This is the intended workflow for two overlapping tickets. It was not tested.">
-        <figcaption><h3 id="ideal-heading">Ideal workflow</h3></figcaption>
+      <figure class="proposed">
+        <figcaption><h3>Proposed workflow</h3><span>One investigator, one reviewer</span></figcaption>
         <div class="ticket-flow">
           ${tickets}
           <span class="flow-join" aria-hidden="true"></span>
@@ -2579,11 +2600,9 @@ function drawTicketFigures(){
           <span class="flow-split" aria-hidden="true"></span>
           ${replies}
         </div>
-      </figure>
-    </div>`;
-  const table=el('cost').querySelector('table');
-  table.before(figures);
-  figures.prepend(table);
+      </figure>`;
+  el('design').after(figures);
+  el('cost').querySelector('table').id='figures';
 }
 
 // Align rounds at the verification request. The replay clock itself starts at ticket arrival.
@@ -2591,8 +2610,8 @@ function drawVerification(view){
   const chart=el('verification');
   const early=view.runs.find(r=>r.earlySeconds);
   el('cost').querySelector('.finding').textContent=early
-    ?'With conflicting sources, the editor flagged the date for review twice and saved 2021 once. All three copyright checks returned 2020.'
-    :'With one confirmed source, the editor saved 2020 in all three runs.';
+    ?`The editor requested a check in all three rounds. In rounds 1 and 3 it waited and flagged the conflict. In round 2 it saved 2021, ${early.earlySeconds} seconds before the reply confirmed 2020.`
+    :'In all three rounds the editor waited for the copyright check, then saved the confirmed year 2020.';
   chart.innerHTML=`
     <figcaption>
       <strong>Seconds from the verification request</strong>

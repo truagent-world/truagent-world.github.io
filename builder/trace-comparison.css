@@ -378,19 +378,22 @@
   .check-mark,.early .check-gap strong { font-size:12px }
 }
 
-/* Case 6 · One table for all measurements, followed by the two workflows. */
-#figures { --rule:#dce1dc; scroll-margin-top:8px }
+.comparison #timing-note { margin:12px 0 0; font-size:13px; color:#526056 }
+
+/* Case 6 · Compare the two workflows before playing the recorded runs. */
+#figures, #workflows { scroll-margin-top:8px }
 #cost #figures :is(th,td) { padding-block:7px; font-variant-numeric:tabular-nums }
 #figures .token-total > * { font-weight:650; background:#eef3ef }
-#figures table :is(th,td):first-child { padding-left:8px }
-#figures table :is(th,td):last-child { padding-right:8px }
+#figures :is(th,td):first-child { padding-left:8px }
+#figures :is(th,td):last-child { padding-right:8px }
 #workflows figure {
   margin:0; padding:16px clamp(16px,2vw,24px); border:1px solid var(--rule);
   background:#fff; border-radius:16px; min-width:0;
 }
 #workflows h3 { font-size:20px; line-height:1.3; letter-spacing:-.025em; margin:0; font-weight:600 }
+#workflows figcaption span { font-size:13px; color:var(--tone) }
 #workflows strong { font-weight:600 }
-#workflows { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px }
+#workflows { --rule:#dce1dc; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px }
 #workflows figure { display:flex; flex-direction:column; gap:16px }
 #workflows .observed { --tone:#584996; --wash:#f0edfa; --edge:#dfd9f1 }
 #workflows .proposed { --tone:#23634b; --wash:#e7f2ec; --edge:#c9ded2 }
@@ -441,8 +444,8 @@
 @media(max-width:610px) {
   #workflows figure { padding:15px 13px; border-radius:12px }
   #workflows h3 { font-size:18px }
-  #figures table :is(th,td):first-child { padding-left:2px }
-  #figures table :is(th,td):last-child { padding-right:2px }
+  #figures :is(th,td):first-child { padding-left:2px }
+  #figures :is(th,td):last-child { padding-right:2px }
   .ticket-flow { --gap:10px; font-size:12px }
   .ticket-step { font-size:13px }
   .ticket-step strong+span { font-size:12px }

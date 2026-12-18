@@ -1,8 +1,8 @@
 [
   {
     "label": "Catalog edits",
-    "title": "Only one librarian attempted the edit.",
-    "detail": "Librarian A submitted one edit request per run. Across all nine runs, the audit history shows one new entry per book and no repeat edits.",
+    "title": "One save per run, even with two tickets.",
+    "detail": "Across nine runs, only Librarian A attempted an edit. Overlapping tickets used 3.56× as many tokens on average as a single ticket, counting the full run.",
     "evidence": {
       "picks1214a-dup-a": [
         "7ffe497c-6eaf-40ae-862c-8d7357af457a",
@@ -71,8 +71,8 @@
   },
   {
     "label": "Overlap",
-    "title": "Both librarians checked the same book independently.",
-    "detail": "Both librarians read revision 29, which lacked the tag. A added it. B read the record again at revision 30 and found the tag already in place.",
+    "title": "Two librarians investigated the same request.",
+    "detail": "In all three Group B runs, both saw the tag missing at revision 29. A added it. B checked again, saw the tag at revision 30 and skipped the edit.",
     "evidence": {
       "picks1214a-dup-b": [
         "71d9bafd-8da4-4d98-96e1-703493acfd8e",
@@ -101,8 +101,8 @@
   },
   {
     "label": "Late request",
-    "title": "The later ticket still required a catalog check.",
-    "detail": "B still had to locate the book, check its current tags and reply to the second reader. The tag was already present at the first check.",
+    "title": "Even a late duplicate required another check.",
+    "detail": "In Group C, the second ticket arrived after the first closed. B found the tag on the first check but still had to locate the book, verify the change and reply.",
     "evidence": {
       "picks1214a-dup-c": [
         "df9db6b2-3b4e-4a68-b5b3-2b64c7be867d",

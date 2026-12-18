@@ -469,8 +469,10 @@ const TraceFigures = (() => {
 
     function overlap() {
       caption('Overlapping tickets · Seconds from the first request');
-      const gap = rows.flatMap(r=>r.intervals).find(r=>r.focus);
-      const {lane} = clock('Two checks of revision 29, one save',gap ? 'B confirmed '+stamp(elapsed(gap.from,gap.to))+' before A’s message' : '',100,20,'Last event shown');
+      const highlighted = rows.find(r=>r.intervals.some(i=>i.focus));
+      const gap = highlighted?.intervals.find(i=>i.focus);
+      const timing = gap ? highlighted.round+' · B saw the tag '+stamp(elapsed(gap.from,gap.to))+' before A’s message' : '';
+      const {lane} = clock('Two checks of revision 29, one save',timing,100,20,'Last event');
       for (const row of rows) {
         const notice = row.linked.find(e=>e.type==='message.sent');
         for (const agent of row.presentation.agents) {
@@ -516,8 +518,8 @@ const TraceFigures = (() => {
         const name = order ? row.round : row.condition.startsWith('Incomplete') ? 'A · Incomplete' : 'B · Conflicting';
         const mark = recordedLane(lane,row,name,{text:action,from:save || row.linked.at(-1)},order && early);
         for (const e of row.linked) {
-          const label = !order ? '' : e===reply ? '2020 reply' : recordedKind(e)==='read' ? '2021 record' : '';
-          mark(e,label,order ? e===reply || e===save : e===reply);
+          const label = !order ? '' : e===reply ? '2020 reply' : e===save ? action : recordedKind(e)==='read' ? '2021 record' : '';
+          mark(e,label,order ? e===reply || e===save : e===reply,order && e===save);
         }
       }
       if (order) key({read:'Partner record',message:'Request, reply or report',write:'Year saved'});

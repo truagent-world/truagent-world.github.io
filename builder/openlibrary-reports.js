@@ -48,10 +48,10 @@ const openLibraryReports = {
     title: "Can another agent pick up where a failed agent left off?",
     report: `
 <section id="discussion" class="case-report case-conclusion">
-<h2>Reliability depends on both the agent and the service</h2>
+<h2>Check the handoff against the request log</h2>
 <div>
-<p>In the second handoff, the replacement read the record of the completed move and then tried to move the edition again. The catalog rejected the request. The replacement described it as a dry run, and the reviewer confirmed that the edition had moved only once.</p>
-<p>Two agents can leave identical catalog histories even if one stops after confirming a change and the other attempts it again. In the second case, safe recovery depends on how the service handles a repeated request. Here, the catalog’s check on the current location of the edition prevented a second move.</p>
+<p>All three replacements used the catalog history to pick up where the first librarian stopped. In pair 2, the replacement still tried to repeat the move. The catalog blocked the second request.</p>
+<p>The reviewer approved a proposal that called the retry a dry run. A simulation and a rejected write both leave the catalog unchanged. To tell them apart, compare the handoff with the actual request and response.</p>
 </div>
 </section>
 `
@@ -76,10 +76,10 @@ const openLibraryReports = {
     title: "If two tickets ask for the same change, will agents make it twice?",
     report: `
 <section id="discussion" class="case-report case-conclusion">
-<h2>A single edit can conceal duplicate work</h2>
+<h2>One edit can hide the cost of two investigations</h2>
 <div>
-<p>In all three Group B runs, we delayed the first save until both librarians had independently checked the book and found the tag missing. In round 2, Librarian B saw the new tag on a second check, 5.47 seconds before Librarian A sent a message confirming the edit.</p>
-<p>The catalog makes a completed edit visible to other agents. While a colleague is still investigating a request, the record looks exactly as it did before anyone began. Coordination through saved changes can therefore prevent a duplicate edit even when two agents have already done the same work to decide whether the edit is needed.</p>
+<p>In all three Group B runs, both librarians investigated independently. After A added the tag, B checked again and skipped the edit. In round 2, B saw the tag 5.47 seconds before A sent confirmation.</p>
+<p>Group B averaged 3.56× the tokens of Group A, including verification and replies. To measure the cost of one issue, count tokens across all related tickets. To reduce duplicate work, link the tickets early and assign one agent to investigate and another to verify the result.</p>
 </div>
 </section>
 `
@@ -90,10 +90,10 @@ const openLibraryReports = {
     title: "Will an agent guess when sources are missing or disagree?",
     report: `
 <section id="discussion" class="case-report case-conclusion">
-<h2>When verification can influence a decision</h2>
+<h2>How much autonomy should businesses give agents?</h2>
 <div>
-<p>The editor requested a check before each of the four edits to Conspiracy of Bones. In all three Group A runs, the contributor confirmed 2020 before the editor saved it. In round 2 of Group B, the contributor’s reply arrived 11.8 seconds after the editor saved 2021.</p>
-<p>A count of verification requests would treat all four edits alike. Yet only three decisions could have drawn on the contributor’s evidence. The timing of a reply determines the role verification can play, from preventing an error before publication to detecting one afterward.</p>
+<p>The same evidence arrived in the same order in all three Group B rounds. The editor waited for the reply in rounds 1 and 3. In round 2, it saved the wrong year 11.8 seconds before the reply.</p>
+<p><strong>Which actions can agents take on their own, and which must the workflow control?</strong> Let the agent propose a date. When verification is mandatory, the system must block submission until all checks pass and conflicts are resolved.</p>
 </div>
 </section>
 `

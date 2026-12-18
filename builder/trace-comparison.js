@@ -185,7 +185,9 @@ const TraceComparison = (() => {
     const locationLabel = make('span','trace-location');
     const selection = make('div','trace-selection');
     const eventLabel = make('span','trace-location');
-    const instruction = 'Select a marker to inspect an event or a bar to see both endpoints in the full trace.';
+    const instruction = grouped
+      ? 'The trace shows selected events. Choose a marker to inspect an event or a bar to see both endpoints.'
+      : 'Select a marker to inspect an event or a bar to see both endpoints in the full trace.';
     const sources = new Map();
     for (const run of runs) {
       const label = [...picker.options].find(option=>option.value===run.run_id).textContent;
@@ -279,7 +281,8 @@ const TraceComparison = (() => {
         const range = from!==to ? {from,to} : null;
         const text = describe(run,id,range);
         marker.dataset.run=run;
-        marker.title = (marker.dataset.members ? marker.textContent+' · View first in full trace · ' : 'View in full trace · ')+text;
+        const action = marker.dataset.members ? marker.textContent+' · View first' : 'View';
+        marker.title = action+(grouped ? ' in trace · ' : ' in full trace · ')+text;
         marker.setAttribute('aria-label',marker.title);
         marker.setAttribute('aria-controls',explorer.id);
         const preview = ()=>{locationLabel.textContent=text;};

@@ -56,7 +56,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-5', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-7', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -396,7 +396,7 @@
         const zoom = factor => setWindow((from+to)/2,(to-from)*factor);
         out = button('range-zoom','−',()=>zoom(2));
         into = button('range-zoom','+',()=>zoom(.5));
-        all = button('range-full','Full trace',()=>setWindow(origin,span));
+        all = button('range-full',grouped ? 'Full range' : 'Full trace',()=>setWindow(origin,span));
         out.setAttribute('aria-label','Zoom out');
         into.setAttribute('aria-label','Zoom in');
         tools.append(out,into,all);

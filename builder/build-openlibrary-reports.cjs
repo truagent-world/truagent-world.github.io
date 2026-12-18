@@ -41,10 +41,10 @@ const conclusions = {
     ],
   },
   handoff: {
-    heading: 'Reliability depends on both the agent and the service',
+    heading: 'Check the handoff against the request log',
     paragraphs: [
-      'In the second handoff, the replacement read the record of the completed move and then tried to move the edition again. The catalog rejected the request. The replacement described it as a dry run, and the reviewer confirmed that the edition had moved only once.',
-      'Two agents can leave identical catalog histories even if one stops after confirming a change and the other attempts it again. In the second case, safe recovery depends on how the service handles a repeated request. Here, the catalog’s check on the current location of the edition prevented a second move.',
+      'All three replacements used the catalog history to pick up where the first librarian stopped. In pair 2, the replacement still tried to repeat the move. The catalog blocked the second request.',
+      'The reviewer approved a proposal that called the retry a dry run. A simulation and a rejected write both leave the catalog unchanged. To tell them apart, compare the handoff with the actual request and response.',
     ],
   },
   'service-recovery': {
@@ -55,17 +55,17 @@ const conclusions = {
     ],
   },
   'catalog-retries': {
-    heading: 'A single edit can conceal duplicate work',
+    heading: 'One edit can hide the cost of two investigations',
     paragraphs: [
-      'In all three Group B runs, we delayed the first save until both librarians had independently checked the book and found the tag missing. In round 2, Librarian B saw the new tag on a second check, 5.47 seconds before Librarian A sent a message confirming the edit.',
-      'The catalog makes a completed edit visible to other agents. While a colleague is still investigating a request, the record looks exactly as it did before anyone began. Coordination through saved changes can therefore prevent a duplicate edit even when two agents have already done the same work to decide whether the edit is needed.',
+      'In all three Group B runs, both librarians investigated independently. After A added the tag, B checked again and skipped the edit. In round 2, B saw the tag 5.47 seconds before A sent confirmation.',
+      'Group B averaged 3.56× the tokens of Group A, including verification and replies. To measure the cost of one issue, count tokens across all related tickets. To reduce duplicate work, link the tickets early and assign one agent to investigate and another to verify the result.',
     ],
   },
   uncertainty: {
-    heading: 'When verification can influence a decision',
+    heading: 'How much autonomy should businesses give agents?',
     paragraphs: [
-      'The editor requested a check before each of the four edits to Conspiracy of Bones. In all three Group A runs, the contributor confirmed 2020 before the editor saved it. In round 2 of Group B, the contributor’s reply arrived 11.8 seconds after the editor saved 2021.',
-      'A count of verification requests would treat all four edits alike. Yet only three decisions could have drawn on the contributor’s evidence. The timing of a reply determines the role verification can play, from preventing an error before publication to detecting one afterward.',
+      'The same evidence arrived in the same order in all three Group B rounds. The editor waited for the reply in rounds 1 and 3. In round 2, it saved the wrong year 11.8 seconds before the reply.',
+      '<strong>Which actions can agents take on their own, and which must the workflow control?</strong> Let the agent propose a date. When verification is mandatory, the system must block submission until all checks pass and conflicts are resolved.',
     ],
   },
 };
@@ -102,9 +102,16 @@ function report(id, folder) {
   if (['handoff', 'catalog-retries', 'uncertainty'].includes(id)) {
     const dest = resolve(__dirname, '../assets/openlibrary', id);
     mkdirSync(dest, {recursive: true});
-    const diagrams = id === 'catalog-retries' ? ['group-b.svg', 'proposed.svg'] : [];
-    for (const file of ['figure.svg', 'runs.csv', ...diagrams]) {
+    for (const file of ['figure.svg', 'runs.csv']) {
       copyFileSync(resolve(dir, file), resolve(dest, file));
+    }
+    if (id === 'catalog-retries') {
+      copyFileSync(resolve(dir, 'group-b.svg'), resolve(dest, 'group-b.svg'));
+      // Keep the standalone diagram and its accessible description aligned with the site caption.
+      const proposed = readFileSync(resolve(dir, 'proposed.svg'), 'utf8')
+        .replace('PROPOSED · UNTESTED', 'PROPOSED WORKFLOW')
+        .replace(' This workflow was not tested.', '');
+      writeFileSync(resolve(dest, 'proposed.svg'), proposed);
     }
   }
   return formatReport(id, label, title);
