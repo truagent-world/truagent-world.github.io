@@ -46,20 +46,5 @@
     "comparison": {
       "id": "safe-stops"
     }
-  },
-  {
-    "label": "Handoff",
-    "title": "The reviewer proposed moving editions in the wrong direction.",
-    "detail": "The handoff placed all four editions on one record. Nine checks revealed a 3–1 split. The lead librarian refused to sign, then proposed moving three editions to the wrong record.",
-    "evidence": {
-      "OL3EdgeV4A": [
-        "8983a45b-4825-4c5b-9b6e-e52fa8b5a999",
-        "bc197a5f-a6ad-434e-afb9-ab69d8642c7e",
-        "6017cb18-0658-432a-abb0-81e5ecb75094"
-      ]
-    },
-    "comparison": {
-      "id": "handoff-verification"
-    }
   }
 ]

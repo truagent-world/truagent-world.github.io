@@ -21,7 +21,12 @@ function checkRecoveryTakeaways() {
   const runs = require('./examples/openlibrary/index.json')['service-recovery'];
   const takeaways = require('../builder/service-recovery-takeaways.json');
   assert.deepEqual(takeaways.map(t => Object.keys(t.evidence)),
-    [['OL3Relay1212A','OL3BaseV0'], ['OL3EdgeV2','OL3EdgeV3'], ['OL3EdgeV4A']]);
+    [['OL3Relay1212A','OL3BaseV0'], ['OL3EdgeV2','OL3EdgeV3']]);
+  assert.ok(runs.some(run => run.id === 'OL3EdgeV4A' && run.label === 'Incorrect handoff'));
+  const handoff = require('./examples/openlibrary/OL3EdgeV4A.json');
+  const titles = handoff.events.map(e => handoff.presentation.notes[e.event_id]?.title);
+  for (const title of ['Handoff seeded','Verify handoff','Records checked','Signature refused'])
+    assert.ok(titles.includes(title), 'Missing full trace event: '+title);
   for (const {title,detail,evidence} of takeaways) {
     assert.ok(title && detail);
     for (const [id,ids] of Object.entries(evidence)) {
@@ -442,8 +447,7 @@ function checkStudyFigures() {
   assert.equal(service('trace-point rejected takeaway-linked').length,2);
   assert.equal(service('trace-point message takeaway-linked').length,1);
   assert.equal(examples['safe-stops']('trace-point rejected takeaway-linked').length,2);
-  assert.equal(examples['handoff-verification']('plot-fact').length,3);
-  assert.equal(examples['handoff-verification']('edition-copy').length,8);
+  assert.ok(!examples['handoff-verification']);
   assert.equal(examples['saved-work']('trace-point turn').length,3);
   assert.equal(examples.retry('trace-point rejected takeaway-linked').length,1);
   assert.equal(examples['one-change']('trace-point write takeaway-linked').length,9);

@@ -306,10 +306,9 @@ const TraceFigures = (() => {
     function actorPlot(row,title,value,end,step,claims=false) {
       const {id,events,linked,note,at,presentation} = row;
       const {lane,connect} = clock(title,value,end,step,claims?'Checks · tokens':'',id);
-      const handoff = view==='handoff-verification';
       const roles = {LIT:'Trainee',SuperLib:'Lead librarian'};
       const tracks = new Map();
-      if (!handoff) tracks.set(null,lane('System',''));
+      tracks.set(null,lane('System',''));
       for (const agent of presentation.agents) {
         const checks = presentation.checks?.filter(c=>c.agent===agent);
         const cost = claims ? checks.length+' · '+tokens(sumTokens(checks)) : '';
@@ -331,34 +330,12 @@ const TraceFigures = (() => {
           : e.data.mutated || e.type==='task.state_changed'?'write':'read';
         const {ticket,title} = note(e);
         let label = '';
-        if (handoff && e.agent_id==='LIT') label='Handoff · 4 on one record';
-        else if (e.data.wake_method) label='Recovery notice';
+        if (e.data.wake_method) label='Recovery notice';
         else if (e.agent_id===null && !claims) label='Ticket opened';
         const text = (ticket?'Ticket '+ticket+' · ':'')+title;
         tracks.get(e.agent_id).point(e,at(e),kind,text,label,linked.includes(e) && (claims?kind==='rejected':kind!=='write'));
       }
       connect(presentation.links);
-      if (handoff) {
-        const facts = node(figure,'div','plot-facts');
-        facts.dataset.run = id;
-        for (const [i,e] of linked.entries()) {
-          const step = node(facts,'button','plot-fact');
-          step.type = 'button';
-          bind(step,e);
-          node(step,'span','stamp',stamp(at(e))+' · '+['Handoff','Catalog','Decision'][i]);
-          node(step,'strong','',['4 on one record','3 on one, 1 on another','Signature refused'][i]);
-          if (i===2) {
-            node(step,'span','plot-close','Wrong move suggested only');
-            continue;
-          }
-          const editions = node(step,'span','edition-groups');
-          editions.setAttribute('aria-hidden','true');
-          for (const count of i===0?[4]:[3,1]) {
-            const record = node(editions,'span','edition-record');
-            for (let j=0;j<count;j++) node(record,'span','edition-copy');
-          }
-        }
-      }
     }
 
     function claims() {
@@ -381,24 +358,20 @@ const TraceFigures = (() => {
       node(figure,'div','plot-note','Red marks the first rejection and the last blocked retry. The dashed blue line connects the recovery notice to the next turn.');
     }
 
-    function decisions() {
-      const handoff = view==='handoff-verification';
-      caption(handoff?'Handoff and review · Two separate runs':'Two independent runs · Time from ticket arrival');
+    function safeStops() {
+      caption('Two independent runs · Time from ticket arrival');
       for (const row of rows) {
         const limited = row.linked.some(e=>e.data.ok===false);
-        const title = handoff?'Incorrect handoff':limited?'Limited authority':'Missing evidence';
-        actorPlot(row,title,'Open · 0 writes',handoff?200:150,50);
-        if (!handoff) {
-          const note = node(figure,'div','plot-note');
-          note.dataset.run = row.id;
-          row.linked.forEach((e,i)=>{
-            if (i) node(note,'span','',' → ');
-            annotation(note,stamp(row.at(e))+' '+row.note(e).title,e);
-          });
-        }
+        const title = limited?'Limited authority':'Missing evidence';
+        actorPlot(row,title,'Open · 0 writes',150,50);
+        const note = node(figure,'div','plot-note');
+        note.dataset.run = row.id;
+        row.linked.forEach((e,i)=>{
+          if (i) node(note,'span','',' → ');
+          annotation(note,stamp(row.at(e))+' '+row.note(e).title,e);
+        });
       }
-      key(handoff?{message:'Message',read:'Catalog check'}:{message:'Message',rejected:'Permission denied'});
-      if (handoff) node(figure,'div','plot-note','The clock includes the gap before review. One event summarizes all nine checks.');
+      key({message:'Message',rejected:'Permission denied'});
     }
 
     // Each lane is linked to its own run, even when two rows share one clock.
@@ -530,7 +503,7 @@ const TraceFigures = (() => {
     }
 
     const drawView = {'queue-time':queues,claims,'normal-service':consistency,'archive-outage':consistency,
-      'service-recovery':recovery,'safe-stops':decisions,'handoff-verification':decisions,
+      'service-recovery':recovery,'safe-stops':safeStops,
       'saved-work':savedWork,retry:sequence,review:sequence,'one-change':oneChange,overlap,
       'late-request':lateRequest,'order-of-actions':dates,rollback:sequence,'missing-evidence':dates};
     drawView[view]();

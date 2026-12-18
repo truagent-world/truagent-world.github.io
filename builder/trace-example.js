@@ -56,7 +56,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-9', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-10', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -136,7 +136,7 @@
       onOpen() { refreshExplorer?.(); },
       onClear() { resetSelection?.(); }
     });
-    selectedTakeaway = caseComparison.active;
+    selectedTakeaway = caseComparison.selectRun(picker.value);
     if (picker.value !== previous) syncTrial();
   }
 

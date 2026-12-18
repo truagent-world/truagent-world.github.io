@@ -303,11 +303,15 @@ const TraceComparison = (() => {
       onChange(card,!card || card.evidence[picker.value] ? picker.value : topicRun(card));
     });
     const requested = params.get('trace');
-    show(cards.find(c=>c.comparison.id===params.get('takeaway')) || forRun(requested) || cards[0]);
-    picker.value = active.evidence[requested] ? requested : topicRun(active);
-    return {get active() { return active; },focusTopic,selectEvent,selectRun(id) {
-      if (!active.evidence[id]) show(forRun(id));
-      return active;
+    const topic = cards.find(c=>c.comparison.id===params.get('takeaway'));
+    show(topic || forRun(requested) || cards[0]);
+    picker.value = sources.has(requested) && (!topic || topic.evidence[requested]) ? requested : topicRun(active);
+    return {focusTopic,selectEvent,selectRun(id) {
+      // A run without an excerpt stays available under All events.
+      if (active.evidence[id]) return active;
+      const card = forRun(id);
+      if (card) show(card);
+      return card;
     }};
   }
   return {mount,series,agent};
