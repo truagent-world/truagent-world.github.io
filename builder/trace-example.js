@@ -56,7 +56,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-8', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-9', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -95,9 +95,11 @@
       if (!response.ok) throw Error('Trace unavailable');
       return response.json();
     };
-    const folders = [...new Set(takeaways?.map(t => t.excerpt).filter(Boolean))];
-    if (!folders.length) return read(file);
-    const [main,...parts] = await Promise.all([read(file),...folders.map(folder =>
+    const folders = new Set(takeaways?.map(t => t.excerpt).filter(Boolean));
+    // Ticket 3 stays in the full run even without a dedicated takeaway.
+    if (study==='division-of-labor') folders.add('revisions');
+    if (!folders.size) return read(file);
+    const [main,...parts] = await Promise.all([read(file),...Array.from(folders,folder =>
       read('openlibrary/' + encodeURIComponent(folder) + '/' + file.split('/').at(-1)))]);
     const events = new Map();
     const notes = {};
@@ -108,9 +110,8 @@
     }
     // The replay stops at closure. Its trace may include later reviewers.
     const extension = parts.find(part => part.presentation.links)?.presentation;
-    const afterDraft = parts.find(part => part.presentation.after_draft)?.presentation.after_draft;
     return {...main,events:[...events.values()].sort((a,b)=>TraceModel.time(a)-TraceModel.time(b)),
-      presentation:{...main.presentation,...extension,after_draft:afterDraft,notes}};
+      presentation:{...main.presentation,...extension,notes}};
   }
 
   async function prepareComparison(signal) {

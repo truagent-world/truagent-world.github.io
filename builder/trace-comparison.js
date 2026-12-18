@@ -6,8 +6,7 @@ const TraceComparison = (() => {
   const views = {
     competition: {step:50, caption:'All six tickets · Seconds from run start'},
     waiting: {step:100, caption:'Ticket 4 · Seconds from claim to close'},
-    approval: {step:10, caption:'Ticket 4 · Seconds from edition move to redirect approval'},
-    'revision-cost': {step:20, caption:'Ticket 3 · Seconds since the first draft · Tokens used by the author'}
+    approval: {step:10, caption:'Ticket 4 · Seconds from edition move to redirect approval'}
   };
   const names = {Contributor:'Contributor', LIT:'Trainee', ImportOp:'Importer',
     SuperLib:'Lead librarian', Maintainer:'Maintainer'};
@@ -48,28 +47,6 @@ const TraceComparison = (() => {
       return {origin:moved,lanes,value,unit:'s'};
     }
 
-    if (card.comparison.id === 'revision-cost') {
-      const {tokens,edits,edits_before_feedback:before} = presentation.after_draft;
-      const draft = linked[0];
-      const reply = linked.find(e=>e.type==='message.sent');
-      const lastCall = linked.find(e=>e.type==='message.output');
-      const revisions = linked.filter(e=>e.type==='tool.returned' && e!==draft);
-      const lastEdit = revisions.at(-1);
-      // The excerpts give edit counts and milestones, not a timestamp per edit.
-      // Bands run from the draft or reply to the last edit in that phase.
-      if (reply) {
-        const beforeReply = revisions.filter(e=>time(e)<time(reply)).at(-1);
-        add(draft.agent_id,'edits',draft,beforeReply,before+' edits');
-        add(draft.agent_id,'edits',reply,lastEdit,(edits-before)+' edits');
-        add(reply.agent_id,'feedback',reply,reply,'Feedback','before');
-      } else {
-        add(draft.agent_id,'edits',draft,lastEdit,edits+' edits','above');
-      }
-      add(draft.agent_id,'last-call',lastCall,lastCall,'Last call','above');
-      const value = tokens>=1e6 ? (tokens/1e6).toFixed(2)+'M' : Math.round(tokens/1000)+'K';
-      return {origin:draft,lanes,value,unit:'tokens',edits,tokens};
-    }
-
     const claimed = linked.find(e=>ticket(e)===4 && e.data.action==='claim');
     const closed = linked.find(e=>ticket(e)===4 && e.data.action==='complete');
     const request = linked.find(e=>e.type==='message.sent');
@@ -105,15 +82,11 @@ const TraceComparison = (() => {
     const caption = make('figcaption','comparison-caption',axisCaption);
     if (card.comparison.id==='competition') caption.append(make('span','claim-key','Failed claim'));
     figure.append(caption);
-    teams.forEach(({origin,lanes,value,unit,edits,tokens},index) => {
+    teams.forEach(({origin,lanes,value,unit},index) => {
       const team = make('div','comparison-team');
       team.dataset.run = runs[index].run_id;
       const head = make('div','comparison-team-head');
       const metric = make('span','comparison-result');
-      if (tokens!=null) {
-        metric.append(make('span','edit-total',edits+' edits'));
-        metric.title = tokens.toLocaleString('en-US')+' tokens after the first draft';
-      }
       metric.append(make('strong','',value),make('span','',unit));
       const specialists = runs[index].presentation.agents.includes('SuperLib');
       head.append(make('strong','',specialists ? 'Specialists' : 'Generalists'),metric);

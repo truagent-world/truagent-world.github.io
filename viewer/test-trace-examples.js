@@ -78,8 +78,7 @@ checkRecordedComparisons();
 function checkDivisionTakeaways() {
   const runs = require('./examples/openlibrary/index.json')['division-of-labor'];
   const takeaways = require('../builder/division-of-labor-takeaways.json');
-  assert.equal(takeaways.length,4);
-  const totals = [];
+  assert.deepEqual(takeaways.map(t=>t.comparison.id),['waiting','approval','competition']);
   for (const [team,run] of runs.entries()) {
     for (const [index,t] of takeaways.entries()) {
       const folder = t.excerpt ? t.excerpt + '/' : '';
@@ -99,18 +98,12 @@ function checkDivisionTakeaways() {
         if (team) assert.equal(at(linked[4])-at(linked[2]),206650);
       } else if (index === 1) {
         assert.equal(at(linked.at(-1))-at(linked[0]),[5445,44576][team]);
-      } else if (t.excerpt === 'revisions') {
-        const usage = linked.at(-1).data.usage;
-        assert.equal(usage.inputTokens+usage.cacheReadTokens,[64188,119689][team]);
-        assert.equal(presentation.after_draft.edits,[4,18][team]);
-        totals.push(presentation.after_draft.tokens);
       } else if (t.excerpt === 'claims') {
         const lost = linked.filter(e => e.type==='operation.failed' && e.data.action==='claim');
         assert.equal(lost.length,[6,1][team]);
       }
     }
   }
-  assert.equal((totals[1]/totals[0]).toFixed(1),'7.8');
 }
 checkDivisionTakeaways();
 
@@ -120,14 +113,20 @@ function checkComparisonFigures() {
   const runs = require('./examples/openlibrary/index.json')['division-of-labor'];
   const find = id => cards.find(c=>c.comparison?.id===id);
   const waiting = find('waiting'), competition = find('competition');
-  const approval = find('approval'), revisions = find('revision-cost');
+  const approval = find('approval');
   for (const [team,{id}] of runs.entries()) {
     const main = require('./examples/openlibrary/'+id+'.json');
     const claims = require('./examples/openlibrary/claims/'+id+'.json');
     const edits = require('./examples/openlibrary/revisions/'+id+'.json');
     const merged = {...main,events:[...main.events,...claims.events,...edits.events],
-      presentation:{...main.presentation,after_draft:edits.presentation.after_draft,
+      presentation:{...main.presentation,
         notes:{...main.presentation.notes,...claims.presentation.notes,...edits.presentation.notes}}};
+    // The full trace still includes the draft, edits and final model call.
+    const usage = edits.events.at(-1).data.usage;
+    assert.equal(usage.inputTokens+usage.cacheReadTokens,[64188,119689][team]);
+    assert.equal(edits.presentation.after_draft.edits,[4,18][team]);
+    assert.equal(edits.presentation.after_draft.tokens,[484174,3790826][team]);
+    assert.ok(edits.events.every(e=>merged.presentation.notes[e.event_id]?.text));
     const attempt = series(merged,competition);
     assert.equal(attempt.origin,main.events[0]);
     assert.deepEqual([...attempt.lanes.keys()],main.presentation.agents);
@@ -159,21 +158,6 @@ function checkComparisonFigures() {
       assert.deepEqual(steps.map(m=>m.kind),['work','wait','work']);
       assert.deepEqual(steps.map(m=>(Date.parse(m.to.occurred_at)-Date.parse(m.from.occurred_at))/1000),
         [31.46,5.616,7.5]);
-    }
-    const cost = series(merged,revisions);
-    const groups = [...cost.lanes.values()].flat();
-    assert.equal(cost.origin.event_id,revisions.evidence[id][0]);
-    assert.equal(cost.tokens,[484174,3790826][team]);
-    assert.equal(cost.value,['484K','3.79M'][team]);
-    assert.equal(cost.edits,[4,18][team]);
-    assert.deepEqual(groups.filter(m=>m.kind==='edits').map(m=>m.label),
-      team ? ['12 edits','6 edits'] : ['4 edits']);
-    assert.equal(groups.find(m=>m.kind==='last-call').to.event_id,revisions.evidence[id].at(-1));
-    if (team) {
-      const reply = groups.find(m=>m.kind==='feedback').from;
-      assert.equal(reply.agent_id,'SuperLib');
-      assert.equal(groups[1].from,reply);
-      assert.equal(merged.presentation.notes[groups[0].to.event_id].title,'12th revision');
     }
   }
   for (const {comparison,evidence} of cards) {
@@ -498,6 +482,7 @@ function checkStudyClocks() {
       const main = require('./examples/openlibrary/' + run.id + '.json');
       const parts = [main,...new Set(cards.filter(t => t.excerpt).map(t =>
         require('./examples/openlibrary/' + t.excerpt + '/' + run.id + '.json')))];
+      if (study==='division-of-labor') parts.push(require('./examples/openlibrary/revisions/'+run.id+'.json'));
       const all = parts.flatMap(p => p.events);
       const notes = Object.assign({},...parts.map(p=>p.presentation.notes));
       const lookup = new Map(all.map(e=>[e.event_id,e]));

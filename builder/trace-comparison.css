@@ -51,8 +51,8 @@
 .comparison-back { font:inherit; font-weight:600; color:var(--highlight); padding:2px 0; background:none; border:0; cursor:pointer }
 .comparison-back:hover { text-decoration:underline }
 .comparison-chart button.comparison-mark { cursor:pointer; appearance:none; border:0; padding:0; color:inherit; background:none; font:inherit }
-.comparison-chart .comparison-mark:is(.work,.busy,.wait,.edits) { border-radius:7px; border:1px solid #dceae3; background:#eaf2ee }
-.comparison-chart .comparison-mark:is(.wait,.edits) { background:var(--soft-purple); border-color:#b29bd8 }
+.comparison-chart .comparison-mark:is(.work,.busy,.wait) { border-radius:7px; border:1px solid #dceae3; background:#eaf2ee }
+.comparison-chart .comparison-mark.wait { background:var(--soft-purple); border-color:#b29bd8 }
 .comparison-chart .comparison-mark.busy { background:#eff1f0; border-color:#bbc4c0 }
 .comparison-chart .comparison-mark.approval { background:#397662 }
 .comparison-chart .trace-point:is(:hover,:focus-visible,.source-selected)::before,
@@ -87,9 +87,6 @@
 .comparison-team-head strong { font-weight:600 }
 .comparison-result { align-items:baseline; gap:4px; font-size:14px; color:var(--highlight) }
 .comparison-result strong { font-size:23px; letter-spacing:-.03em }
-.comparison-result .edit-total {
-  color:#505b58; padding-right:12px; margin-right:8px; border-right:1px solid var(--line);
-}
 .comparison-axis,.comparison-track { position:relative; margin-left:var(--labels); margin-right:12px }
 .comparison-axis { height:23px; font-size:12px; color:#6a7173 }
 .comparison-axis span { position:absolute; transform:translateX(-50%) }
@@ -122,7 +119,7 @@
 .comparison-chart:not([data-view=competition]) { --row-height:58px; --bar-height:20px }
 .comparison-chart:not([data-view=competition]) .comparison-track { height:var(--row-height) }
 .comparison-chart:not([data-view=competition]) .comparison-team { padding-block:16px }
-.comparison-mark:is(.work,.busy,.wait,.edits) {
+.comparison-mark:is(.work,.busy,.wait) {
   height:var(--bar-height); border:1px solid #9fc6b7; border-radius:5px;
   background:#dcece5;
 }
@@ -140,7 +137,7 @@
 .comparison-mark.approval { height:10px; background:var(--work); border-radius:3px }
 .comparison-mark.above:first-child .mark-caption { left:0; transform:translateY(-50%) }
 .busy .mark-caption { color:#434c49; background:#eff1f0; padding-inline:4px }
-.comparison-mark:is(.wait,.edits) {
+.comparison-mark.wait {
   border-color:#b29bd8; background:var(--soft-purple);
 }
 .comparison-mark.wait::before,.comparison-mark.wait::after {
@@ -150,21 +147,7 @@
 .comparison-mark.wait::after { left:auto; right:-1px; height:calc(var(--row-height) - var(--bar-height) / 2) }
 .comparison-chart[data-view=approval] .wait::before { display:none }
 .comparison-chart[data-view=approval] .wait .mark-caption { background:white; padding-inline:3px }
-.comparison-mark:is(.wait,.edits) .mark-caption { color:#533187; font-weight:650 }
-.comparison-mark.edits + .edits { background:#e4d8f8 }
-.comparison-mark.feedback::before {
-  content:""; position:absolute; left:0; bottom:0; height:calc(var(--row-height) - var(--bar-height) / 2);
-  border-left:1px dashed #9474c6;
-}
-.comparison-mark.feedback::after,.comparison-mark.last-call::before {
-  content:""; position:absolute; top:0; left:0; width:10px; height:10px;
-  transform:translate(-50%,-50%); border:2px solid var(--work); border-radius:50%; background:white;
-}
-.comparison-mark.feedback::after {
-  background:#617fae; border:0; border-radius:2px; transform:translate(-50%,-50%) rotate(45deg);
-}
-.feedback .mark-caption { color:#364d73 }
-.comparison-mark.last-call .mark-caption { top:16px; color:#525e59 }
+.comparison-mark.wait .mark-caption { color:#533187; font-weight:650 }
 .comparison-footer { justify-content:flex-end; padding:10px 0 17px }
 .comparison-jump { font-size:15px; padding:4px 0; color:var(--highlight); font-weight:600 }
 .comparison-jump::after { content:"↓"; margin-left:8px }
@@ -300,7 +283,6 @@
   .comparison-tabs[data-count="3"] { display:flex; flex-wrap:wrap; justify-content:flex-start; column-gap:16px }
   .comparison-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px }
   .comparison-tab { padding-block:8px }
-  .comparison-result .edit-total { padding-right:7px; margin-right:3px; font-size:12px }
   .comparison-chart[data-view=approval] .wait.above .mark-caption {
     left:50%; transform:translate(-50%,-50%); font-size:11px;
   }
@@ -312,9 +294,6 @@
   .comparison-mark.above:not(:first-child) .mark-caption { left:100%; transform:translate(-100%,-50%) }
   .comparison-caption { font-size:12px; gap:8px }
   .comparison-caption .claim-key { padding-left:4px }
-  .comparison-chart[data-view=revision-cost] .comparison-team-head { font-size:14px }
-  .comparison-chart[data-view=revision-cost] .comparison-result { font-size:12px }
-  .comparison-chart[data-view=revision-cost] .comparison-result strong { font-size:17px }
 }
 
 /* The verification chart replaces the per-round results table in the replay. */

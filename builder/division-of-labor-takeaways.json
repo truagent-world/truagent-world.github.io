@@ -26,7 +26,7 @@
   {
     "label": "Approval",
     "title": "The handoff extended the time to approval.",
-    "detail": "Approval took 5 seconds for the generalist and 45 seconds for the specialists. On the specialist team, the importer spent 31.5 seconds verifying and reporting the move before the lead librarian could review it.",
+    "detail": "Approval took 5 seconds for the generalist and 45 for the specialists. The importer spent 31.5 seconds on the handoff, checking the updated records and documenting the changes for the lead librarian.",
     "comparison": {
       "id": "approval",
       "run": "OLP51c5e066c8da495a_1",
@@ -42,33 +42,6 @@
         "a07abbb6-d28f-4093-802f-dac8d55707f4",
         "f69f7109-636a-47ca-b039-b314f9aa55ce",
         "b5b762a3-8cda-4353-b718-276eb6b4ef9b"
-      ]
-    }
-  },
-  {
-    "label": "Revision cost",
-    "title": "The specialist used more tokens on revisions.",
-    "detail": "The generalist revised the proposal four times. The maintainer made 12 edits before receiving feedback and six more afterward, using 7.8 times as many tokens after the first draft.",
-    "comparison": {
-      "id": "revision-cost",
-      "run": "OLP51c5e066c8da495a_1",
-      "focus": "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313"
-    },
-    "excerpt": "revisions",
-    "evidence": {
-      "OLP4c1d4d5752534bb0_1": [
-        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:252",
-        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:282",
-        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:288",
-        "dsh:session-3893ca35-2493-40b5-aaac-7b15c17cd36a:320"
-      ],
-      "OLP51c5e066c8da495a_1": [
-        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:313",
-        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:337",
-        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:465",
-        "9ef10913-5813-43f7-ba0d-531f27c6a5a2",
-        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:538",
-        "dsh:session-04370544-227c-4001-ad0b-73b7e1ca2bde:585"
       ]
     }
   },
