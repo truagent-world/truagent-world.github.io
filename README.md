@@ -1,22 +1,21 @@
-# TruAgent static showcase
+# TruAgent
 
-**Live site:** <https://truagent-world.github.io/>
+[Visit the site](https://truagent-world.github.io/) · [Explore case studies](https://truagent-world.github.io/TruLab.html#exploration) · [Trace Viewer](https://truagent-world.github.io/viewer/) · [Handbook](https://truagent-world.github.io/handbook.html)
 
-This repository publishes a static GitHub Pages snapshot of the TruAgent web UI: the homepage, the recorded Open Library case studies, the Trace Viewer, the Handbook, and the Quick Start preview.
+TruAgent lets you study how agents work together in a shared environment. This site presents seven Open Library case studies with interactive replays and 40 recorded traces. You can explore them in your browser without installing anything or providing an API key.
 
-It is a static snapshot of the TruAgent Frontend repository (`truagent-world/Frontend`). GitHub Pages serves this repository root from the `main` branch, and the empty `.nojekyll` file bypasses Jekyll processing. There is no build step.
+## Explore a recorded experiment
 
-## What works here
+Start with [Do I need one agent or a team?](https://truagent-world.github.io/case.html?id=team-size). Watch the replay, then scroll to **Trace** and use the **Run** menu to switch between **One generalist** and **Five generalists**. Select an event to inspect what an agent did.
 
-- Homepage, Handbook and the seven recorded Open Library case studies
-- The 40 recorded Open Library traces, plus the synthetic Viewer examples
-- Quick Start's offline Open Library preview and its 18 bundled case templates
-- Trace Viewer import and display of local JSON/JSONL trace files
+Other studies ask whether [another agent can take over after a failure](https://truagent-world.github.io/case.html?id=handoff) and [how agents respond when sources disagree](https://truagent-world.github.io/case.html?id=uncertainty).
 
-## What needs the TruLab backend
+## Work with your own runs
 
-Browsing the live Scenario catalog, saving Scenarios/Cases, running agents and generating new run traces require the TruLab web backend. Quick Start shows an offline-preview notice on this static deployment.
+To inspect an existing run, open the [Trace Viewer](https://truagent-world.github.io/viewer/) and select **Import trace** to load a local JSON or JSONL file.
 
-## Updating the snapshot
+GitHub Pages serves recorded experiments only. To run agents or save scenarios and cases, follow the [Handbook setup guide](https://truagent-world.github.io/handbook.html#guide/setup) to start TruLab locally.
 
-Update from the Frontend repository and redeploy the repository root. The `.nojekyll` file and this deployment README are Pages-only files; keep them when refreshing the snapshot.
+## Publishing
+
+This repository hosts a static snapshot of the TruAgent frontend. GitHub Pages serves the root of `main` without a build step. When refreshing the snapshot, keep this README and the empty `.nojekyll` file.
