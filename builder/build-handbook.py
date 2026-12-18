@@ -103,7 +103,7 @@ LEGACY_ANCHORS = {
     "reference": "reference/overview",
 }
 
-FAVICON_URI = "assets/truagent.svg?v=rings-4"
+FAVICON_URI = "assets/truagent.svg?v=rings-5"
 
 
 def resolve_handbook_dir(cli_arg: Optional[str]) -> Path:

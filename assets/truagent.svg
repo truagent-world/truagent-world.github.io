@@ -1,15 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="2.35">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-width="2">
   <title>TruAgent</title>
+  <desc>Three interlocking rings represent the environment, agents, and feedback.</desc>
   <defs>
-    <ellipse id="band" cx="16" cy="12.6" rx="11.65" ry="10.9" transform="rotate(-10 16 12.6)"/>
-    <clipPath id="overlap"><rect x="16" width="16" height="26"/></clipPath>
+    <circle id="band" cx="16" cy="13.6" r="12.1"/>
+    <!-- Bring the navy ring over the green ring at both crossings. -->
+    <clipPath id="overlap">
+      <path d="M17.04 15.4 25.93 0H32V15.4Z M17.04 15.4 7.45 32H0V15.4Z"/>
+    </clipPath>
   </defs>
   <g transform="rotate(-15 16 16)">
-    <use href="#band" stroke="#386b98"/>
-    <use href="#band" stroke="#5391bf" transform="rotate(-120 16 16)"/>
-    <use href="#band" stroke="#76add3" transform="rotate(120 16 16)"/>
+    <use href="#band" stroke="#233b50"/>
+    <use href="#band" stroke="#9cbed3" transform="rotate(-120 16 16)"/>
+    <use href="#band" stroke="#315e50" transform="rotate(120 16 16)"/>
     <g clip-path="url(#overlap)">
-      <use href="#band" stroke="#386b98"/>
+      <use href="#band" stroke="#233b50"/>
     </g>
   </g>
 </svg>
