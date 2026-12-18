@@ -3,6 +3,7 @@
   const trace = document.querySelector('#case-trace[data-example], #case-trace[data-study]');
   if (!trace) return;
   const study = trace.dataset.study;
+  const grouped = ['handoff','catalog-retries','uncertainty'].includes(study);
   const windowSeconds = {'team-size':240, 'division-of-labor':240, consistency:45, 'service-recovery':45, handoff:120, 'catalog-retries':60, uncertainty:60}[study];
   const timeline = document.querySelector('#timeline');
   const info = document.querySelector('#event-info');
@@ -31,14 +32,18 @@
   // Use the existing example viewer for excerpts from recorded runs. The
   // index maps each report to the same run IDs as the experiment's runs.csv.
   let picker, takeaways, selectedTakeaway;
-  let caseComparison;
+  let caseComparison, refreshExplorer;
   const comparedRuns = new Map();
   const runLabels = new Map();
   function syncTrial() {
-    if (!['consistency','handoff','catalog-retries','uncertainty'].includes(study)) return;
+    if (!grouped && study!=='consistency') return;
     const doc = document.querySelector('#example iframe')?.contentDocument;
     doc?.dispatchEvent(new CustomEvent('inspect-trial',{detail:picker.value}));
   }
+  // A deep link can select a different condition before the replay is ready.
+  if (grouped) document.querySelector('#example iframe')?.addEventListener('load',()=>{
+    if (caseComparison) syncTrial();
+  });
   document.addEventListener('replay-run', ({detail}) => {
     if (picker && picker.value !== detail && [...picker.options].some(o=>o.value===detail)) {
       picker.value=detail;
@@ -51,7 +56,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json?v=split-3', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-5', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -73,14 +78,12 @@
         load();
       });
       label.append(picker);
-      const tools = make('div','trace-tools');
-      tools.append(label,document.getElementById('trace-hint'));
-      frame.before(tools);
-      const topic = new URLSearchParams(location.search).get('takeaway');
-      if (topic) selectedTakeaway = takeaways?.find(t => t.comparison?.id === topic);
+      frame.before(label);
     }
+    // Keep the question fixed when comparing teams. A run can have several excerpts.
     if (!selectedTakeaway?.evidence[picker.value]) {
-      selectedTakeaway = takeaways?.find(t => t.evidence[picker.value]);
+      if (!caseComparison) selectedTakeaway = takeaways?.find(t => t.evidence[picker.value]);
+      else if (selectedTakeaway) selectedTakeaway = caseComparison.selectRun(picker.value);
     }
     return 'openlibrary/' + encodeURIComponent(picker.value);
   }
@@ -88,7 +91,7 @@
   // Every excerpt of a run uses the same clock, lanes and event list.
   async function readExample(file,signal) {
     const read = async path => {
-      const response = await fetch('viewer/examples/' + path + '.json', {signal});
+      const response = await fetch('viewer/examples/' + path + '.json' + (path.startsWith('openlibrary/consistency/') ? '?v=trace-5' : ''), {signal});
       if (!response.ok) throw Error('Trace unavailable');
       return response.json();
     };
@@ -114,19 +117,36 @@
     const runs = await Promise.all([...runLabels.keys()].map(id=>
       readExample('openlibrary/'+encodeURIComponent(id),signal)));
     if (signal.aborted) return;
-    for (const run of runs) comparedRuns.set(run.run_id,run);
-    caseComparison = make('div','comparison-panel');
-    frame.after(caseComparison);
+    for (const run of runs) {
+      if (grouped) run.label = runLabels.get(run.run_id);
+      comparedRuns.set(run.run_id,run);
+    }
+    const previous = picker.value;
+    caseComparison = TraceComparison.mount({
+      trace,frame,picker,takeaways,runs,make,button,clockFor,grouped,
+      onChange(card,run,eventId,range) {
+        selectedTakeaway = card;
+        if (picker.value !== run) {
+          picker.value = run;
+          syncTrial();
+        }
+        return load(eventId,range);
+      },
+      onOpen() { refreshExplorer?.(); },
+      onClear() { resetSelection?.(); }
+    });
+    selectedTakeaway = caseComparison.active;
+    if (picker.value !== previous) syncTrial();
   }
 
-  async function load() {
+  async function load(eventId,range) {
     current?.abort();
     const request = current = new AbortController();
     frame.setAttribute('aria-busy', 'true');
     frame.setAttribute('aria-label', document.getElementById('scenario-name').textContent + ' timeline');
     try {
       const file = study ? await selectRun(request.signal) : trace.dataset.example;
-      if (study==='division-of-labor' && !caseComparison) {
+      if (takeaways?.[0].comparison && !caseComparison) {
         await prepareComparison(request.signal);
         if (request.signal.aborted) return;
       }
@@ -135,7 +155,7 @@
       const graph = study ? null : await MessageLinks.extractMessageLinks(example.events);
       if (request.signal.aborted) return;
       timeline.replaceChildren();
-      render(example, graph || {links:[]});
+      render(example, graph || {links:[]},eventId,range);
     } catch (error) {
       if (request.signal.aborted) return;
       console.error(error);
@@ -148,18 +168,23 @@
     }
   }
 
-  function render({events, scenario_id, presentation}, graph) {
-    const {items} = TraceModel.decorate(TraceModel.project(events), study ? null : graph);
-    const origin = TraceModel.time(events[0]), end = TraceModel.time(events.at(-1));
+  function clockFor(events) {
+    const origin = TraceModel.time(events[0]);
     // A read and the ensuing write can be only a few milliseconds apart.
     const fine = new Set();
     if (study) for (let j = 1; j < events.length; j++) {
       const t = TraceModel.time(events[j]), prev = TraceModel.time(events[j-1]);
       if (t - prev < 10) fine.add(prev).add(t);
     }
-    const stamp = time => Number(((time - origin) / 1000).toFixed(fine.has(time) ? 3 : 2)) + 's';
+    return time => Number(((time - origin) / 1000).toFixed(fine.has(time) ? 3 : 2)) + 's';
+  }
+
+  function render({events, scenario_id, presentation}, graph,eventId,initialRange) {
+    const {items} = TraceModel.decorate(TraceModel.project(events), study ? null : graph);
+    const origin = TraceModel.time(events[0]), end = TraceModel.time(events.at(-1));
+    const stamp = clockFor(events);
     const position = time => 100 * (time - origin) / (end - origin) + '%';
-    const role = id => caseComparison && id ? TraceComparison.agent(id)
+    const role = id => caseComparison && id ? TraceComparison.agent(id,grouped)
       : TraceModel.agentLabel(scenario_id, id)?.replace(/^Generalist_/, 'Generalist ') || presentation.external;
     const calls = items.filter(i => i.track === 'execution' && !i.terminal).sort((a,b) => a.start-b.start);
     // Curated excerpts can cite turn boundaries and token counts that the full
@@ -170,18 +195,24 @@
     }
     const records = items.filter(i => study ? i.track !== 'execution' && presentation.notes[i.e.event_id]
       : i.message || i.track === 'action').sort((a,b) => a.start-b.start);
-    // Keep model usage in the event list without adding an activity marker.
-    const points = records.filter(i => i.e.type !== 'message.output');
+    // A model output can be the last milestone in a revision or after closure.
+    const points = records;
     const byMessage = key => records.find(i => i.message?.key === key);
     const byCall = id => id && calls.find(i => i.e.invocation_id === id);
     const parent = i => i.track === 'execution' ? i : byCall(i.e.invocation_id);
     const title = item => presentation.notes[item.e.event_id].title;
     const byId = new Map(records.map(item => [item.e.event_id, item]));
     const marks = new Map(), lanes = new Map();
-    let selected = null;
+    const times = new Map(events.map(e=>[e.event_id,TraceModel.time(e)]));
+    let selected = null, selectedRange = null;
+    const endpoint = id => !!selectedRange && (selectedRange.from===id || selectedRange.to===id);
+    const sameRange = ({from,to}) => selectedRange?.from===from && selectedRange?.to===to;
+    function pick(item) {
+      choose(!selectedRange && selected===item ? null : item);
+    }
 
     function mark(i, cls, text) {
-      const node = button(cls,text,()=>choose(selected === i ? null : i));
+      const node = button(cls,text,()=>pick(i));
       const ticket = presentation.notes[i.e.event_id].ticket;
       node.setAttribute('aria-label',[ticket && 'Ticket '+ticket,role(i.e.agent_id),title(i),stamp(i.start)].filter(Boolean).join(' · '));
       node.setAttribute('aria-controls','event-info');
@@ -208,8 +239,23 @@
       }
       axis.append(make('span','tick end',stamp(end)));
     }
+    // Ticket-wide measurements get a separate lane. Intervals comparing
+    // an actor's action to another event sit alongside that actor's markers.
+    const intervals = grouped && selectedTakeaway
+      ? TraceFigures.intervalsFor(selectedTakeaway.comparison.id,
+        selectedTakeaway.evidence[picker.value].map(id=>byId.get(id).e)) : [];
+    const elapsedTrack = intervals.some(r=>!r.actor) ? lane('Elapsed') : null;
     lanes.set(null,lane(presentation.external));
     for (const id of presentation.agents) lanes.set(id,lane(role(id)));
+    const bands = intervals.map(range=>{
+      const band = TraceFigures.intervalMark(range,make);
+      band.addEventListener('click',()=>{
+        if (sameRange(band.dataset)) choose(null);
+        else choose(byId.get(band.dataset.from),false,band.dataset);
+      });
+      (range.actor ? lanes.get(range.actor) : elapsedTrack).append(band);
+      return {band,start:TraceModel.time(range.from),stop:TraceModel.time(range.to),focus:range.focus};
+    });
     for (const call of calls) {
       const bar = mark(call,'trace-call');
       if (takeaways) bar.title = bar.getAttribute('aria-label');
@@ -220,7 +266,8 @@
     }
     for (const i of points) {
       if (i.e.type === 'operation.failed') i.error = true;
-      const type = i.message || i.e.type === 'message.sent' ? 'message' : i.error ? 'rejected' :
+      const type = i.e.type==='message.output' ? 'output' : grouped ? TraceFigures.recordedKind(i.e) :
+        i.message || i.e.type === 'message.sent' ? 'message' : i.error ? 'rejected' :
         i.e.type === 'tool.returned' ? 'write' :
         i.e.data.mutated || i.e.type === 'task.state_changed' ? 'write' : i.e.type.startsWith('invocation.') ? 'turn' : 'read';
       const point = mark(i,'trace-point '+type);
@@ -237,9 +284,11 @@
     paths.setAttribute('aria-hidden','true');
     timeline.append(paths);
     const legend = make('div','trace-key');
-    for (const key of ['Message','Read','Write','Rejected','Turn']) {
+    if (intervals.length) TraceFigures.intervalLegend(intervals,legend,make);
+    for (const key of ['Message','Read','Write','Rejected','Turn','Output']) {
       const cls = key.toLowerCase();
-      if (study ? timeline.querySelector('.trace-point.' + cls) : key !== 'Turn') legend.append(make('span',cls,key));
+      if (study ? timeline.querySelector('.trace-point.' + cls) : !['Turn','Output'].includes(key))
+        legend.append(make('span',cls,key==='Output'?'Model output':key));
     }
     timeline.append(legend);
 
@@ -336,6 +385,8 @@
       const range = make('span','range-value');
       const rail = make('div','range-rail');
       const thumb = make('div','range-thumb');
+      const bracket = make('span','trace-bracket');
+      bracket.setAttribute('aria-hidden','true');
       const showConnection = presentation.links?.length && recordedLinks(nav);
       let highlighted = [];
       let from = origin, to = origin+(fixedWidth || span), drag = null, manual = false;
@@ -372,7 +423,7 @@
         const pixels = axis.clientWidth || 560;
         const ticks = Math.max(2,Math.min(6,Math.floor(pixels/82)));
         const seconds = [1,2,5,10,15,20,30,45,60,90,120,180,240,300].find(s=>s*1000*ticks>=width);
-        const step = fixedWidth && ticks >= 3
+        const step = fixedWidth && width===fixedWidth && ticks >= 3
           ? width / (width === 240000 && ticks >= 4 ? 4 : width === 180000 && ticks === 6 ? 6 : 3)
           : seconds ? seconds*1000 : width/ticks;
         timeline.style.setProperty('--tick',local(from+step));
@@ -383,6 +434,23 @@
           axis.append(tick);
         }
         axis.append(make('span','tick end',stamp(to)));
+        if (selectedRange && selectedRange.stop>=from && selectedRange.start<=to) {
+          const left = Math.max(from,selectedRange.start), right = Math.min(to,selectedRange.stop);
+          bracket.style.left = local(left);
+          bracket.style.width = 100*(right-left)/width+'%';
+          bracket.classList.toggle('cut-left',left!==selectedRange.start);
+          bracket.classList.toggle('cut-right',right!==selectedRange.stop);
+          axis.append(bracket);
+        }
+        for (const {band,start,stop} of bands) {
+          band.hidden = !highlighted.length || stop<=from || start>=to;
+          if (band.hidden) continue;
+          const left = Math.max(from,start), right = Math.min(to,stop);
+          band.style.left = local(left);
+          band.style.width = 100*(right-left)/width+'%';
+          band.classList.toggle('cut-left',start<from);
+          band.classList.toggle('cut-right',stop>to);
+        }
         const labelEdges = new Map();
         for (const item of calls.slice().reverse()) {
           const bar = marks.get(item);
@@ -412,14 +480,13 @@
           if (!point.hidden) point.style.left = local(item.start);
           const lane = lanes.get(item.e.agent_id);
           const rows = slots.get(lane) || [];
-          let row = rows.findIndex(last => (item.start-last)*pixels >= (fixedWidth || span)*24);
+          let row = rows.findIndex(last => (item.start-last)*pixels >= Math.max(width,fixedWidth || span)*24);
           if (row < 0) row = rows.length;
           point.style.top = (29+row*rowHeight)+'px';
           rows[row] = item.start;
           slots.set(lane,rows);
         }
-        // Excerpts without execution intervals have point events only.
-        // Fit captions between neighboring markers without implying a duration.
+        // Fit event captions between neighboring markers.
         if (takeaways && !calls.length) {
           const edges = new Map();
           for (const item of points) {
@@ -455,7 +522,10 @@
       }
       function setWindow(center,width,custom=true) {
         manual = custom;
-        width = fixedWidth || Math.min(span,Math.max(Math.ceil(minSpan),Math.round(width)));
+        // Keep the study's usual scale unless a selected interval needs more
+        // space. Panning preserves that width until another event is chosen.
+        width = fixedWidth ? Math.min(span,Math.max(fixedWidth,Math.ceil(width)))
+          : Math.min(span,Math.max(Math.ceil(minSpan),Math.round(width)));
         from = Math.max(origin,Math.min(end-width,Math.round(center-width/2)));
         to = from+width;
         paint();
@@ -469,8 +539,8 @@
         event.preventDefault();
         thumb.focus({preventScroll:true});
         const time = at(event);
-        if (to-from === span || time < from || time > to)
-          setWindow(time,to-from === span ? span*.4 : to-from);
+        if ((!fixedWidth && to-from===span) || time < from || time > to)
+          setWindow(time,to-from===span ? span*.4 : to-from);
         drag = {pointer:event.pointerId,offset:time-(from+to)/2};
         rail.setPointerCapture(event.pointerId);
       });
@@ -490,16 +560,27 @@
       return {
         paint,
         get manual() { return manual; },
-        focus(item,ids,anchor) {
+        focus(item,ids,anchor,keepWindow=false) {
           highlighted = ids;
+          if (elapsedTrack) elapsedTrack.parentElement.hidden = !ids.length;
+          for (const entry of legend.querySelectorAll('.interval-key')) entry.hidden = !ids.length;
           records.forEach((record,index) => {
             dots[index].classList.toggle('linked',ids.includes(record.e.event_id));
-            dots[index].classList.toggle('selected',record === item);
+            dots[index].classList.toggle('selected',record===item || endpoint(record.e.event_id));
           });
+          if (keepWindow) return paint();
+          if (selectedRange) {
+            const {start,stop} = selectedRange;
+            return setWindow((start+stop)/2,(stop-start)*1.12,false);
+          }
           const targets = item ? [item] : ids.map(id=>byId.get(id)).filter(Boolean);
-          if (!targets.length) return setWindow(origin,span,false);
+          if (!targets.length) return setWindow(origin,fixedWidth || span,false);
           const first = anchor?.start ?? Math.min(...targets.map(t=>t.start));
           if (fixedWidth) {
+            if (!item && !anchor && bands.length && Math.max(...targets.map(t=>t.start))-first>fixedWidth*.9) {
+              const range = bands.find(r=>r.focus) || bands[0];
+              return setWindow((range.start+range.stop)/2,fixedWidth,false);
+            }
             // Give the first linked event a little lead-in, even for long handoffs.
             const center = item ? first : first+fixedWidth*.4;
             return setWindow(center,fixedWidth,false);
@@ -537,7 +618,7 @@
       row.append(make('span','stamp',stamp(i.start)),make('span','',text));
       const ticket = presentation.notes[i.e.event_id]?.ticket;
       if (ticket) row.children[1].prepend(make('span','event-ticket','Ticket '+ticket));
-      if (i.error) row.append(make('span','denied',study === 'team-size' || caseComparison ? role(i.e.agent_id) : 'Rejected'));
+      if (i.error) row.append(make('span','denied',study === 'team-size' || study === 'division-of-labor' ? role(i.e.agent_id) : 'Rejected'));
       else row.append(make('span','actor',role(i.e.agent_id)));
       return row;
     }
@@ -596,7 +677,6 @@
     // Takeaways belong to the case. Only the current run's evidence is drawn.
     function takeawayPanel() {
       const run = picker.value;
-      const grouped = ['handoff','catalog-retries','uncertainty'].includes(study);
       const groupOf = id => runLabels.get(id)?.split(' · ')[0];
       let current = selectedTakeaway;
       document.getElementById('trace-hint').textContent = study === 'division-of-labor'
@@ -605,6 +685,7 @@
           ? 'All six tickets share one clock. Select a highlighted event to inspect it.'
           : 'Time starts at ticket arrival. Select a highlighted event to inspect it.');
       let ids = current?.evidence[run] || [];
+      let expanded = !!current;
       const left = make('div','analysis-events takeaway-list');
       const right = make('div','analysis-events takeaway-evidence');
       const inspector = make('div','analysis-copy trace-inspector');
@@ -620,13 +701,14 @@
         picker.value = id;
         syncTrial();
         await load();
-        if (picker.value === id) trace.querySelector(focus)?.focus({preventScroll:true});
+        if (picker.value === id) info.querySelector(focus)?.focus({preventScroll:true});
       }
-      const choices = takeaways.map((takeaway,index) => {
+      const choices = (caseComparison ? [] : takeaways).map((takeaway,index) => {
         const runs = Object.keys(takeaway.evidence);
         const row = button('takeaway-row',null,() => {
           const peer = grouped && runs.find(id=>groupOf(id)===groupOf(run));
           if (!runs.includes(run)) return switchRun(peer || takeaway.preferredRun || runs[0],'.takeaway-row[aria-expanded=true]',takeaway);
+          expanded = current !== takeaway || !expanded || viewport.manual || !!selected;
           const changed = current !== takeaway;
           selectedTakeaway = current = takeaway;
           ids = current.evidence[run];
@@ -634,16 +716,19 @@
           choose(null);
         });
         const detail = make('span','takeaway-detail',takeaway.detail);
-        detail.id = 'takeaway-detail-'+index;
-        row.append(make('strong','',takeaway.title),detail);
-        row.setAttribute('aria-controls',detail.id+' timeline trace-evidence');
+        row.append(make('span','takeaway-version',String(index+1).padStart(2,'0')+' · '+takeaway.label),
+          make('strong','',takeaway.title),detail);
+        row.setAttribute('aria-controls','timeline event-info');
         left.append(row);
         return {row,detail,takeaway};
       });
       const comparison = make('div','takeaway-comparison');
-      right.append(comparison);
+      if (!caseComparison || grouped) right.append(comparison);
       function updateComparison() {
-        if (caseComparison) TraceComparison.draw(caseComparison,current,[...comparedRuns.values()],make);
+        if (caseComparison) {
+          caseComparison.focusTopic(current);
+          if (!grouped) return;
+        }
         comparison.replaceChildren();
         if (!current) {
           comparison.append(make('p','trace-baseline',presentation.summary[0]));
@@ -663,6 +748,7 @@
             const tabLabel = grouped ? (peers.length > 1 ? runLabels.get(id).split(' · ')[1] : groupOf(id)) : runLabels.get(id);
             const tab = button('takeaway-run',trial ? 'Trial '+trial.number : tabLabel,() => {
               if (run !== id) return switchRun(id,'.takeaway-run[aria-pressed=true]');
+              expanded = true;
               choose(null);
             });
             if (trial) {
@@ -688,34 +774,43 @@
       const list = make('div','trace-events-list');
       right.append(list);
       const rows = records.map(item => {
-        const row = evidence(item,title(item),() => choose(selected === item ? null : item));
+        const row = evidence(item,title(item),() => pick(item));
         row.dataset.eventId = item.e.event_id;
         row.setAttribute('aria-controls','timeline trace-event-detail');
         list.append(row);
         return row;
       });
-      info.replaceChildren(left,right);
-      resetSelection = () => choose(null);
-      timeline.onclick = event => {
-        if (!event.target.closest('button,.trace-navigator')) resetSelection();
-      };
-      return item => {
+      if (caseComparison) info.replaceChildren(right);
+      else info.replaceChildren(left,right);
+      if (caseComparison) {
+        // Background clicks clear the event, leaving the current takeaway,
+        // run, time window and event list position intact.
+        resetSelection = () => { if (selected) choose(null); };
+        refreshExplorer = () => choose(selected,false,selectedRange);
+      } else {
+        resetSelection = () => { expanded=false; choose(null); };
+        timeline.onclick = event => {
+          if (!event.target.closest('button,.trace-navigator')) resetSelection();
+        };
+      }
+      return (item,keepWindow) => {
         const id = item?.e.event_id;
         choices.forEach(({row,detail,takeaway}) => {
-          const active = takeaway === current;
+          const active = expanded && takeaway === current;
           row.setAttribute('aria-expanded',String(active));
-          detail.hidden = !active;
           row.classList.toggle('related-takeaway',!active && !!takeaway.evidence[run]?.includes(id));
+          detail.hidden = !active;
         });
         records.forEach((record,index) => {
-          const linked = ids.includes(record.e.event_id);
+          const linked = expanded && ids.includes(record.e.event_id);
           marks.get(record)?.classList.toggle('takeaway-linked',linked);
           rows[index].classList.toggle('takeaway-linked',linked);
+          rows[index].classList.toggle('range-endpoint',endpoint(record.e.event_id));
           rows[index].setAttribute('aria-expanded',String(item === record));
           if (item === record) rows[index].setAttribute('aria-current','true');
           else rows[index].removeAttribute('aria-current');
         });
-        count.textContent = ids.length + ' of ' + records.length + ' linked';
+        count.textContent = expanded ? ids.length + ' of ' + records.length + ' linked' : '';
         inspector.replaceChildren();
         inspector.hidden = !item;
         if (item) {
@@ -730,27 +825,46 @@
         } else {
           list.append(inspector);
         }
+        if (keepWindow) return viewport.focus(null,expanded ? ids : [],null,true);
         const focus = current?.comparison;
         const ticket = current?.focusTicket;
         const firstCheck = ticket && presentation.links.find(link =>
           presentation.notes[link.from]?.ticket === ticket)?.firstCheck;
-        const focusId = focus?.run === run ? focus.focus : firstCheck || current?.focusEvents?.[run];
-        const anchor = !item && byId.get(focusId);
-        const target = item || anchor || records.find(record => ids.includes(record.e.event_id));
+        const focusId = focus?.run === run && focus.focus || firstCheck || current?.focusEvents?.[run];
+        const anchor = !item && expanded && byId.get(focusId);
+        const target = item || anchor || (expanded && records.find(record => ids.includes(record.e.event_id)));
         const row = rows[records.indexOf(target)] || (item && inspector);
+        list.style.height = '';
+        list.style.paddingBottom = '';
+        if (row && !item) {
+          // A short run can end just below the first linked event. Allow the
+          // list to scroll that row to the top without moving the whole page.
+          const height = list.clientHeight;
+          const extra = row.offsetTop + height - list.scrollHeight;
+          if (extra > 0) {
+            list.style.height = height+'px';
+            list.style.paddingBottom = extra+'px';
+          }
+        }
         list.scrollTop = row ? Math.max(0,row.offsetTop-(item ? list.clientHeight*.25 : 0)) : 0;
-        viewport.focus(item,ids,anchor || null);
+        viewport.focus(item,expanded ? ids : [],anchor || null);
       };
     }
-    function choose(i, restoreFocus=false) {
+    function choose(i, restoreFocus=false,range=null) {
       const before = selected;
       selected = i;
+      // A harness end has a timestamp but no separate row in the event list.
+      // Resolve both bounds from the run, independently of the visible marks.
+      selectedRange = range && {from:range.from,to:range.to,
+        start:times.get(range.from),stop:times.get(range.to)};
+      caseComparison?.selectEvent(picker.value,i?.e.event_id,selectedRange);
+      for (const {band} of bands) band.setAttribute('aria-pressed',String(sameRange(band.dataset)));
       for (const [item,node] of marks) {
-        node.setAttribute('aria-pressed',String(i===item));
+        node.setAttribute('aria-pressed',String(i===item || endpoint(item.e.event_id)));
         node.classList.toggle('related',!!i && parent(i)===item);
       }
       if (updateTakeaways) {
-        updateTakeaways(i);
+        updateTakeaways(i,!!caseComparison && !!before && !i);
         return;
       }
       viewport?.focus(i,[]);
@@ -768,17 +882,21 @@
     const viewport = study ? timeNavigator() : null;
     const updateTakeaways = takeaways && takeawayPanel();
     drawLinks = viewport ? viewport.paint : showPaths;
-    choose(null);
+    choose(byId.get(eventId) || calls.find(call=>call.e.event_id===eventId) || null,false,initialRange);
   }
 
   // Wait for the embedded replay before positioning either section below it.
   const firstTrace = load();
   const section = location.hash;
-  if (['#discussion','#case-trace','#event-info'].includes(section)) {
+  if (['#discussion','#case-trace','#event-info','#trace-explorer','#trace-evidence'].includes(section)) {
     const ready = document.readyState === 'complete' ? Promise.resolve()
       : new Promise(resolve => window.addEventListener('load',resolve,{once:true}));
     Promise.all([ready,firstTrace]).then(() => requestAnimationFrame(() => {
-      if (location.hash === section) document.getElementById(section.slice(1))?.scrollIntoView({behavior:'instant'});
+      if (location.hash !== section) return;
+      const target = document.getElementById(section.slice(1));
+      const explorer = target?.closest('details');
+      if (explorer) explorer.open = true;
+      target?.scrollIntoView({behavior:'instant'});
     }));
   }
 })();

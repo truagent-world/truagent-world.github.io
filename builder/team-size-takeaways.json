@@ -45,6 +45,10 @@
         "a5395186-b216-4f03-812f-37a33f4f305b",
         "fc16a640-1e0d-443d-8e06-88a234df8965"
       ]
+    },
+    "comparison": {
+      "id": "queue-time",
+      "run": "OLP251f14cf0e08425d_1"
     }
   },
   {
@@ -92,6 +96,10 @@
         "dsh:session-5b20a226-4712-44fa-b533-f0c92e9c5900:167",
         "dsh:session-50a99f4b-f546-409d-90db-bff8ad80495b:182"
       ]
+    },
+    "comparison": {
+      "id": "claims",
+      "run": "OLP58f6bb5f832d4e1e_1"
     }
   }
 ]

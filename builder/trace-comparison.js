@@ -11,7 +11,7 @@ const TraceComparison = (() => {
   };
   const names = {Contributor:'Contributor', LIT:'Trainee', ImportOp:'Importer',
     SuperLib:'Lead librarian', Maintainer:'Maintainer'};
-  const agent = id => names[id] || id.replace('Generalist_','Agent ');
+  const agent = (id,grouped) => grouped ? TraceFigures.recordedActor(id) : names[id] || id.replace('Generalist_','Agent ');
 
   function series(example,card) {
     const {events,presentation,run_id} = example;
@@ -93,7 +93,7 @@ const TraceComparison = (() => {
     return {origin:claimed,lanes,value:seconds(claimed,closed),unit:'s'};
   }
 
-  function draw(host,card,runs,make) {
+  function drawTeams(card,runs,make) {
     const teams = runs.map(run=>series(run,card));
     const {step,caption:axisCaption} = views[card.comparison.id];
     const end = Math.max(...teams.flatMap(team=>[...team.lanes.values()].flat()
@@ -132,7 +132,8 @@ const TraceComparison = (() => {
         for (const [i,mark] of marks.entries()) {
           const {kind,from,to,label,side} = mark;
           const at = time(from)-time(origin);
-          const node = make('span','comparison-mark '+kind);
+          const node = make('button','comparison-mark '+kind);
+          node.type = 'button';
           node.style.left = percent(at);
           node.style.width = percent(time(to)-time(from));
           node.dataset.from = from.event_id;
@@ -142,7 +143,6 @@ const TraceComparison = (() => {
           node.title = kind==='failure' ? agent(id)+' · Ticket '+label.slice(1)+' · '+start
             : label+' · '+start+(to===from?'':' – '+stop);
           node.setAttribute('aria-label',node.title);
-          node.setAttribute('role','img');
           if (kind==='failure') {
             // Separate the two close attempts without moving either in time.
             const near = other => other && Math.abs(time(other.from)-time(from))<scale*100;
@@ -157,9 +157,184 @@ const TraceComparison = (() => {
       }
       figure.append(team);
     });
-    host.replaceChildren(figure);
+    return figure;
   }
-  return {draw,series,agent};
+
+  function mount({trace,frame,picker,takeaways,runs,make,button,clockFor,grouped,onChange,onOpen,onClear}) {
+    const paired = Object.hasOwn(views,takeaways[0].comparison.id);
+    const cards = paired ? Object.keys(views).map(id=>takeaways.find(t=>t.comparison.id===id)) : takeaways;
+    const params = new URLSearchParams(location.search);
+    const defaultRun = card => card.comparison.run || card.preferredRun || Object.keys(card.evidence)[0];
+    // Keep a paired experiment on the same round when the topic changes.
+    function topicRun(card) {
+      if (!grouped) return defaultRun(card);
+      if (card.evidence[picker.value]) return picker.value;
+      const group = id => runs.find(r=>r.run_id===id)?.label.split(' · ')[0];
+      return Object.keys(card.evidence).find(id=>group(id)===group(picker.value)) || defaultRun(card);
+    }
+    const forRun = id => cards.find(card=>card.evidence[id]);
+    const heading = document.getElementById('trace-heading');
+    const hint = document.getElementById('trace-hint');
+    const top = make('div','comparison-head');
+    const tabs = make('div','comparison-tabs');
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','Takeaways');
+    tabs.dataset.count = cards.length;
+    const panel = make('div','comparison-panel');
+    const source = make('div','trace-source');
+    const locationLabel = make('span','trace-location');
+    const selection = make('div','trace-selection');
+    const eventLabel = make('span','trace-location');
+    const instruction = 'Select a marker to inspect an event or a bar to see both endpoints in the full trace.';
+    const sources = new Map();
+    for (const run of runs) {
+      const label = [...picker.options].find(option=>option.value===run.run_id).textContent;
+      const events = new Map();
+      const stamp = clockFor(run.events);
+      for (const e of run.events) {
+        const note = run.presentation.notes[e.event_id];
+        if (!note && e.type!=='harness.ended') continue;
+        const ticket = note?.ticket ? 'Ticket '+note.ticket+' · ' : '';
+        const role = e.agent_id ? agent(e.agent_id,grouped) : run.presentation.external;
+        const title = ticket+(note?.title || 'Activity ended');
+        events.set(e.event_id,{label,stamp:stamp(time(e)),role,title});
+      }
+      sources.set(run.run_id,events);
+    }
+    const footer = make('div','comparison-footer');
+    const explorer = make('details','comparison-explorer');
+    const summary = make('summary','','Explore trace and events');
+    const controls = make('div','comparison-controls');
+    const filter = make('label','trace-picker','Highlight');
+    const select = make('select');
+    select.add(new Option('All events',''));
+    cards.forEach((card,i)=>select.add(new Option(card.label,String(i))));
+    filter.append(select);
+    controls.append(picker.parentElement,filter);
+    const back = button('comparison-back','↑ Back to excerpt',()=>{
+      explorer.open=false;
+      const target = panel.querySelector('.source-selected');
+      (target || tabs.querySelector('[aria-pressed=true]'))?.focus({preventScroll:true});
+      if (target) target.scrollIntoView({block:'center',inline:'nearest'});
+      else top.scrollIntoView({block:'start'});
+    });
+    source.append(locationLabel);
+    selection.append(eventLabel,back);
+    explorer.append(summary,hint,controls,selection,frame);
+    top.append(heading,tabs);
+    trace.append(top,panel,footer,explorer);
+    panel.id = 'comparison-panel';
+    panel.setAttribute('aria-live','polite');
+    explorer.id = 'trace-explorer';
+    explorer.addEventListener('toggle',()=>{ if (explorer.open) onOpen(); });
+    let active, selectedText, selectedMarker, targets=[];
+    const eventFor = marker => marker.dataset.target || marker.dataset.from;
+    function describe(run,id,range) {
+      if (!id) return '';
+      const events = sources.get(run);
+      const start = events.get(range?.from || id);
+      if (!range) return [start.label,start.stamp,start.role,start.title].join(' · ');
+      const end = events.get(range.to);
+      return [start.label,start.stamp+' – '+end.stamp,start.title+' → '+end.title].join(' · ');
+    }
+    function selectEvent(run,id,range) {
+      const fullText = describe(run,id,range);
+      // Overlapping bars can share a start, so match both endpoints.
+      const matches = marker => marker.dataset.run===run && (range
+        ? marker.dataset.from===range.from && marker.dataset.to===range.to
+        : eventFor(marker)===id || marker.dataset.members?.split(' ').includes(id));
+      if (!selectedMarker || !matches(selectedMarker)) {
+        selectedMarker = targets.find(m=>m.classList.contains('trace-point') && matches(m)) || targets.find(matches);
+      }
+      for (const marker of targets) marker.classList.toggle('source-selected',marker===selectedMarker);
+      selectedText = selectedMarker ? fullText : null;
+      locationLabel.textContent = selectedText || instruction;
+      eventLabel.textContent = fullText || 'Select a marker or an event to inspect it.';
+      summary.textContent = 'Explore trace and events · '+(select.value===''?'All events':active.label);
+    }
+    document.addEventListener('click',event=>{
+      if (event.target.closest('button,a,input,select,option,label,summary,.trace-navigator,[role="slider"]')) return;
+      onClear();
+    });
+    async function inspect(run,eventId,range) {
+      explorer.open = true;
+      focusTopic(active);
+      await onChange(active,run,eventId,range);
+      if (!explorer.open || picker.value!==run) return;
+      summary.focus({preventScroll:true});
+      summary.scrollIntoView({block:'start',behavior:'instant'});
+      // On a short screen the selected agent may still be below the fold.
+      const target = frame.querySelector('[aria-pressed=true][data-event-id]');
+      if (target && target.getBoundingClientRect().bottom>innerHeight-32)
+        target.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    function linkMarkers(figure) {
+      targets = [...figure.querySelectorAll('button')];
+      for (const marker of targets) {
+        let parent=marker.parentElement;
+        while (parent && !parent.dataset.run) parent=parent.parentElement;
+        const run = parent.dataset.run;
+        const id = eventFor(marker);
+        const {from,to} = marker.dataset;
+        const range = from!==to ? {from,to} : null;
+        const text = describe(run,id,range);
+        marker.dataset.run=run;
+        marker.title = (marker.dataset.members ? marker.textContent+' · View first in full trace · ' : 'View in full trace · ')+text;
+        marker.setAttribute('aria-label',marker.title);
+        marker.setAttribute('aria-controls',explorer.id);
+        const preview = ()=>{locationLabel.textContent=text;};
+        const restore = ()=>{locationLabel.textContent=selectedText || instruction;};
+        marker.addEventListener('pointerenter',preview);
+        marker.addEventListener('pointerleave',restore);
+        marker.addEventListener('focus',preview);
+        marker.addEventListener('blur',restore);
+        marker.addEventListener('click',()=>{
+          selectedMarker=marker;
+          inspect(run,id,range);
+        });
+      }
+    }
+    function focusTopic(card) {
+      select.value = card ? String(cards.indexOf(card)) : '';
+    }
+    function show(card) {
+      if (card===active) return focusTopic(card);
+      const figure = paired ? drawTeams(card,runs,make) : TraceFigures.draw(card,runs,make,undefined,cards);
+      active = card;
+      tabs.querySelectorAll('button').forEach((tab,i)=>tab.setAttribute('aria-pressed',String(card===cards[i])));
+      linkMarkers(figure);
+      panel.replaceChildren(make('h3','',card.title),make('p','',card.detail),source,figure);
+      selectEvent();
+      focusTopic(card);
+    }
+    cards.forEach((card,i)=>{
+      const tab = button('comparison-tab',null,()=>{
+        show(card);
+        onChange(card,topicRun(card));
+      });
+      tab.append(make('span','',String(i+1).padStart(2,'0')),make('strong','',card.label));
+      tab.setAttribute('aria-controls',panel.id);
+      tabs.append(tab);
+    });
+    const jump = button('comparison-jump','View in trace',()=>{
+      inspect(active.evidence[picker.value] ? picker.value : defaultRun(active));
+    });
+    jump.setAttribute('aria-controls',explorer.id);
+    footer.append(jump);
+    select.addEventListener('change',()=>{
+      const card = cards[select.value];
+      if (card) show(card);
+      onChange(card,!card || card.evidence[picker.value] ? picker.value : topicRun(card));
+    });
+    const requested = params.get('trace');
+    show(cards.find(c=>c.comparison.id===params.get('takeaway')) || forRun(requested) || cards[0]);
+    picker.value = active.evidence[requested] ? requested : topicRun(active);
+    return {get active() { return active; },focusTopic,selectEvent,selectRun(id) {
+      if (!active.evidence[id]) show(forRun(id));
+      return active;
+    }};
+  }
+  return {mount,series,agent};
 })();
 
 if (typeof module!=='undefined') module.exports = TraceComparison;

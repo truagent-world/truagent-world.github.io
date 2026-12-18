@@ -53,7 +53,21 @@
         "ebc3d719-02dd-417e-8f55-67248ef66bad"
       ]
     },
-    "preferredRun": "picks1214b-dup-b"
+    "preferredRun": "picks1214b-dup-b",
+    "comparison": {
+      "id": "one-change",
+      "tokens": {
+        "picks1214a-dup-a": 90780,
+        "picks1214a-dup-b": 394462,
+        "picks1214a-dup-c": 226433,
+        "picks1214b-dup-a": 90105,
+        "picks1214b-dup-b": 342442,
+        "picks1214b-dup-c": 276032,
+        "picks1214c-dup-a": 97659,
+        "picks1214c-dup-b": 253894,
+        "picks1214c-dup-c": 259943
+      }
+    }
   },
   {
     "label": "Overlap",
@@ -80,7 +94,10 @@
         "b263af47-b621-4270-a735-beeaea69b5bf"
       ]
     },
-    "preferredRun": "picks1214b-dup-b"
+    "preferredRun": "picks1214b-dup-b",
+    "comparison": {
+      "id": "overlap"
+    }
   },
   {
     "label": "Late request",
@@ -105,6 +122,9 @@
         "ebc3d719-02dd-417e-8f55-67248ef66bad",
         "89dbc79b-5052-4d77-86ff-adaf1dd6b9a8"
       ]
+    },
+    "comparison": {
+      "id": "late-request"
     }
   }
 ]

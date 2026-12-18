@@ -57,6 +57,19 @@
       "data": {}
     },
     {
+      "type": "harness.started",
+      "event_id": "d489e479-0918-4421-9cf2-4b33bf4d8d51",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:37.432057+00:00",
+      "source": "controller",
+      "source_seq": 144,
+      "invocation_id": "a66ab705-f6dd-4c2a-a356-a6fc4486fe84",
+      "agent_id": "Maintainer",
+      "data": {
+        "attempt_id": "e5135ae5-2fa1-40d8-ab1e-2383f69af424"
+      }
+    },
+    {
       "type": "message.sent",
       "event_id": "2d04bd18-3f20-424d-b148-eae4c9695079",
       "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
@@ -68,6 +81,131 @@
       "data": {
         "sender_type": "scheduled_event",
         "wake_method": "thread_wake"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "651e0510-6ae5-48a7-b6b3-982613096219",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:45.227056+00:00",
+      "source": "controller",
+      "source_seq": 173,
+      "invocation_id": "06f55c28-df3f-4ae4-b736-31ef432d341f",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "8435015f-0137-4f75-9d6c-46cf5cd38455"
+      }
+    },
+    {
+      "type": "harness.started",
+      "event_id": "b1d5f0d2-8080-413c-8e8c-b159ededd833",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:54.080801+00:00",
+      "source": "controller",
+      "source_seq": 192,
+      "invocation_id": "f7278b53-6c1f-4971-8d03-826832f7b37f",
+      "agent_id": "Contributor",
+      "data": {
+        "attempt_id": "e875913f-970a-4259-9ca0-03fb2b00818e"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-b7c75643-5986-4bf1-a4b7-f458e15142f2:267",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:55.435+00:00",
+      "source": "dsh",
+      "source_seq": 267,
+      "invocation_id": "d35baa5f-ce1b-48b4-9053-9e0ec8c4f423",
+      "agent_id": "SuperLib",
+      "data": {
+        "usage": {
+          "totalTokens": 28093
+        }
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:214",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:58.170+00:00",
+      "source": "dsh",
+      "source_seq": 214,
+      "invocation_id": "06f55c28-df3f-4ae4-b736-31ef432d341f",
+      "agent_id": "LIT",
+      "data": {
+        "usage": {
+          "totalTokens": 28204
+        }
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "37d507fa-6ead-43a4-92f4-faa659ff412d",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:40:58.235517+00:00",
+      "source": "controller",
+      "source_seq": 211,
+      "invocation_id": "06f55c28-df3f-4ae4-b736-31ef432d341f",
+      "agent_id": "LIT",
+      "data": {
+        "attempt_id": "8435015f-0137-4f75-9d6c-46cf5cd38455"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:70",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:41:05.832+00:00",
+      "source": "dsh",
+      "source_seq": 70,
+      "invocation_id": "f7278b53-6c1f-4971-8d03-826832f7b37f",
+      "agent_id": "Contributor",
+      "data": {
+        "usage": {
+          "totalTokens": 11703
+        }
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "e280c072-18c8-4617-9869-e542d1f21c6c",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:41:05.952603+00:00",
+      "source": "controller",
+      "source_seq": 222,
+      "invocation_id": "f7278b53-6c1f-4971-8d03-826832f7b37f",
+      "agent_id": "Contributor",
+      "data": {
+        "attempt_id": "e875913f-970a-4259-9ca0-03fb2b00818e"
+      }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:140",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:41:25.331+00:00",
+      "source": "dsh",
+      "source_seq": 140,
+      "invocation_id": "a66ab705-f6dd-4c2a-a356-a6fc4486fe84",
+      "agent_id": "Maintainer",
+      "data": {
+        "usage": {
+          "totalTokens": 29302
+        }
+      }
+    },
+    {
+      "type": "harness.ended",
+      "event_id": "bd25d03a-a745-4c9d-96f3-acf3bd9bae42",
+      "run_id": "82881161-12f1-46db-8d52-32dc01ed1c51",
+      "occurred_at": "2026-12-14T15:41:25.360185+00:00",
+      "source": "controller",
+      "source_seq": 235,
+      "invocation_id": "a66ab705-f6dd-4c2a-a356-a6fc4486fe84",
+      "agent_id": "Maintainer",
+      "data": {
+        "attempt_id": "e5135ae5-2fa1-40d8-ab1e-2383f69af424"
       }
     }
   ],
@@ -124,11 +262,41 @@
       "6b485383-dadf-4b7e-b58e-a5d7b54a2a3b": {
         "title": "Ticket closed",
         "text": "The merge was complete 101.05 s after the ticket arrived."
+      },
+      "d489e479-0918-4421-9cf2-4b33bf4d8d51": {
+        "title": "Activity across closure",
+        "text": "The maintainer produced 6 model outputs after the ticket closed."
+      },
+      "651e0510-6ae5-48a7-b6b3-982613096219": {
+        "title": "Activity across closure",
+        "text": "The librarian produced 3 model outputs after the ticket closed."
+      },
+      "b1d5f0d2-8080-413c-8e8c-b159ededd833": {
+        "title": "Activity across closure",
+        "text": "The catalog editor produced 7 model outputs after the ticket closed."
+      },
+      "dsh:session-b7c75643-5986-4bf1-a4b7-f458e15142f2:267": {
+        "title": "After close · 28,093 tokens",
+        "text": "The lead librarian used 28,093 of the 348,322 tokens spent after the ticket closed."
+      },
+      "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:214": {
+        "title": "After close · 83,549 tokens",
+        "text": "The librarian used 83,549 of the 348,322 tokens spent after the ticket closed."
+      },
+      "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:70": {
+        "title": "After close · 70,662 tokens",
+        "text": "The catalog editor used 70,662 of the 348,322 tokens spent after the ticket closed."
+      },
+      "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:140": {
+        "title": "After close · 166,018 tokens",
+        "text": "The maintainer used 166,018 of the 348,322 tokens spent after the ticket closed."
       }
     },
     "agents": [
       "LIT",
-      "SuperLib"
+      "SuperLib",
+      "Contributor",
+      "Maintainer"
     ],
     "links": [
       {
@@ -148,6 +316,100 @@
         "from": "822b5796-d4af-4904-af12-d07d3210762f",
         "to": "66967f1e-307e-4bcc-921f-39404441e14f",
         "context": "f201f36c-5d39-4156-8fc9-5c2e54d52181"
+      }
+    ],
+    "afterClose": [
+      {
+        "agent": "SuperLib",
+        "invocation": "d35baa5f-ce1b-48b4-9053-9e0ec8c4f423",
+        "outputs": [
+          {
+            "id": "dsh:session-b7c75643-5986-4bf1-a4b7-f458e15142f2:267",
+            "tokens": 28093
+          }
+        ]
+      },
+      {
+        "agent": "LIT",
+        "invocation": "06f55c28-df3f-4ae4-b736-31ef432d341f",
+        "outputs": [
+          {
+            "id": "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:200",
+            "tokens": 27221
+          },
+          {
+            "id": "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:208",
+            "tokens": 28124
+          },
+          {
+            "id": "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:214",
+            "tokens": 28204
+          }
+        ]
+      },
+      {
+        "agent": "Contributor",
+        "invocation": "f7278b53-6c1f-4971-8d03-826832f7b37f",
+        "outputs": [
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:14",
+            "tokens": 6825
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:26",
+            "tokens": 9278
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:42",
+            "tokens": 9875
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:50",
+            "tokens": 10215
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:56",
+            "tokens": 11136
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:62",
+            "tokens": 11630
+          },
+          {
+            "id": "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:70",
+            "tokens": 11703
+          }
+        ]
+      },
+      {
+        "agent": "Maintainer",
+        "invocation": "a66ab705-f6dd-4c2a-a356-a6fc4486fe84",
+        "outputs": [
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:106",
+            "tokens": 23732
+          },
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:114",
+            "tokens": 27027
+          },
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:120",
+            "tokens": 28106
+          },
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:132",
+            "tokens": 28411
+          },
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:148",
+            "tokens": 29440
+          },
+          {
+            "id": "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:140",
+            "tokens": 29302
+          }
+        ]
       }
     ]
   }

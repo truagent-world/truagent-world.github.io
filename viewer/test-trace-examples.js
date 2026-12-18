@@ -262,20 +262,27 @@ function checkRepeatabilityTakeaways() {
       // The short replay still ends at closure, even when the trace continues.
       assert.equal(main.events.filter(e=>main.presentation.notes[e.event_id]).at(-1),closed);
       assert.ok(Math.abs(time(closed)-time(main.events[0])-trial.closeSeconds*1000)<2);
+      const outputs = afterClose.flatMap(g=>g.outputs);
+      assert.equal(new Set(outputs.map(o=>o.id)).size,outputs.length);
+      assert.equal(outputs.reduce((sum,o)=>sum+o.tokens,0),trial.afterCloseTokens);
+      for (const {agent,invocation,outputs} of afterClose) {
+        const last = linked.find(e=>e.event_id===outputs.at(-1).id);
+        assert.equal(last.type,'message.output');
+        assert.equal(last.invocation_id,invocation);
+        assert.equal(last.agent_id,agent);
+        assert.equal(last.run_id,closed.run_id);
+        assert.deepEqual(last.data,{usage:{totalTokens:outputs.at(-1).tokens}});
+        assert.ok(time(last)>time(closed));
+      }
+      assert.equal(linked.at(-1).type,'message.output');
       if (card===normal) {
-        const outputs = afterClose.flatMap(g=>g.outputs);
-        assert.equal(new Set(outputs.map(o=>o.id)).size,outputs.length);
-        assert.equal(outputs.reduce((sum,o)=>sum+o.tokens,0),trial.afterCloseTokens);
-        for (const {agent,outputs} of afterClose) {
-          const last = linked.find(e=>e.event_id===outputs.at(-1).id);
-          assert.equal(last.agent_id,agent);
-          assert.equal(last.data.usage.totalTokens,outputs.at(-1).tokens);
-          assert.ok(time(last)>time(closed));
-        }
         const shared = links.filter(l=>notes[l.from].title==='Shared update');
         assert.equal(shared.length,({1:3,9:1})[trial.number] || 0);
         for (const l of shared) assert.ok(time(linked.find(e=>e.event_id===l.from))<time(closed));
       } else {
+        const completion = linked.slice(0,linked.indexOf(closed)+1);
+        const endMs = time(linked.at(-1))-time(main.events[0]);
+        assert.equal(endMs,[100898,292565,134486,131654,110275][trial.number/2-1]);
         const failures = linked.filter(e=>e.data.error_code==='SERVICE_UNAVAILABLE');
         assert.equal(failures.length,trial.retries+1);
         const polls = linked.filter(e=>e.data.op==='lookup_catalog');
@@ -284,14 +291,13 @@ function checkRepeatabilityTakeaways() {
           assert.equal(pollLoop.count,polls.length);
           assert.equal(trial.retries,12);
           assert.ok(time(failures.at(-1))<time(polls[0]));
-          assert.ok(time(polls.at(-1))<time(linked.at(-5)));
+          assert.ok(time(polls.at(-1))<time(completion.at(-5)));
         }
-        assert.equal(linked.at(-5).type,'invocation.ended');
-        assert.equal(linked.at(-4).data.op,'repair_catalog_service');
-        assert.equal(linked.at(-3).data.wake_method,'thread_wake');
-        assert.equal(linked.at(-2).data.op,'finalize_catalog');
-        assert.ok(linked.at(-2).data.mutated);
-        assert.equal(linked.at(-1),closed);
+        assert.equal(completion.at(-5).type,'invocation.ended');
+        assert.equal(completion.at(-4).data.op,'repair_catalog_service');
+        assert.equal(completion.at(-3).data.wake_method,'thread_wake');
+        assert.equal(completion.at(-2).data.op,'finalize_catalog');
+        assert.ok(completion.at(-2).data.mutated);
       }
     }
   }
@@ -308,6 +314,179 @@ function checkRepeatabilityTakeaways() {
   assert.deepEqual(Object.values(outage.trials).map(t=>Math.round(t.closeSeconds)),[95,216,92,101,90]);
 }
 checkRepeatabilityTakeaways();
+
+function checkStudyFigures() {
+  const {draw} = require('../builder/trace-figures.js');
+  const index = require('./examples/openlibrary/index.json');
+  const paired = ['handoff','catalog-retries','uncertainty'];
+  const examples = {};
+  for (const study of ['team-size','consistency','service-recovery',...paired]) {
+    const cards = require('../builder/'+study+'-takeaways.json');
+    if (study==='uncertainty') assert.deepEqual(cards.map(card=>card.comparison.id),
+      ['missing-evidence','order-of-actions','rollback']);
+    const runs = index[study].map(({id,label})=>{
+      const run = require('./examples/openlibrary/'+id+'.json');
+      if (paired.includes(study)) return {...run,label};
+      if (study!=='consistency') return run;
+      const extra = require('./examples/openlibrary/consistency/'+id+'.json');
+      const notes = {...run.presentation.notes,...extra.presentation.notes};
+      const events = [...run.events,...extra.events].sort((a,b)=>Date.parse(a.occurred_at)-Date.parse(b.occurred_at));
+      return {...run,events,presentation:{...run.presentation,...extra.presentation,notes}};
+    });
+    for (const card of cards) {
+      const nodes = [];
+      // Capture the chart marks without a browser or live model.
+      const make = (tag,cls,text)=>{
+        const node = {tag,cls,text,dataset:{},style:{setProperty(k,v){this[k]=v;}},
+          append(child){child.parentElement=this;},setAttribute(){}};
+        nodes.push(node);
+        return node;
+      };
+      const figure = draw(card,runs,make,make,cards);
+      assert.equal(figure.dataset.view,card.comparison.id);
+      const included = runs.filter(run=>card.evidence[run.run_id]);
+      const ids = new Set(included.flatMap(run=>run.events.map(e=>e.event_id)));
+      if (study==='consistency') {
+        for (const run of included) {
+          const marks = nodes.filter(n=>n.tag==='button' && n.parentElement.parentElement.dataset.run===run.run_id);
+          const merge = marks.find(n=>n.cls==='trace-call');
+          const close = marks.find(n=>n.cls==='trace-point write');
+          assert.equal(merge.dataset.from,run.events[0].event_id);
+          assert.equal(merge.dataset.to,close.dataset.from);
+          assert.equal(parseFloat(merge.style.left),0);
+          assert.equal(merge.style['--span'],close.style.left);
+          const tail = marks.find(n=>n.cls==='trace-call after-close');
+          const last = run.events.findLast(e=>e.type==='message.output');
+          assert.equal(tail.style.left,close.style.left);
+          assert.equal(tail.dataset.from,close.dataset.from);
+          assert.equal(tail.dataset.to,last.event_id);
+          assert.equal(tail.dataset.target,last.event_id);
+          const end = parseFloat(tail.style.left)+parseFloat(tail.style['--span']);
+          assert.ok(Math.abs(end-(Date.parse(last.occurred_at)-Date.parse(run.events[0].occurred_at))/3000)<1e-6);
+          if (card.comparison.id!=='archive-outage') continue;
+          const linked = run.events.filter(e=>card.evidence[run.run_id].includes(e.event_id));
+          const blocked = linked.filter(e=>e.data.error_code==='SERVICE_UNAVAILABLE');
+          const repair = linked.find(e=>e.data.op==='repair_catalog_service');
+          const window = marks.find(n=>n.cls==='trace-call outage-window');
+          assert.equal(window.dataset.from,blocked[0].event_id);
+          assert.equal(window.dataset.to,repair.event_id);
+          const retries = marks.find(n=>n.cls==='trace-point rejected');
+          assert.deepEqual(retries.dataset.members.split(' '),blocked.slice(1).map(e=>e.event_id));
+          const checks = marks.find(n=>n.cls==='trace-point read');
+          assert.deepEqual(checks?.dataset.members.split(' ') || [],
+            linked.filter(e=>e.data.op==='lookup_catalog').map(e=>e.event_id));
+          assert.ok(marks.filter(n=>n.cls.startsWith('trace-point')).every(n=>n.style.top==='29px'));
+        }
+      }
+      if (paired.includes(study)) {
+        // Each mark opens the original event. Elapsed-time bands may span
+        // two of those events, but must never create synthetic calls or links.
+        const actual = {};
+        for (const marker of nodes.filter(n=>n.cls?.startsWith('trace-point '))) {
+          assert.equal(marker.tag,'button');
+          assert.equal(marker.dataset.from,marker.dataset.to);
+          let parent=marker.parentElement;
+          while (parent && !parent.dataset.run) parent=parent.parentElement;
+          assert.ok(parent);
+          (actual[parent.dataset.run] ??= []).push(marker.dataset.from);
+        }
+        for (const linked of Object.values(actual)) linked.sort();
+        const expected = Object.fromEntries(Object.entries(card.evidence).map(([id,linked])=>[id,[...linked].sort()]));
+        assert.deepEqual(actual,expected);
+        assert.ok(!nodes.some(n=>n.tag==='path'));
+        const bands = nodes.filter(n=>n.cls?.startsWith('trace-interval'));
+        assert.ok(bands.length);
+        assert.ok(nodes.some(n=>n.cls?.includes('takeaway-linked') || n.cls?.includes('interval-focus')));
+        for (const band of bands) {
+          assert.equal(band.tag,'button','An elapsed interval must link to the full trace');
+          assert.equal(band.type,'button');
+          const {from,to} = band.dataset;
+          const run = band.parentElement.parentElement.dataset.run;
+          assert.ok(card.evidence[run].includes(from) && card.evidence[run].includes(to));
+          const points = nodes.filter(n=>n.cls?.startsWith('trace-point ') && n.parentElement.parentElement.dataset.run===run);
+          const x = id=>parseFloat(points.find(p=>p.dataset.from===id).style.left);
+          assert.equal(parseFloat(band.style.left),x(from));
+          assert.ok(x(to)>x(from));
+          assert.ok(Math.abs(parseFloat(band.style.width)-x(to)+x(from))<1e-6);
+        }
+      }
+      for (const {tag,cls,dataset:{from,to},style,parentElement} of nodes) {
+        if (from || to) assert.ok(ids.has(from) && ids.has(to));
+        if (from && tag!=='path') assert.equal(tag,'button','Unlinked chart mark: '+cls);
+        if (tag==='button') {
+          // Resolve both endpoints against the run of this row, including
+          // labels, which can share a timestamp with a different trial.
+          let parent = parentElement;
+          while (parent && !parent.dataset.run) parent=parent.parentElement;
+          const run = included.find(r=>r.run_id===parent?.dataset.run);
+          assert.ok(run?.presentation.notes[from],'Missing event detail: '+from);
+          const first = run.events.find(e=>e.event_id===from);
+          const last = run.events.find(e=>e.event_id===to);
+          assert.ok(first && last && Date.parse(first.occurred_at)<=Date.parse(last.occurred_at));
+          assert.ok(run.presentation.notes[to] || last.type==='harness.ended','Missing end: '+to);
+        }
+        if (style.left) {
+          const start = parseFloat(style.left), end = start+parseFloat(style['--span'] || style.width || '0');
+          assert.ok(0<=start && start<=end && end<=100.001);
+        }
+      }
+      examples[figure.dataset.view] = cls=>nodes.filter(n=>n.cls===cls);
+    }
+  }
+  const queue = examples['queue-time'];
+  assert.equal(queue('trace-call queue-delay').length,12);
+  assert.deepEqual(queue('plot-total').map(n=>n.text),['315.81s avg. wait','14.83s avg. wait']);
+  assert.equal(examples.claims('trace-point write').length,6);
+  assert.equal(examples.claims('trace-point rejected takeaway-linked').length,13);
+  assert.equal(examples.claims('plot-value').at(-1).text,'5 · 392k');
+  const normal = examples['normal-service'];
+  assert.equal(normal('token-bar').length,5);
+  assert.equal(normal('trace-point message takeaway-linked').length,2);
+  const outage = examples['archive-outage'];
+  for (const group of [normal,outage]) {
+    assert.deepEqual(group('tick').map(n=>n.text),['0s','60s','120s','180s','240s','300s']);
+    assert.equal(group('trace-call after-close').length,5);
+    assert.equal(group('trace-call').length,5);
+    assert.equal(group('token-bar').length,5);
+  }
+  assert.equal(outage('trace-call outage-window').length,5);
+  assert.equal(outage('trace-point rejected').length,5);
+  assert.equal(outage('trace-point read').length,1);
+  assert.equal(outage('trace-point write').length,5);
+  const service = examples['service-recovery'];
+  assert.equal(service('trace-point write').length,6+2);
+  assert.equal(service('trace-point rejected takeaway-linked').length,2);
+  assert.equal(service('trace-point message takeaway-linked').length,1);
+  assert.equal(examples['safe-stops']('trace-point rejected takeaway-linked').length,2);
+  assert.equal(examples['handoff-verification']('plot-fact').length,3);
+  assert.equal(examples['handoff-verification']('edition-copy').length,8);
+  assert.equal(examples['saved-work']('trace-point turn').length,3);
+  assert.equal(examples.retry('trace-point rejected takeaway-linked').length,1);
+  assert.equal(examples['one-change']('trace-point write takeaway-linked').length,9);
+  assert.equal(examples.overlap('trace-point message takeaway-linked').length,1);
+  assert.equal(examples['order-of-actions']('trace-point read').length,3);
+  assert.equal(examples['order-of-actions']('trace-point write takeaway-linked').length,1);
+  assert.equal(examples.rollback('trace-point rejected takeaway-linked').length,1);
+  assert.equal(examples['missing-evidence']('trace-point message takeaway-linked').length,6);
+  const checks = examples['missing-evidence']('trace-interval');
+  assert.equal(checks.length,6);
+  for (const segment of examples['order-of-actions']('trace-interval')) {
+    const match = checks.find(b=>b.dataset.from===segment.dataset.from);
+    assert.equal(match.dataset.to,segment.dataset.to);
+    assert.equal(match.style.left,segment.style.left);
+    assert.equal(match.style.width,segment.style.width);
+  }
+  for (const [view,duration] of [['retry','26.90s'],['overlap','5.47s'],['order-of-actions','11.81s'],['rollback','11.81s']]) {
+    const focused = examples[view]('trace-interval interval-focus');
+    assert.equal(focused.length,1);
+    assert.ok(focused[0].title.endsWith(duration));
+  }
+  const csv = require('node:fs').readFileSync(__dirname+'/../assets/openlibrary/catalog-retries/runs.csv','utf8');
+  const [columns,...lines] = csv.trim().split(/\r?\n/).map(line=>line.split(','));
+  const totals = Object.fromEntries(lines.map(row=>[row[columns.indexOf('run_id')],Number(row[columns.indexOf('full_run_tokens')])]));
+  assert.deepEqual(require('../builder/catalog-retries-takeaways.json')[0].comparison.tokens,totals);
+}
+checkStudyFigures();
 
 function checkStudyClocks() {
   const index = require('./examples/openlibrary/index.json');

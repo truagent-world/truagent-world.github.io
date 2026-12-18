@@ -1,12 +1,12 @@
 /* Keep the embedded replay and the surrounding study on the same type scale. */
-.intro, .finding, .case-page .case-conclusion p {
+.intro, .finding, #case-trace .comparison-panel p, .case-page .case-conclusion p {
   color:#45474a; font-size:17px; line-height:1.6; text-wrap:pretty;
 }
 .intro h2, #cost h2, #stops h2, #case-trace[data-study] h2, .case-page .case-conclusion h2 {
   color:#1d1d1f; font-size:23px; line-height:1.3; font-weight:600; letter-spacing:-.025em;
 }
 @media(max-width:650px) {
-  .intro, .finding, .case-page .case-conclusion p { font-size:16px }
+  .intro, .finding, #case-trace .comparison-panel p, .case-page .case-conclusion p { font-size:16px }
 }
 .division-of-labor .head b { font-size:17px; font-weight:600 }
 
@@ -18,13 +18,66 @@
   --failed:#b64728;
   --labels:128px;
 }
-.comparison-caption,.comparison-team-head,.claim-key,.comparison-result {
-  display:flex; align-items:center;
+.comparison-head,.comparison-tabs,.comparison-caption,.comparison-team-head,.comparison-footer,
+.comparison-controls,.claim-key,.comparison-tab,.comparison-result {
+  display:flex;
+  align-items:center;
 }
-.comparison-caption,.comparison-team-head { justify-content:space-between; gap:12px }
+.comparison-head,.comparison-caption,.comparison-team-head { justify-content:space-between; gap:12px }
+.comparison-head { flex-wrap:wrap; border-bottom:1px solid var(--line); scroll-margin-top:8px }
+#case-trace .comparison-head h2 { padding-bottom:12px }
+.comparison-tabs { gap:clamp(14px,2vw,24px); align-self:stretch }
+.comparison-tab,.comparison-jump {
+  appearance:none; font:inherit; cursor:pointer; border:0; background:none; padding:0;
+}
+.comparison-tab {
+  gap:7px; align-self:stretch; padding:3px 2px 12px; color:var(--muted);
+  border-bottom:3px solid transparent; margin-bottom:-1px;
+}
+.comparison-tab span { font-size:12px; font-variant-numeric:tabular-nums }
+.comparison-tab strong { font-weight:600 }
+.comparison-tab:hover,.comparison-tab[aria-pressed=true] { color:var(--highlight); border-color:currentColor }
+.comparison-panel h3 { margin:22px 0 6px; font-size:20px; font-weight:600; line-height:1.35; letter-spacing:-.02em }
 .comparison-chart {
-  margin:18px 0 0; padding:17px 26px 10px; border-radius:16px; background:white;
+  margin:6px 0 0; padding:17px 26px 10px; border-radius:16px; background:white;
   border:1px solid var(--line); font-variant-numeric:tabular-nums;
+}
+.trace-source,.trace-selection {
+  display:flex; align-items:center; gap:6px 15px; flex-wrap:wrap; justify-content:space-between;
+  font-size:14px; color:#485968; line-height:1.45; font-variant-numeric:tabular-nums;
+}
+.trace-source { margin-top:12px; min-height:24px }
+.trace-selection { margin-bottom:10px; color:var(--event,#205b92) }
+.comparison-back { font:inherit; font-weight:600; color:var(--highlight); padding:2px 0; background:none; border:0; cursor:pointer }
+.comparison-back:hover { text-decoration:underline }
+.comparison-chart button.comparison-mark { cursor:pointer; appearance:none; border:0; padding:0; color:inherit; background:none; font:inherit }
+.comparison-chart .comparison-mark:is(.work,.busy,.wait,.edits) { border-radius:7px; border:1px solid #dceae3; background:#eaf2ee }
+.comparison-chart .comparison-mark:is(.wait,.edits) { background:var(--soft-purple); border-color:#b29bd8 }
+.comparison-chart .comparison-mark.busy { background:#eff1f0; border-color:#bbc4c0 }
+.comparison-chart .comparison-mark.approval { background:#397662 }
+.comparison-chart .trace-point:is(:hover,:focus-visible,.source-selected)::before,
+.comparison-chart .comparison-mark.failure:is(:hover,:focus-visible,.source-selected)::before {
+  outline:2px solid #205b92; outline-offset:2px; box-shadow:0 0 0 2px white;
+}
+.comparison-chart .trace-call:is(:hover,:focus-visible,.source-selected)::before,
+.trace-frame .trace-interval:is(:hover,:focus-visible,.source-selected,[aria-pressed=true]),
+.comparison-chart :is(.plot-annotation,.plot-fact):is(:focus-visible,.source-selected),
+.comparison-chart .comparison-mark:not(.failure):is(:hover,:focus-visible,.source-selected) {
+  outline:2px solid #205b92; outline-offset:1px;
+}
+.trace-frame .trace-point .point-caption { pointer-events:auto; cursor:pointer }
+.trace-frame .trace-point:is(:hover,:focus-visible) .point-caption,
+.comparison-chart :is(.plot-annotation,.plot-fact):hover { color:var(--event); text-decoration:underline }
+.trace-frame .trace-interval { appearance:none; padding:0; cursor:pointer }
+.trace-frame .output::before { border-radius:2px; border-color:#656284; background:#eeecf6 }
+.trace-frame .trace-bracket {
+  position:absolute; bottom:2px; height:7px; box-sizing:border-box; pointer-events:none;
+  border:2px solid var(--event); border-top:0; border-radius:0 0 3px 3px;
+}
+.trace-bracket.cut-left { border-left:0 }
+.trace-bracket.cut-right { border-right:0 }
+.takeaway-evidence .evidence-row.range-endpoint {
+  border-left-color:var(--event); color:var(--event); background:var(--event-bg);
 }
 .comparison-caption { font-size:13px; color:#5d6368; flex-wrap:wrap; gap:4px 14px }
 .claim-key { gap:9px }
@@ -112,33 +165,148 @@
 }
 .feedback .mark-caption { color:#364d73 }
 .comparison-mark.last-call .mark-caption { top:16px; color:#525e59 }
-.trace-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin:16px 0 12px }
-.trace-tools .trace-picker { margin:0; max-width:100% }
-#case-trace .trace-tools #trace-hint { margin:0; color:var(--muted); font-size:14px }
+.comparison-footer { justify-content:flex-end; padding:10px 0 17px }
+.comparison-jump { font-size:15px; padding:4px 0; color:var(--highlight); font-weight:600 }
+.comparison-jump::after { content:"↓"; margin-left:8px }
+.comparison-jump:hover { text-decoration:underline; text-underline-offset:4px }
+.comparison-explorer { border-top:1px solid var(--line) }
+.comparison-explorer summary {
+  padding:18px 0 4px; cursor:pointer; font-weight:600; font-size:18px; scroll-margin-top:8px;
+}
+.comparison-explorer summary:hover { color:var(--highlight) }
+#case-trace[data-study] { padding-bottom:16px }
+.study-figure { --label:124px; --values:116px; font-size:14px }
+.study-figure .comparison-caption { padding-bottom:10px; border-bottom:1px solid var(--line) }
+.study-figure .comparison-team-head { margin:0; flex-wrap:wrap; gap:4px 10px }
+.plot-total { color:var(--highlight); font-size:15px; font-weight:600 }
+.plot-scroll { overflow-x:auto; padding:0 16px 0 0; scrollbar-width:thin }
+.plot-clock { min-width:585px }
+.study-figure .trace-lane { grid-template-columns:var(--label) minmax(0,1fr) var(--values); border-bottom:0 }
+.study-figure .plot-lanes { position:relative }
+.study-figure .plot-lanes .trace-lane { height:var(--lane-height,68px); box-shadow:inset 0 -1px #f1f1ee }
+.study-figure .plot-lanes .trace-track { height:100% }
+.study-figure .plot-lanes .trace-paths {
+  left:var(--label); width:calc(100% - var(--label) - var(--values)); height:100%;
+}
+.study-figure .plot-focus { background:#f8f6fc; border-radius:6px }
+.study-figure .plot-focus :is(.trace-role,.plot-value) { color:#57368c; font-weight:600 }
+.study-figure .trace-call { z-index:1 }
+.study-figure .trace-point .point-caption {
+  bottom:calc(100% + 1px); left:9px; color:#364d73; font-size:12px; font-weight:500;
+}
+.study-figure .trace-point .below-caption { bottom:auto; top:calc(100% + 1px) }
+/* Measured event-to-event time, shared by the excerpt and the panning trace. */
+.trace-frame .trace-interval,.trace-frame .interval-key::before {
+  --interval-fill:#e3f0ea;
+  --interval-edge:#9dc6b5;
+  --interval-line:#b3d3c5;
+  border:1px solid var(--interval-edge);
+  border-radius:7px;
+  background:linear-gradient(var(--interval-line),var(--interval-line)) center / 100% 1px no-repeat var(--interval-fill);
+}
+.trace-frame .trace-interval.interval-focus,.trace-frame .interval-key.interval-focus::before {
+  --interval-fill:#ebe1fb;
+  --interval-edge:#aa8ad7;
+  --interval-line:#c1a8e5;
+}
+.trace-frame .trace-interval {
+  position:absolute; top:29px; transform:translateY(-50%); height:22px; box-sizing:border-box;
+}
+.trace-frame .trace-interval.cut-left { border-left:0; border-top-left-radius:0; border-bottom-left-radius:0 }
+.trace-frame .trace-interval.cut-right { border-right:0; border-top-right-radius:0; border-bottom-right-radius:0 }
+.trace-frame .interval-key::before { width:23px; height:13px; border-radius:4px }
+.trace-frame .interval-key.interval-focus { color:#603b98; font-weight:550 }
+#case-trace .study-figure .trace-track .right-caption { right:0; left:auto }
+.study-figure .trace-call.after-close::before { background:#eee7fa; border-color:#bfacdc }
+.study-figure .trace-call.after-close::after { background:#ba9dd9 }
+.study-figure .trace-call.after-close .call-name { color:#57368c }
+.study-figure .trace-call.queue-delay::before { border:0; border-top:2px dotted #ae752c; background:none; border-radius:0; top:28px }
+.study-figure .trace-call.queue-delay::after { display:none }
+.study-figure .trace-key { margin:10px 0 8px; justify-content:center }
+.study-figure .trace-key .after-close::before { background:#eee7fa; border-color:#bfacdc; width:18px; border-radius:3px }
+.study-figure .trace-key .queue-key::before { border:0; background:none; border-top:2px dotted #ae752c; width:18px; height:1px; border-radius:0 }
+.study-figure .trace-key .rejected::before { background:linear-gradient(white,white) center / 6px 2px no-repeat var(--warning) }
+.plot-close { display:block; font-size:12px; font-weight:400; color:#566365 }
+.plot-value { text-align:right; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.trace-axis .plot-value { color:#6a7173; font-size:12px }
+.study-figure:is([data-view="normal-service"],[data-view="archive-outage"]) { --values:150px }
+.study-figure:is([data-view="normal-service"],[data-view="archive-outage"]) .plot-clock { min-width:710px }
+.study-figure:is([data-view="normal-service"],[data-view="archive-outage"]) .plot-value { padding-left:25px }
+/* The outage is inside the time to close. Keep the full green bar visible. */
+.study-figure .trace-track .trace-call.outage-window::before,
+.study-figure .trace-key .outage-window::before {
+  top:36px; height:4px; border:0; border-radius:3px; background:#c46547;
+}
+.study-figure .trace-key .outage-window::before { width:19px }
+.study-figure .trace-call.outage-window::after { display:none }
+.study-figure .trace-point[data-members] .point-caption {
+  pointer-events:auto; cursor:pointer; width:max-content; left:5px; color:#315c4f;
+}
+.study-figure .trace-point.rejected[data-members] .point-caption { color:#9a3e22 }
+.study-figure .trace-point[data-members]:is(:hover,:focus-visible) .point-caption { text-decoration:underline }
+.token-bar { display:flex; margin-top:4px; height:7px; border-radius:3px; overflow:hidden; background:#eef1ef }
+.token-bar .working { background:#83b5a2 }
+.token-bar .after-close { background:#b59bda }
+.study-figure[data-view="queue-time"] { --label:84px }
+.study-figure[data-view="queue-time"] .plot-lanes .trace-lane { height:44px }
+.study-figure[data-view="queue-time"] .plot-lanes .trace-track { transform:translateY(-3px) }
+.plot-note { color:#57616a; font-size:13px; line-height:1.5; margin:0 0 8px }
+.plot-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:6px 0 18px }
+.study-figure .plot-fact { display:grid; align-content:start; gap:4px; font-size:14px; text-align:left }
+.plot-fact strong { font-weight:600 }
+.edition-groups,.edition-record { display:flex; gap:8px }
+.edition-groups { margin-top:5px }
+.edition-record { gap:3px; padding:5px 7px; background:#e5f1eb; border:1px solid #afcec0; border-radius:5px }
+.edition-copy { width:6px; height:17px; background:var(--work); border-radius:1px }
+.edition-record + .edition-record { background:var(--soft-purple); border-color:#c4b2e1 }
+.edition-record + .edition-record .edition-copy { background:var(--highlight) }
 @media(max-width:720px) {
-  #case-trace[data-study="division-of-labor"] { --labels:96px }
+  .study-figure { --label:100px; --values:104px }
+  .study-figure .trace-role { font-size:12px }
+  .plot-scroll { padding-right:0 }
+  .plot-clock { padding-right:15px }
+  .plot-facts { grid-template-columns:1fr; gap:12px }
+  .plot-fact { grid-template-columns:1fr 1fr; align-items:center }
+  .plot-fact .stamp { grid-column:1 }
+  .plot-fact strong { grid-column:1 }
+  .plot-fact :is(.edition-groups,.plot-close) { grid-column:2; grid-row:1/3 }
+}
+.comparison-controls { gap:10px 24px; flex-wrap:wrap; margin-bottom:14px }
+.comparison-controls .trace-picker { margin:0 }
+.comparison-controls select { font-size:14px }
+#case-trace[data-takeaways] .comparison-explorer #event-info { display:block }
+@media(max-width:960px) {
+  .comparison-head { display:block }
+  .comparison-tabs { justify-content:space-between; gap:8px }
+}
+@media(max-width:720px) {
+  #case-trace[data-study] { --labels:96px }
   .comparison-chart { padding:14px 14px 6px }
+  .comparison-tab { padding-bottom:9px; font-size:14px; gap:5px }
   .comparison-agent { font-size:12px; padding-right:4px }
   .comparison-team-head { font-size:16px }
   .comparison-track { height:34px }
   .comparison-track .failure .mark-caption { display:none }
   .pair-first { top:28% }
   .pair-last { top:72% }
+  .comparison-controls .trace-picker { width:100%; justify-content:space-between }
+  .comparison-controls select { width:67% }
   .comparison-mark .mark-caption { font-size:11px }
   .comparison-mark.wait .mark-caption { font-size:12px }
   .comparison-result strong { font-size:20px }
   .comparison-axis { font-size:11px }
 }
 @media(max-width:540px) {
-  .trace-tools .trace-picker { width:100% }
-  .trace-tools .trace-picker select { flex:1 }
+  .comparison-tabs[data-count="3"] { display:flex; flex-wrap:wrap; justify-content:flex-start; column-gap:16px }
+  .comparison-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px }
+  .comparison-tab { padding-block:8px }
   .comparison-result .edit-total { padding-right:7px; margin-right:3px; font-size:12px }
   .comparison-chart[data-view=approval] .wait.above .mark-caption {
     left:50%; transform:translate(-50%,-50%); font-size:11px;
   }
 }
 @media(max-width:430px) {
-  #case-trace[data-study="division-of-labor"] { --labels:79px }
+  #case-trace[data-study] { --labels:79px }
   .comparison-axis span:nth-child(even):not(:last-child) { display:none }
   .comparison-mark.finish .mark-caption { top:17px; right:0 }
   .comparison-mark.above:not(:first-child) .mark-caption { left:100%; transform:translate(-100%,-50%) }

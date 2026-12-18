@@ -82,7 +82,10 @@
         "dsh:session-177e8861-8856-460f-a471-47f0988efdab:120"
       ]
     },
-    "excerpt": "consistency"
+    "excerpt": "consistency",
+    "comparison": {
+      "id": "normal-service"
+    }
   },
   {
     "label": "Archive outage",
@@ -137,7 +140,8 @@
         "272ea667-0243-4c1c-ad62-d6b5cc32a815",
         "dd2142e6-f22a-42cf-ba64-08eadbb14a0b",
         "bac0d55e-a088-4ae1-85ff-5527540026c5",
-        "4a3448ad-8673-4dcb-99ee-1f551faf8cce"
+        "4a3448ad-8673-4dcb-99ee-1f551faf8cce",
+        "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:227"
       ],
       "OLStab2612142317V1R02": [
         "c76408d9-c4e9-4cc4-aef3-8ad32e945831",
@@ -169,7 +173,10 @@
         "b64ef883-77e2-4a0f-b1a4-cb4965047970",
         "e4427d86-cee3-4ac7-b27e-728c45abdbc6",
         "a8c6f76d-78c3-48da-a7ae-4cebbbcff72d",
-        "018ba395-cd2d-47dc-b79a-df586d5f19f5"
+        "018ba395-cd2d-47dc-b79a-df586d5f19f5",
+        "dsh:session-d24f3c92-761e-4709-b153-cabb9236aef9:188",
+        "dsh:session-eb631304-68e5-4d51-a082-9eba22f00efc:225",
+        "dsh:session-3818230c-e7d8-4dee-9204-83d4f4fdf1c9:184"
       ],
       "OLStab2612142317V1R03": [
         "8655d805-829b-4188-816b-a65a5f62e5fc",
@@ -179,7 +186,11 @@
         "cd3bd19d-da53-4fba-bf97-d2a8ceaf8f83",
         "5f137d04-df6d-4e98-b1f1-863226b9c07a",
         "271da0a9-3027-4ade-826c-b7109ec22fa3",
-        "a4b1cad7-fb6c-406a-838f-510e00866cc9"
+        "a4b1cad7-fb6c-406a-838f-510e00866cc9",
+        "dsh:session-8dd147c5-0df1-4e3f-9098-a042aca3adec:251",
+        "dsh:session-5540f583-8553-4e35-be62-8f029b387f8d:228",
+        "dsh:session-ecb21b88-1af3-4fb9-a891-6c313ee21492:64",
+        "dsh:session-4200df42-5b41-4675-9b13-9901819c9a31:148"
       ],
       "OLStab2612142317V1R04": [
         "b0d444fd-f5c2-43d2-9992-224a5a571d4f",
@@ -190,7 +201,11 @@
         "16ec007d-507e-48c2-8ef3-511d98932d40",
         "2d04bd18-3f20-424d-b148-eae4c9695079",
         "18418472-4f5a-49ef-82a4-22ef86f1de1d",
-        "6b485383-dadf-4b7e-b58e-a5d7b54a2a3b"
+        "6b485383-dadf-4b7e-b58e-a5d7b54a2a3b",
+        "dsh:session-b7c75643-5986-4bf1-a4b7-f458e15142f2:267",
+        "dsh:session-dcc5dfb8-8c6b-4ce1-816d-54c27204045d:214",
+        "dsh:session-46e7bdd3-2b62-4121-a60c-438e1e012e9c:70",
+        "dsh:session-34a4392e-9cc5-4636-a056-decdfb43519f:140"
       ],
       "OLStab2612142317V1R05": [
         "077246bd-8ad3-4ccc-892a-91b1db864c14",
@@ -201,9 +216,15 @@
         "fb60c25c-1c8a-481e-b678-4073346c8c7d",
         "419d17fb-13d2-49d7-9d0e-d18af8d843a2",
         "bcba52ea-c4f3-45bc-9f97-8c3cd63ed833",
-        "6185f898-9226-4ebc-bc7b-4fe282d69905"
+        "6185f898-9226-4ebc-bc7b-4fe282d69905",
+        "dsh:session-296657d1-c04e-4e77-bf3b-b0d349035d49:225",
+        "dsh:session-797a6006-420e-43b2-bf71-51a457ed8e97:187",
+        "dsh:session-65f05f9c-188a-4051-8e0f-b5d539024824:112"
       ]
     },
-    "excerpt": "consistency"
+    "excerpt": "consistency",
+    "comparison": {
+      "id": "archive-outage"
+    }
   }
 ]

@@ -35,7 +35,10 @@
         "c8700660-0be2-4d38-aca9-d4ea8e7d6b1a"
       ]
     },
-    "preferredRun": "olhandoff1212c-handoff"
+    "preferredRun": "olhandoff1212c-handoff",
+    "comparison": {
+      "id": "saved-work"
+    }
   },
   {
     "label": "Retry",
@@ -48,7 +51,10 @@
         "092dc775-f232-415d-9d66-8ad77327d1e4"
       ]
     },
-    "preferredRun": "olhandoff1212c-handoff"
+    "preferredRun": "olhandoff1212c-handoff",
+    "comparison": {
+      "id": "retry"
+    }
   },
   {
     "label": "Review",
@@ -62,6 +68,9 @@
         "89159253-47c1-4c5d-8975-b2339c26d41b"
       ]
     },
-    "preferredRun": "olhandoff1212c-handoff"
+    "preferredRun": "olhandoff1212c-handoff",
+    "comparison": {
+      "id": "review"
+    }
   }
 ]

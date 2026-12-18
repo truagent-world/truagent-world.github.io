@@ -69,6 +69,21 @@
         "sender_type": "scheduled_event",
         "wake_method": "thread_wake"
       }
+    },
+    {
+      "type": "message.output",
+      "event_id": "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:227",
+      "run_id": "4b824c06-6376-4875-98d9-ba495ee0554b",
+      "occurred_at": "2026-12-14T15:22:36.686+00:00",
+      "source": "dsh",
+      "source_seq": 227,
+      "invocation_id": "1c8f3341-0450-468b-b9c6-cb3ed3e3b9da",
+      "agent_id": "SuperLib",
+      "data": {
+        "usage": {
+          "totalTokens": 24941
+        }
+      }
     }
   ],
   "presentation": {
@@ -124,6 +139,10 @@
       "4a3448ad-8673-4dcb-99ee-1f551faf8cce": {
         "title": "Ticket closed",
         "text": "The merge was complete 94.62 s after the ticket arrived."
+      },
+      "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:227": {
+        "title": "After close · 98,021 tokens",
+        "text": "The lead librarian used 98,021 of the 98,021 tokens spent after the ticket closed."
       }
     },
     "agents": [
@@ -148,6 +167,30 @@
         "from": "3c72c778-565a-4411-895b-02514124bd7c",
         "to": "c05f20c8-e079-402f-90a4-5de1cc1747a0",
         "context": "feb44e7f-5672-4ca9-9bca-2b9d3f87e033"
+      }
+    ],
+    "afterClose": [
+      {
+        "agent": "SuperLib",
+        "invocation": "1c8f3341-0450-468b-b9c6-cb3ed3e3b9da",
+        "outputs": [
+          {
+            "id": "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:203",
+            "tokens": 23993
+          },
+          {
+            "id": "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:211",
+            "tokens": 24237
+          },
+          {
+            "id": "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:219",
+            "tokens": 24850
+          },
+          {
+            "id": "dsh:session-4f28b1a6-a8d7-4749-9df3-4715a2515ba2:227",
+            "tokens": 24941
+          }
+        ]
       }
     ]
   }

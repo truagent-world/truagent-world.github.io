@@ -20,8 +20,13 @@
         "fd83038f-e899-4b61-974d-48a3d071096f"
       ]
     },
-    "focusEvents": {"OL3Relay1212A": "67cea53f-a29a-4e43-9810-09f430147c84"},
-    "preferredRun": "OL3Relay1212A"
+    "focusEvents": {
+      "OL3Relay1212A": "67cea53f-a29a-4e43-9810-09f430147c84"
+    },
+    "preferredRun": "OL3Relay1212A",
+    "comparison": {
+      "id": "service-recovery"
+    }
   },
   {
     "label": "Safe stops",
@@ -37,6 +42,9 @@
         "fd64b788-4106-407c-a080-c5cd7c6a7652",
         "454f6d96-2ded-4e59-ace8-ec42796b4742"
       ]
+    },
+    "comparison": {
+      "id": "safe-stops"
     }
   },
   {
@@ -49,6 +57,9 @@
         "bc197a5f-a6ad-434e-afb9-ab69d8642c7e",
         "6017cb18-0658-432a-abb0-81e5ecb75094"
       ]
+    },
+    "comparison": {
+      "id": "handoff-verification"
     }
   }
 ]
