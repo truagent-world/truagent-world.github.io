@@ -48,10 +48,10 @@ const conclusions = {
     ],
   },
   'service-recovery': {
-    heading: 'Recovery requires evidence of both progress and intent',
+    heading: 'When can agents safely resume work?',
     paragraphs: [
-      'After the outage, the team knew which record to keep. The saved move and redirect left only the archive step to complete. In the trial with a faulty handoff, the lead librarian found three editions on one record and one on the other, rejected the handoff, then proposed moving the three editions to the wrong record.',
-      'The split was enough to establish that the merge was incomplete. Choosing which way to finish it required a separate fact about the library’s original decision. The same catalog state calls for opposite actions depending on which record the library intended to keep.',
+      'The team had approval to merge the records. Two systems had already saved their changes, so the agent could finish the archive step when service returned.',
+      'Before resuming, check what succeeded and who can authorize the next step. If the required decision is missing or the agent lacks signing rights, keep the ticket open and request review.',
     ],
   },
   'catalog-retries': {

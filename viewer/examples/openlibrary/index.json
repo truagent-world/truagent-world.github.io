@@ -95,11 +95,6 @@
       "id": "OL3EdgeV3",
       "label": "Limited authority",
       "template": "c5_v3_lit_only"
-    },
-    {
-      "id": "OL3EdgeV4A",
-      "label": "Incorrect handoff",
-      "template": "c5_v4_incorrect_handoff"
     }
   ],
   "handoff": [

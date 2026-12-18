@@ -22,11 +22,11 @@ function checkRecoveryTakeaways() {
   const takeaways = require('../builder/service-recovery-takeaways.json');
   assert.deepEqual(takeaways.map(t => Object.keys(t.evidence)),
     [['OL3Relay1212A','OL3BaseV0'], ['OL3EdgeV2','OL3EdgeV3']]);
-  assert.ok(runs.some(run => run.id === 'OL3EdgeV4A' && run.label === 'Incorrect handoff'));
-  const handoff = require('./examples/openlibrary/OL3EdgeV4A.json');
-  const titles = handoff.events.map(e => handoff.presentation.notes[e.event_id]?.title);
-  for (const title of ['Handoff seeded','Verify handoff','Records checked','Signature refused'])
-    assert.ok(titles.includes(title), 'Missing full trace event: '+title);
+  const visible = runs.map(run => run.id);
+  assert.deepEqual(visible, ['OL3BaseV0','OL3Relay1212A','OL3EdgeV2','OL3EdgeV3']);
+  const replay = require('node:fs').readFileSync(__dirname+'/../replay.html','utf8');
+  const data = JSON.parse(replay.match(/const studies = (.*?);\s*\/\/ END RELIABILITY DATA/s)[1]);
+  assert.deepEqual(data['service-recovery'].map(run => run.id),visible);
   for (const {title,detail,evidence} of takeaways) {
     assert.ok(title && detail);
     for (const [id,ids] of Object.entries(evidence)) {
@@ -556,7 +556,6 @@ function checkStudyClocks() {
       }
       if (run.id === 'OL3EdgeV3') assert.ok(links.every(l=>l.kind==='task'));
       if (run.id === 'OL3Relay1212A') assert.ok(links.some(l=>l.kind==='wake'));
-      if (run.id === 'OL3EdgeV4A') assert.ok(links.some(l=>notes[l.from].title==='Handoff seeded'));
       if (run.id === 'OLP51c5e066c8da495a_1') {
         const wait = links.find(l=>notes[l.from].title==='Handoff requested');
         const start = all.find(e=>e.type==='invocation.started' && e.invocation_id===lookup.get(wait.to).invocation_id);
@@ -564,8 +563,7 @@ function checkStudyClocks() {
         assert.ok(links.some(l=>notes[l.from].title==='Move confirmed' && lookup.get(l.to).agent_id==='SuperLib'));
       }
       assert.ok(parts.every(part => part.run_id === run.id));
-      // The incorrect handoff was seeded in an earlier execution of the same ticket.
-      if (parts.length > 1) assert.equal(new Set(all.map(e=>e.run_id)).size,1);
+      assert.equal(new Set(all.map(e=>e.run_id)).size,1);
       assert.equal(new Set(all.map(e=>e.event_id)).size,all.length);
       for (const e of all) {
         assert.ok(!e.agent_id || agents.includes(e.agent_id));

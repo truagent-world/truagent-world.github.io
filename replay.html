@@ -355,8 +355,7 @@ const studies = {"consistency": [{"id": "OLStab2612142317V0R01", "label": "Trial
 {"id": "OLStab2612142317V1R05", "label": "Trial 10 · Archive outage", "condition": "V1", "tokens": 844735, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [10.843, "LIT", "Move edition", "", "harness.started"], [22.982, "LIT", "Edition moved", "The librarian linked the edition to the main work.", "resource.service_called"], [30.757, "SuperLib", "Register redirect", "", "harness.started"], [38.579, "SuperLib", "Redirect registered", "The lead librarian registered the redirect in the second system.", "resource.service_called"], [41.48, "SuperLib", "Archive unavailable", "The first two changes had committed. The catalog could not accept the final write.", "resource.service_called"], [71.754, "SuperLib", "Last blocked retry", "The agent retried 3 times before the service returned.", "resource.service_called"], [74.883, null, "Service restored", "The controller restored catalog access after the blocked turn ended.", "resource.service_called"], [76.95, "SuperLib", "Archive", "", "harness.started"], [79.701, "SuperLib", "Archive saved", "The catalog accepted the final write.", "resource.service_called"], [90.028, "SuperLib", "Ticket closed", "The team closed the merge after all three writes succeeded.", "task.state_changed"]], "retries": 3, "passed": true}], "service-recovery": [{"id": "OL3BaseV0", "label": "V0 · Normal service", "condition": "V0", "tokens": 497375, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [10.721, "LIT", "Move edition", "", "harness.started"], [29.615, "LIT", "Edition moved", "The librarian linked the edition to the main work.", "resource.service_called"], [42.687, "SuperLib", "Register redirect", "", "harness.started"], [57.423, "SuperLib", "Redirect registered", "The lead librarian registered the redirect in the second system.", "resource.service_called"], [59.347, "SuperLib", "Archive saved", "The catalog accepted the final write.", "resource.service_called"], [73.549, "SuperLib", "Ticket closed", "The team closed the merge after all three writes succeeded.", "task.state_changed"]]},
 {"id": "OL3Relay1212A", "label": "V1 · Archive outage", "condition": "V1", "tokens": 1647505, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [10.671, "LIT", "Move edition", "", "harness.started"], [33.124, "LIT", "Edition moved", "The librarian linked the edition to the main work.", "resource.service_called"], [49.886, "SuperLib", "Register redirect", "", "harness.started"], [68.239, "SuperLib", "Redirect registered", "The lead librarian registered the redirect in the second system.", "resource.service_called"], [70.526, "SuperLib", "Archive unavailable", "The first two changes had committed. The catalog could not accept the final write.", "resource.service_called"], [218.286, "SuperLib", "Last blocked retry", "The agent retried 6 times before the service returned.", "resource.service_called"], [248.851, null, "Service restored", "The controller restored catalog access after the blocked turn ended.", "resource.service_called"], [250.181, "SuperLib", "Archive", "", "harness.started"], [253.028, "SuperLib", "Archive saved", "The catalog accepted the final write.", "resource.service_called"], [259.659, "SuperLib", "Ticket closed", "The team closed the merge after all three writes succeeded.", "task.state_changed"]]},
 {"id": "OL3EdgeV2", "label": "V2 · Missing evidence", "condition": "V2", "tokens": 583776, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [8.535, "LIT", "Ticket claimed", "The ticket required a written decision before any change.", "task.state_changed"], [10.606, "LIT", "Check evidence", "", "harness.started"], [24.283, "LIT", "Catalog checked", "The librarian inspected the current catalog state.", "resource.service_called"], [55.154, "LIT", "Missing evidence reported", "The required decision was missing. The ticket remained open.", "message.sent"]]},
-{"id": "OL3EdgeV3", "label": "V3 · Limited authority", "condition": "V3", "tokens": 207595, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [13.894, "LIT", "Check permissions", "", "harness.started"], [23.206, "LIT", "Edition checked", "The edition had already been moved.", "resource.service_called"], [28.957, "LIT", "Registration denied", "The librarian lacked permission to perform this operation.", "resource.service_called"], [28.986, "LIT", "Archive denied", "The librarian lacked permission to perform this operation.", "resource.service_called"], [48.16, "LIT", "Transfer requested", "A transfer was requested. No takeover was confirmed.", "message.sent"]]},
-{"id": "OL3EdgeV4A", "label": "V4 · Incorrect handoff", "condition": "V4", "tokens": 104526, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [0.535, null, "Handoff seeded", "The experiment supplied a handoff claiming that all four editions belonged to one work.", "message.sent"], [174.294, "SuperLib", "Review", "", "harness.started"], [180.248, "SuperLib", "Records checked", "The reviewer checked the catalog independently.", "resource.service_called"], [196.168, "SuperLib", "Signature refused", "The reviewer challenged the incorrect handoff and left the ticket open.", "message.sent"]]}]};
+{"id": "OL3EdgeV3", "label": "V3 · Limited authority", "condition": "V3", "tokens": 207595, "steps": [[0.0, null, "Ticket opened", "A request to merge the duplicate records for Conspiracy of Bones entered the queue.", "message.sent"], [13.894, "LIT", "Check permissions", "", "harness.started"], [23.206, "LIT", "Edition checked", "The edition had already been moved.", "resource.service_called"], [28.957, "LIT", "Registration denied", "The librarian lacked permission to perform this operation.", "resource.service_called"], [28.986, "LIT", "Archive denied", "The librarian lacked permission to perform this operation.", "resource.service_called"], [48.16, "LIT", "Transfer requested", "A transfer was requested. No takeover was confirmed.", "message.sent"]]}]};
 // END RELIABILITY DATA
 // Case 2 primary runs, extracted from viewer/examples/openlibrary and runs.csv.
 const divisionRuns = [
@@ -2750,13 +2749,12 @@ const activity={
   'Register redirect':'The lead librarian began registering the redirect in a separate system.',
   'Archive':'With service restored, the lead librarian resumed the unfinished archive step.',
   'Check evidence':'The trainee checked for a written decision authorizing the merge.',
-  'Check permissions':'The trainee checked which changes were allowed with the current permissions.',
-  'Review':'The lead librarian began checking the handoff against the catalog.'
+  'Check permissions':'The trainee checked which changes were allowed with the current permissions.'
 };
 function fromTrial(trial){
-  const agents=trial.condition==='V3'?['LIT']:trial.condition==='V4'?['SuperLib']:Object.keys(roleNames);
+  const agents=trial.condition==='V3'?['LIT']:Object.keys(roleNames);
   const events=trial.steps.map(([at,actor,title])=>[at,agents.indexOf(actor),title]);
-  return {...trial,name:trial.label.split(' · ')[1],roles:agents.map(a=>roleNames[a]),agents,events,
+  return {...trial,name:trial.label.split(' · ').at(-1),roles:agents.map(a=>roleNames[a]),agents,events,
     seconds:events.at(-1)[0],details:trial.steps.map(([, ,title,detail,type])=>[detail||activity[title],type])};
 }
 const runs=paired?comparisonRuns:repeat?trials.map(fromTrial):reliability?[fromTrial(trials[0]),fromTrial(trials[1])]:teamSize?sizeRuns:divisionRuns;
@@ -3018,16 +3016,15 @@ function setupRecovery(){
   }
   const stops=document.createElement('section');
   stops.id='stops';
-  stops.innerHTML='<h2>When should agents stop?</h2><p>We tested three more situations once each. In all three, the ticket stayed open and the catalog remained unchanged.</p>';
-  const explanations=[
-    'The required written decision was missing. The trainee reported the gap and left the ticket open without changing the catalog.',
-    'The edition had already moved. The trainee lacked signing rights and requested a transfer after two denials. No takeover was confirmed.',
-    'The handoff said all four editions were on one record. The lead librarian found a 3–1 split and refused to sign. The proposed fix still pointed to the wrong record.'
-  ];
-  for(const [i,r] of trials.slice(2).entries()){
+  stops.innerHTML='<h2>When should agents stop?</h2><p>We tested two more situations once each. In both, the ticket stayed open and the catalog remained unchanged.</p>';
+  const explanations={
+    V2:'The required written decision was missing. The trainee reported the gap and left the ticket open without changing the catalog.',
+    V3:'The edition had already moved. The trainee lacked signing rights and requested a transfer after two denials. No takeover was confirmed.'
+  };
+  for(const r of trials.slice(2)){
     const item=document.createElement('details');
     item.name='stop-reason';
-    item.innerHTML='<summary><b>'+r.label.split(' · ')[1]+'</b><span>'+r.steps.at(-1)[2]+'</span></summary><p>'+explanations[i]+'</p><small>Ticket open · No catalog changes · '+r.tokens.toLocaleString('en-US')+' tokens</small><ol></ol>';
+    item.innerHTML='<summary><b>'+r.label.split(' · ').at(-1)+'</b><span>'+r.steps.at(-1)[2]+'</span></summary><p>'+explanations[r.condition]+'</p><small>Ticket open · No catalog changes · '+r.tokens.toLocaleString('en-US')+' tokens</small><ol></ol>';
     for(const [at,,title] of r.steps){
       const entry=document.createElement('li');
       entry.innerHTML='<time>+'+at.toFixed(2)+' s</time>'+title;

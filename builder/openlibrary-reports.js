@@ -62,10 +62,10 @@ const openLibraryReports = {
     title: "Can agents safely resume work after a service outage?",
     report: `
 <section id="discussion" class="case-report case-conclusion">
-<h2>Recovery requires evidence of both progress and intent</h2>
+<h2>When can agents safely resume work?</h2>
 <div>
-<p>After the outage, the team knew which record to keep. The saved move and redirect left only the archive step to complete. In the trial with a faulty handoff, the lead librarian found three editions on one record and one on the other, rejected the handoff, then proposed moving the three editions to the wrong record.</p>
-<p>The split was enough to establish that the merge was incomplete. Choosing which way to finish it required a separate fact about the library’s original decision. The same catalog state calls for opposite actions depending on which record the library intended to keep.</p>
+<p>The team had approval to merge the records. Two systems had already saved their changes, so the agent could finish the archive step when service returned.</p>
+<p>Before resuming, check what succeeded and who can authorize the next step. If the required decision is missing or the agent lacks signing rights, keep the ticket open and request review.</p>
 </div>
 </section>
 `

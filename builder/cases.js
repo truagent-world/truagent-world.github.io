@@ -111,7 +111,7 @@ function showStudy(example) {
   // The replay owns the task, experiment design and results. The discussion follows the trace.
   const replay = document.createElement('iframe');
   replay.setAttribute('aria-label', 'Replay · ' + example.title);
-  replay.src = 'replay.html?id=' + id + '&v=split-6';
+  replay.src = 'replay.html?id=' + id + '&v=split-7';
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
   const requested = new URLSearchParams(location.search).get('trace');
   if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);

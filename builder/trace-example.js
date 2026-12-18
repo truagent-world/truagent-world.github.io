@@ -52,7 +52,7 @@
   });
   async function selectRun(signal) {
     if (!picker) {
-      const response = await fetch('viewer/examples/openlibrary/index.json', {signal});
+      const response = await fetch('viewer/examples/openlibrary/index.json?v=trace-11', {signal});
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
