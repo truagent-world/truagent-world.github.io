@@ -144,9 +144,8 @@ const TraceComparison = (() => {
     return figure;
   }
 
-  function mount({trace,frame,picker,takeaways,runs,make,button,clockFor,grouped,onChange,onOpen,onClear}) {
-    const paired = Object.hasOwn(views,takeaways[0].comparison.id);
-    const cards = paired ? Object.keys(views).map(id=>takeaways.find(t=>t.comparison.id===id)) : takeaways;
+  function mount({trace,frame,picker,takeaways:cards,runs,make,button,clockFor,grouped,onChange,onOpen,onClear}) {
+    const paired = Object.hasOwn(views,cards[0].comparison.id);
     const params = new URLSearchParams(location.search);
     const defaultRun = card => card.comparison.run || card.preferredRun || Object.keys(card.evidence)[0];
     // Keep a paired experiment on the same round when the topic changes.
