@@ -4,9 +4,18 @@ const TraceComparison = (() => {
   const seconds = (from,to) => Math.round((time(to)-time(from))/1000);
   const tenths = (from,to) => ((time(to)-time(from))/1000).toFixed(1)+'s';
   const views = {
-    competition: {step:50, caption:'All six tickets · Seconds from run start'},
-    waiting: {step:100, caption:'Ticket 4 · Seconds from claim to close'},
-    approval: {step:10, caption:'Ticket 4 · Seconds from edition move to redirect approval'}
+    competition: {
+      step:50, caption:'All six tickets · Seconds from run start', metric:'Failed claims',
+      legend:{'claim-key':'Failed claim'}
+    },
+    waiting: {
+      step:100, caption:'Ticket 4 · Seconds from claim to close', metric:'Claim to close',
+      legend:{'work-key':'Work on ticket 4','wait-key':'Handoff wait','busy-key':'Work on ticket 5','approval-key':'Redirect approval'}
+    },
+    approval: {
+      step:10, caption:'Ticket 4 · Seconds from edition move to redirect approval', metric:'Move to approval',
+      legend:{'work-key':'Work on ticket 4','wait-key':'Handoff wait'}
+    }
   };
   const names = {Contributor:'Contributor', LIT:'Trainee', ImportOp:'Importer',
     SuperLib:'Lead librarian', Maintainer:'Maintainer'};
@@ -72,29 +81,28 @@ const TraceComparison = (() => {
 
   function drawTeams(card,runs,make) {
     const teams = runs.map(run=>series(run,card));
-    const {step,caption:axisCaption} = views[card.comparison.id];
+    const {step,caption,metric,legend} = views[card.comparison.id];
     const end = Math.max(...teams.flatMap(team=>[...team.lanes.values()].flat()
       .map(mark=>(time(mark.to)-time(team.origin))/1000)));
     const scale = Math.ceil(end/step)*step;
     const percent = ms => (ms/1000/scale*100)+'%';
-    const figure = make('figure','comparison-chart');
+    const figure = make('figure','comparison-chart study-figure');
     figure.dataset.view = card.comparison.id;
-    const caption = make('figcaption','comparison-caption',axisCaption);
-    if (card.comparison.id==='competition') caption.append(make('span','claim-key','Failed claim'));
-    figure.append(caption);
+    figure.append(make('figcaption','comparison-caption',caption));
     teams.forEach(({origin,lanes,value,unit},index) => {
       const team = make('div','comparison-team');
       team.dataset.run = runs[index].run_id;
       const head = make('div','comparison-team-head');
-      const metric = make('span','comparison-result');
-      metric.append(make('strong','',value),make('span','',unit));
+      const total = make('span','plot-total',metric+' · '+value+(unit==='s'?'s':''));
       const specialists = runs[index].presentation.agents.includes('SuperLib');
-      head.append(make('strong','',specialists ? 'Specialists' : 'Generalists'),metric);
-      const axis = make('div','comparison-axis');
+      head.append(make('strong','',specialists ? 'Specialists' : 'Generalists'),total);
+      const axis = make('div','comparison-axis trace-lane trace-axis');
+      const ticks = make('div','trace-track');
+      axis.append(make('span','trace-role','Time'),ticks);
       for (let sec=0; sec<=scale; sec+=step) {
-        const tick = make('span','',sec+'s');
+        const tick = make('span','tick',sec+'s');
         tick.style.left = percent(sec*1000);
-        axis.append(tick);
+        ticks.append(tick);
       }
       team.style.setProperty('--step',percent(step*1000));
       team.append(head,axis);
@@ -130,6 +138,9 @@ const TraceComparison = (() => {
       }
       figure.append(team);
     });
+    const key = make('div','trace-key team-key');
+    for (const [kind,label] of Object.entries(legend)) key.append(make('span',kind,label));
+    figure.append(key);
     return figure;
   }
 
@@ -204,13 +215,13 @@ const TraceComparison = (() => {
     explorer.addEventListener('toggle',()=>{ if (explorer.open) onOpen(); });
     let active, selectedText, selectedMarker, targets=[];
     const eventFor = marker => marker.dataset.target || marker.dataset.from;
-    function describe(run,id,range) {
+    function describe(run,id,range,preview) {
       if (!id) return '';
       const events = sources.get(run);
       const start = events.get(range?.from || id);
       if (!range) return [start.label,start.stamp,start.role,start.title].join(' · ');
       const end = events.get(range.to);
-      return [start.label,start.stamp+' – '+end.stamp,start.title+' → '+end.title].join(' · ');
+      return [start.label,start.stamp+' – '+end.stamp,preview || start.title+' → '+end.title].join(' · ');
     }
     function selectEvent(run,id,range) {
       const fullText = describe(run,id,range);
@@ -252,7 +263,7 @@ const TraceComparison = (() => {
         const id = eventFor(marker);
         const {from,to} = marker.dataset;
         const range = from!==to ? {from,to} : null;
-        const text = describe(run,id,range);
+        const text = describe(run,id,range,marker.dataset.preview);
         marker.dataset.run=run;
         const action = marker.dataset.members ? marker.textContent+' · View first' : 'View';
         marker.title = action+(grouped ? ' in trace · ' : ' in full trace · ')+text;

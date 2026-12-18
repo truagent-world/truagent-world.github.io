@@ -188,7 +188,7 @@ const TraceFigures = (() => {
           let slot = slots.findIndex(prev=>(seconds-prev)/span*420 >= (highlighted?21:15));
           if (slot<0) slot=slots.length;
           slots[slot]=seconds;
-          const top = view==='queue-time' ? (kind==='message'?16:29) : 29+slot*21;
+          const top = view==='queue-time' ? (kind==='message'?10:26) : 29+slot*21;
           if (top>55) row.style.setProperty('--lane-height',29+slots.length*21+'px');
           const dot = node(track,'button','trace-point '+kind+(highlighted?' takeaway-linked':''));
           dot.type = 'button';
@@ -226,31 +226,43 @@ const TraceFigures = (() => {
     }
 
     function queues() {
-      caption('Six tickets · Each row starts when the ticket arrives');
-      for (const {id,linked,note,presentation} of rows) {
-        const tickets = presentation.links.map(({from,firstCheck})=>{
-          const open = linked.find(e=>e.event_id===from);
-          const first = linked.find(e=>e.event_id===firstCheck);
+      caption('Seconds from run start · Wait is measured from ticket arrival to the first catalog check');
+      const phases = {'queue-delay':'Open to claim','queue-prep':'Claim to first check','queue-work':'First check to close'};
+      // The winning claim and the start of its turn are separate recorded events.
+      // A competing agent's failed claim must never end a ticket's queue time.
+      const groups = rows.map(({id,events,at,note,presentation})=>{
+        const get = eventId => events.find(e=>e.event_id===eventId);
+        const tickets = presentation.links.map(({from,to,firstCheck})=>{
+          const open = get(from), turn = get(to), first = get(firstCheck);
           const number = note(open).ticket;
-          const close = linked.find(e=>note(e).ticket===number && e.data.to_status==='done');
-          return {number,open,first,close,wait:elapsed(open,first),work:elapsed(first,close)};
+          const state = status => events.find(e=>e.type==='task.state_changed' &&
+            e.data.to_status===status && note(e)?.ticket===number);
+          return {number,open,claim:state('claimed'),turn,first,close:state('done'),wait:elapsed(open,first)};
         });
+        return {id,at,presentation,tickets};
+      });
+      const step = 200;
+      const last = Math.max(...groups.flatMap(g=>g.tickets.map(t=>g.at(t.close))));
+      const end = Math.ceil(last/step)*step;
+      for (const {id,at,presentation,tickets} of groups) {
         const mean = tickets.reduce((sum,t)=>sum+t.wait,0)/tickets.length;
         const title = presentation.agents.length===1 ? 'One generalist' : 'Five generalists';
-        const {lane} = clock(title,stamp(mean)+' avg. wait',800,200,'Wait / work',id);
-        for (const {number,open,first,close,wait,work} of tickets) {
-          const {bar,point,result} = lane('Ticket '+number,'',number===card.focusTicket);
-          annotation(result,Math.round(wait)+'s',open,first);
-          node(result,'span','',' / ');
-          annotation(result,Math.round(work)+'s',first,close);
-          bar(open,first,0,'','queue-delay');
-          bar(first,close,wait,'');
-          point(open,0,'message','Ticket opened');
-          point(first,wait,'read','First catalog check');
-          point(close,wait+work,'write','Ticket closed');
+        const {lane} = clock(title,'Average wait · '+stamp(mean),end,step,'',id);
+        for (const {number,open,claim,turn,first,close} of tickets) {
+          const ticket = 'Ticket '+number;
+          const {bar,point} = lane(ticket,'',number===card.focusTicket);
+          const stage = (kind,from,to,extra='') => {
+            const band = bar(from,to,at(from),'',kind);
+            band.dataset.preview = ticket+' · '+phases[kind]+' ('+stamp(elapsed(from,to))+')'+extra;
+          };
+          stage('queue-delay',open,claim);
+          stage('queue-prep',claim,first,' · Turn started '+stamp(at(turn)));
+          stage('queue-work',first,close);
+          point(open,at(open),'message','Ticket opened');
+          point(close,at(close),'write','Ticket closed');
         }
       }
-      key({message:'Arrival','queue-key':'Wait',read:'First check',write:'Closed'});
+      key({message:'Ticket opened',...phases,write:'Ticket closed'});
     }
 
     // Same arrival, close marker, time scale and token scale for all ten trials.

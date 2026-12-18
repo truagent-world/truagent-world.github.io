@@ -335,6 +335,41 @@ function checkStudyFigures() {
       assert.equal(figure.dataset.view,card.comparison.id);
       const included = runs.filter(run=>card.evidence[run.run_id]);
       const ids = new Set(included.flatMap(run=>run.events.map(e=>e.event_id)));
+      if (figure.dataset.view==='queue-time') {
+        assert.ok(!nodes.some(n=>n.cls==='plot-value' || n.cls==='plot-annotation' || n.tag==='details'));
+        for (const {events,run_id,presentation:{notes,links}} of included) {
+          const byId = id=>events.find(e=>e.event_id===id);
+          const at = e=>(Date.parse(e.occurred_at)-Date.parse(events[0].occurred_at))/1000;
+          const bands = nodes.filter(n=>{
+            if (!n.cls?.startsWith('trace-call ')) return false;
+            let parent=n.parentElement;
+            while (parent && !parent.dataset.run) parent=parent.parentElement;
+            return parent?.dataset.run===run_id;
+          });
+          assert.equal(bands.length,18);
+          for (const {from,to,firstCheck} of links) {
+            const open=byId(from), turn=byId(to), check=byId(firstCheck);
+            const state = status=>events.find(e=>notes[e.event_id]?.ticket===notes[from].ticket && e.data.to_status===status);
+            const claim=state('claimed'), done=state('done');
+            assert.equal(claim.type,'task.state_changed');
+            assert.equal(claim.agent_id,turn.agent_id);
+            assert.equal(turn.type,'harness.started');
+            const edges=[open,claim,check,done];
+            for (const [j,kind] of ['queue-delay','queue-prep','queue-work'].entries()) {
+              const a=edges[j], b=edges[j+1];
+              const band=bands.find(n=>n.cls==='trace-call '+kind && n.dataset.from===a.event_id);
+              assert.equal(band.dataset.to,b.event_id);
+              const duration=(Date.parse(b.occurred_at)-Date.parse(a.occurred_at))/1000;
+              const phase = nodes.find(n=>n.cls===kind && n.parentElement.cls==='trace-key');
+              assert.ok(band.dataset.preview.includes(phase.text+' ('+duration.toFixed(2)+'s)'));
+              if (kind==='queue-prep') assert.ok(band.dataset.preview.includes('Turn started '+at(turn).toFixed(2)+'s'));
+              // Both teams share the 0–1000 s scale, including staggered arrivals.
+              assert.ok(Math.abs(parseFloat(band.style.left)-at(a)/10)<1e-6);
+              assert.ok(Math.abs(parseFloat(band.style['--span'])-duration/10)<1e-6);
+            }
+          }
+        }
+      }
       if (study==='consistency') {
         for (const run of included) {
           const marks = nodes.filter(n=>n.tag==='button' && n.parentElement.parentElement.dataset.run===run.run_id);
@@ -424,7 +459,7 @@ function checkStudyFigures() {
   }
   const queue = examples['queue-time'];
   assert.equal(queue('trace-call queue-delay').length,12);
-  assert.deepEqual(queue('plot-total').map(n=>n.text),['315.81s avg. wait','14.83s avg. wait']);
+  assert.deepEqual(queue('plot-total').map(n=>n.text),['Average wait · 315.81s','Average wait · 14.83s']);
   assert.equal(examples.claims('trace-point write').length,6);
   assert.equal(examples.claims('trace-point rejected takeaway-linked').length,13);
   assert.equal(examples.claims('plot-value').at(-1).text,'5 · 392k');

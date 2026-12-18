@@ -19,7 +19,7 @@
   --labels:128px;
 }
 .comparison-head,.comparison-tabs,.comparison-caption,.comparison-team-head,.comparison-footer,
-.comparison-controls,.claim-key,.comparison-tab,.comparison-result {
+.comparison-controls,.comparison-tab {
   display:flex;
   align-items:center;
 }
@@ -51,10 +51,12 @@
 .comparison-back { font:inherit; font-weight:600; color:var(--highlight); padding:2px 0; background:none; border:0; cursor:pointer }
 .comparison-back:hover { text-decoration:underline }
 .comparison-chart button.comparison-mark { cursor:pointer; appearance:none; border:0; padding:0; color:inherit; background:none; font:inherit }
-.comparison-chart .comparison-mark:is(.work,.busy,.wait) { border-radius:7px; border:1px solid #dceae3; background:#eaf2ee }
-.comparison-chart .comparison-mark.wait { background:var(--soft-purple); border-color:#b29bd8 }
-.comparison-chart .comparison-mark.busy { background:#eff1f0; border-color:#bbc4c0 }
-.comparison-chart .comparison-mark.approval { background:#397662 }
+.comparison-chart .comparison-mark:is(.work,.busy,.wait),.team-key :is(.work-key,.busy-key,.wait-key)::before {
+  border-radius:7px; border:1px solid #dceae3; background:#eaf2ee;
+}
+.comparison-chart .comparison-mark.wait,.team-key .wait-key::before { background:var(--soft-purple); border-color:#b29bd8 }
+.comparison-chart .comparison-mark.busy,.team-key .busy-key::before { background:#eff1f0; border-color:#bbc4c0 }
+.comparison-chart .comparison-mark.approval,.team-key .approval-key::before { background:#397662 }
 .comparison-chart .trace-point:is(:hover,:focus-visible,.source-selected)::before,
 .comparison-chart .comparison-mark.failure:is(:hover,:focus-visible,.source-selected)::before {
   outline:2px solid #205b92; outline-offset:2px; box-shadow:0 0 0 2px white;
@@ -80,23 +82,18 @@
   border-left-color:var(--event); color:var(--event); background:var(--event-bg);
 }
 .comparison-caption { font-size:13px; color:#5d6368; flex-wrap:wrap; gap:4px 14px }
-.claim-key { gap:9px }
 .comparison-team { padding:12px 0 }
 .comparison-team + .comparison-team { border-top:1px solid var(--line); padding-top:15px }
 .comparison-team-head { margin-bottom:5px; font-size:17px; line-height:1.25 }
 .comparison-team-head strong { font-weight:600 }
-.comparison-result { align-items:baseline; gap:4px; font-size:14px; color:var(--highlight) }
-.comparison-result strong { font-size:23px; letter-spacing:-.03em }
-.comparison-axis,.comparison-track { position:relative; margin-left:var(--labels); margin-right:12px }
-.comparison-axis { height:23px; font-size:12px; color:#6a7173 }
-.comparison-axis span { position:absolute; transform:translateX(-50%) }
+.comparison-axis { --label:var(--labels); --values:0px; margin-right:12px }
 .comparison-lane { position:relative }
 .comparison-agent {
   position:absolute; left:0; top:50%; transform:translateY(-50%); width:var(--labels);
   color:#394243; font-size:14px; font-weight:500;
 }
 .comparison-track {
-  height:31px;
+  position:relative; margin-left:var(--labels); margin-right:12px; height:31px;
   background:linear-gradient(#e4e8e6,#e4e8e6) left center / 100% 1px no-repeat,
     repeating-linear-gradient(to right,#eef0ed 0 1px,transparent 1px var(--step));
   border-right:1px solid #eef0ed;
@@ -108,8 +105,10 @@
 }
 .before .mark-caption { left:auto; right:calc(100% + 11px); transform:translateY(-50%) }
 .after .mark-caption { left:calc(100% + 12px); transform:translateY(-50%) }
-.failure::before,.claim-key::before {
-  content:""; display:block; border-radius:50%; width:12px; height:12px;
+.team-key span:not(.claim-key)::before { width:19px; height:11px; border-radius:5px }
+.team-key .approval-key::before { border:0 }
+.failure::before,.team-key .claim-key::before {
+  content:""; display:block; border:0; border-radius:50%; width:12px; height:12px;
   background:linear-gradient(white,white) center / 6px 2px no-repeat var(--failed);
   box-shadow:0 0 0 2px white,0 0 0 4px #dcd1ef;
 }
@@ -203,11 +202,9 @@
 .study-figure .trace-call.after-close::before { background:#eee7fa; border-color:#bfacdc }
 .study-figure .trace-call.after-close::after { background:#ba9dd9 }
 .study-figure .trace-call.after-close .call-name { color:#57368c }
-.study-figure .trace-call.queue-delay::before { border:0; border-top:2px dotted #ae752c; background:none; border-radius:0; top:28px }
-.study-figure .trace-call.queue-delay::after { display:none }
 .study-figure .trace-key { margin:10px 0 8px; justify-content:center }
 .study-figure .trace-key .after-close::before { background:#eee7fa; border-color:#bfacdc; width:18px; border-radius:3px }
-.study-figure .trace-key .queue-key::before { border:0; background:none; border-top:2px dotted #ae752c; width:18px; height:1px; border-radius:0 }
+.study-figure .trace-key .queue-delay::before { border:0; background:none; border-top:2px dotted #ae752c; width:18px; height:1px; border-radius:0 }
 .study-figure .trace-key .rejected::before { background:linear-gradient(white,white) center / 6px 2px no-repeat var(--warning) }
 .plot-close { display:block; font-size:12px; font-weight:400; color:#566365 }
 .plot-value { text-align:right; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums }
@@ -230,9 +227,45 @@
 .token-bar { display:flex; margin-top:4px; height:7px; border-radius:3px; overflow:hidden; background:#eef1ef }
 .token-bar .working { background:#83b5a2 }
 .token-bar .after-close { background:#b59bda }
-.study-figure[data-view="queue-time"] { --label:84px }
-.study-figure[data-view="queue-time"] .plot-lanes .trace-lane { height:44px }
-.study-figure[data-view="queue-time"] .plot-lanes .trace-track { transform:translateY(-3px) }
+.study-figure[data-view="queue-time"] { --label:84px; --mark:#397662 }
+.study-figure[data-view="queue-time"] .plot-lanes .trace-lane { height:46px }
+.study-figure[data-view="queue-time"] .plot-clock { min-width:0; padding-right:21px }
+.study-figure[data-view="queue-time"] .plot-scroll { padding:0 }
+/* Center the hit target, fill and hover ring on the same timeline. */
+.study-figure[data-view="queue-time"] .trace-track .trace-call {
+  top:26px; transform:translateY(-50%); height:20px; border-radius:7px;
+}
+.study-figure[data-view="queue-time"] .trace-call::before {
+  top:0; height:100%; box-sizing:border-box; border-radius:inherit;
+}
+.study-figure[data-view="queue-time"] .trace-call::after { top:50%; transform:translateY(-50%) }
+.study-figure .queue-prep { --mark:#416ca3 }
+.study-figure .trace-track .trace-call.queue-prep::before,.study-figure .trace-key .queue-prep::before {
+  background:#a9c4e7; border:1px solid #7298c8;
+}
+.study-figure .trace-call.queue-prep::after { background:#7198c6 }
+.study-figure .trace-call.queue-delay::before { background:none; border:0 }
+.study-figure .trace-track .trace-call.queue-delay::after {
+  background:none; border-top:2px dotted #ae752c; border-radius:0; height:0;
+}
+.study-figure .trace-key :is(.queue-prep,.queue-work)::before { width:19px; height:11px; border-radius:5px }
+.study-figure .trace-key .queue-work::before { background:#eaf2ee; border:1px solid #b9d1c6 }
+.study-figure[data-view="queue-time"] .trace-track .trace-point { width:14px; height:16px }
+.study-figure[data-view="queue-time"] .trace-point.message { --mark:#5277ad }
+.study-figure[data-view="queue-time"] .trace-call:is(:hover,:focus-visible,.source-selected) { z-index:2 }
+.study-figure[data-view="queue-time"] :is(.trace-call,.trace-point):is(:hover,:focus-visible,.source-selected)::before {
+  outline:0; box-shadow:0 0 0 1px var(--mark),0 0 0 4px color-mix(in srgb,var(--mark) 15%,transparent);
+}
+.study-figure[data-view="queue-time"] .trace-call.queue-delay:is(:hover,:focus-visible,.source-selected)::before {
+  box-shadow:none; background:#f8ecd9;
+}
+.study-figure[data-view="queue-time"] :is(.trace-call,.trace-point):focus-visible { outline:0 }
+.study-figure[data-view="queue-time"] .trace-track :is(.trace-call,.trace-point):focus-visible::before {
+  outline:2px solid var(--mark); outline-offset:1px;
+}
+@media(max-width:720px) {
+  .study-figure[data-view="queue-time"] { --label:62px }
+}
 .plot-note { color:#57616a; font-size:13px; line-height:1.5; margin:0 0 8px }
 @media(max-width:720px) {
   .study-figure { --label:100px; --values:104px }
@@ -262,8 +295,6 @@
   .comparison-controls select { width:67% }
   .comparison-mark .mark-caption { font-size:11px }
   .comparison-mark.wait .mark-caption { font-size:12px }
-  .comparison-result strong { font-size:20px }
-  .comparison-axis { font-size:11px }
 }
 @media(max-width:540px) {
   .comparison-tabs[data-count="3"] { display:flex; flex-wrap:wrap; justify-content:flex-start; column-gap:16px }
@@ -275,11 +306,10 @@
 }
 @media(max-width:430px) {
   #case-trace[data-study] { --labels:79px }
-  .comparison-axis span:nth-child(even):not(:last-child) { display:none }
+  .comparison-axis .tick:nth-child(even):not(:last-child) { display:none }
   .comparison-mark.finish .mark-caption { top:17px; right:0 }
   .comparison-mark.above:not(:first-child) .mark-caption { left:100%; transform:translate(-100%,-50%) }
   .comparison-caption { font-size:12px; gap:8px }
-  .comparison-caption .claim-key { padding-left:4px }
 }
 
 /* The verification chart replaces the per-round results table in the replay. */
