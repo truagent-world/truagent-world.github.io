@@ -1,6 +1,6 @@
 # TruAgent
 
-[Visit the site](https://truagent-world.github.io/) · [Explore case studies](https://truagent-world.github.io/TruLab.html#exploration) · [Trace Viewer](https://truagent-world.github.io/viewer/) · [Handbook](https://truagent-world.github.io/handbook.html)
+**Website:** <https://truagent-world.github.io/>
 
 TruAgent lets you study how agents work together in a shared environment. This site presents seven Open Library case studies with interactive replays and 40 recorded traces. You can explore them in your browser without installing anything or providing an API key.
 
