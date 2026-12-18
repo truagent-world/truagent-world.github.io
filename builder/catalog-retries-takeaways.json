@@ -2,7 +2,7 @@
   {
     "label": "Catalog edits",
     "title": "One save per run, even with two tickets.",
-    "detail": "Across nine runs, only Librarian A attempted an edit. Overlapping tickets used 3.56× as many tokens on average as a single ticket, counting the full run.",
+    "detail": "Only Librarian A submitted an edit in each of the nine runs. In every round, the overlapping tickets used the most tokens.",
     "evidence": {
       "picks1214a-dup-a": [
         "7ffe497c-6eaf-40ae-862c-8d7357af457a",
@@ -72,7 +72,7 @@
   {
     "label": "Overlap",
     "title": "Two librarians investigated the same request.",
-    "detail": "In all three Group B runs, both saw the tag missing at revision 29. A added it. B checked again, saw the tag at revision 30 and skipped the edit.",
+    "detail": "In all three Group B runs, both librarians saw the tag missing at revision 29. In round 2, B found the new tag on a second check 5.47 seconds before A sent confirmation.",
     "evidence": {
       "picks1214a-dup-b": [
         "71d9bafd-8da4-4d98-96e1-703493acfd8e",

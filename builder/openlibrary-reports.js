@@ -76,10 +76,10 @@ const openLibraryReports = {
     title: "If two tickets ask for the same change, will agents make it twice?",
     report: `
 <section id="discussion" class="case-report case-conclusion">
-<h2>One edit can hide the cost of two investigations</h2>
+<h2>The hidden cost of multi-agent collaboration</h2>
 <div>
-<p>In all three Group B runs, both librarians investigated independently. After A added the tag, B checked again and skipped the edit. In round 2, B saw the tag 5.47 seconds before A sent confirmation.</p>
-<p>Group B averaged 3.56× the tokens of Group A, including verification and replies. To measure the cost of one issue, count tokens across all related tickets. To reduce duplicate work, link the tickets early and assign one agent to investigate and another to verify the result.</p>
+<p><strong>One edit, two investigations.</strong> Librarian B’s second check prevented a duplicate edit. By then, both agents had already spent tokens investigating the same request.</p>
+<p><strong>Measure the cost per issue across all related tickets.</strong> Link duplicates before work starts so one agent investigates and the other verifies the result.</p>
 </div>
 </section>
 `

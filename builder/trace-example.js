@@ -56,7 +56,7 @@
       if (!response.ok) throw Error('Trace index unavailable');
       const records = (await response.json())[study];
       if (windowSeconds) {
-        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-7', {signal});
+        const summary = await fetch('builder/' + study + '-takeaways.json?v=trace-8', {signal});
         if (!summary.ok) throw Error('Takeaways unavailable');
         takeaways = await summary.json();
         trace.dataset.takeaways = '';
@@ -885,10 +885,10 @@
     choose(byId.get(eventId) || calls.find(call=>call.e.event_id===eventId) || null,false,initialRange);
   }
 
-  // Wait for the embedded replay before positioning either section below it.
+  // The replay and the trace both change the position of the sections below them.
   const firstTrace = load();
   const section = location.hash;
-  if (['#discussion','#case-trace','#event-info','#trace-explorer','#trace-evidence'].includes(section)) {
+  if (['#discussion','#workflows','#issue-cost','#case-trace','#event-info','#trace-explorer','#trace-evidence'].includes(section)) {
     const ready = document.readyState === 'complete' ? Promise.resolve()
       : new Promise(resolve => window.addEventListener('load',resolve,{once:true}));
     Promise.all([ready,firstTrace]).then(() => requestAnimationFrame(() => {

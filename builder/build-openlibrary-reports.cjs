@@ -55,10 +55,10 @@ const conclusions = {
     ],
   },
   'catalog-retries': {
-    heading: 'One edit can hide the cost of two investigations',
+    heading: 'The hidden cost of multi-agent collaboration',
     paragraphs: [
-      'In all three Group B runs, both librarians investigated independently. After A added the tag, B checked again and skipped the edit. In round 2, B saw the tag 5.47 seconds before A sent confirmation.',
-      'Group B averaged 3.56× the tokens of Group A, including verification and replies. To measure the cost of one issue, count tokens across all related tickets. To reduce duplicate work, link the tickets early and assign one agent to investigate and another to verify the result.',
+      '<strong>One edit, two investigations.</strong> Librarian B’s second check prevented a duplicate edit. By then, both agents had already spent tokens investigating the same request.',
+      '<strong>Measure the cost per issue across all related tickets.</strong> Link duplicates before work starts so one agent investigates and the other verifies the result.',
     ],
   },
   uncertainty: {

@@ -111,7 +111,7 @@ function showStudy(example) {
   // The replay owns the task, experiment design and results. The discussion follows the trace.
   const replay = document.createElement('iframe');
   replay.setAttribute('aria-label', 'Replay · ' + example.title);
-  replay.src = 'replay.html?id=' + id + '&v=split-5';
+  replay.src = 'replay.html?id=' + id + '&v=split-6';
   const systemDesign = id === 'team-size' || id === 'division-of-labor';
   const requested = new URLSearchParams(location.search).get('trace');
   if (!systemDesign && requested) replay.src += '&trace=' + encodeURIComponent(requested);
@@ -125,12 +125,19 @@ function showStudy(example) {
     new ResizeObserver(() => {
       replay.style.height = Math.ceil(main.getBoundingClientRect().height + 2) + 'px';
     }).observe(main);
-    // These figures live inside the replay, which grows to its full height on load.
     if (id === 'catalog-retries') {
+      // Keep the experiment and results together. Compare the workflows only
+      // after the reader has seen the recorded checks in the trace.
+      const workflows = main.querySelector('#workflows');
+      const cost = main.querySelector('#issue-cost');
+      if (workflows && cost) {
+        get('workflows')?.remove();
+        get('issue-cost')?.remove();
+        trace.after(workflows);
+        get('discussion').querySelector('p').after(cost);
+      }
       const showFigures = () => {
-        if (['#figures','#workflows'].includes(location.hash)) {
-          main.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
-        }
+        if (location.hash === '#figures') main.querySelector('#figures')?.scrollIntoView({behavior:'instant'});
       };
       window.addEventListener('hashchange',showFigures);
       requestAnimationFrame(() => requestAnimationFrame(showFigures));

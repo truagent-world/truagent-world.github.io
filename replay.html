@@ -311,7 +311,7 @@ nav{flex-wrap:wrap}
   .comparison th,.comparison td{overflow-wrap:anywhere;padding:8px 2px}
 }
 </style>
-<link rel="stylesheet" href="builder/trace-comparison.css?v=trace-7">
+<link rel="stylesheet" href="builder/trace-comparison.css?v=trace-8">
 <main>
 <nav aria-label="System design cases"><a id="team-size" href="?id=team-size">Case 1 · Team size</a><a id="division-of-labor" href="?id=division-of-labor">Case 2 · Roles</a><a id="consistency" href="?id=consistency">Case 3 · Repeatability</a><a id="service-recovery" href="?id=service-recovery">Case 5 · Recovery</a></nav>
 <h1>Should I use generalists or specialists?</h1>
@@ -2475,7 +2475,7 @@ const descriptions={
     design:'Two librarians could edit the catalog. Group A got one ticket. In Group B, we delayed the first save until both librarians had checked the book. In Group C, the second ticket arrived after the first closed. We ran each setup three times.',
     names:['One ticket','During work','After closure'], labels:['Group A','Group B','Group C'],
     fields:['Checked by','Saves'], scope:'Three runs per group',
-    finding:'Every run ended with one save. In Group B, the delay gave both librarians time to check the same record. These runs used 3.56× as many tokens on average as the single-ticket runs.',
+    finding:'All nine runs ended with one edit. In every Group B run, both librarians independently found the tag missing. A added it. B checked again, saw the tag and skipped the edit.',
     timingNote:'The table measures time from the end of setup to the last closure, including the delay in Group B. The replay and trace start at the first ticket.'
   },
   uncertainty:{
@@ -2560,7 +2560,8 @@ if(paired){
   document.addEventListener('inspect-trial',e=>inspectRun(e.detail));
 }
 
-// Put the observed and proposed workflows next to the design, ahead of the replay.
+// In the standalone view these follow the trace. The case page moves them
+// below its own trace when it embeds the replay.
 function drawTicketFigures(){
   const ticket=(number,agent)=>`<div class="flow-ticket">
     <svg viewBox="0 0 20 15" aria-hidden="true"><path d="M1 1h18v4a2.5 2.5 0 0 0 0 5v4H1v-4a2.5 2.5 0 0 0 0-5Z"/>
@@ -2574,7 +2575,7 @@ function drawTicketFigures(){
   figures.id='workflows';
   figures.innerHTML=`
       <figure class="observed">
-        <figcaption><h3>Observed workflow</h3><span>Group B · All three rounds</span></figcaption>
+        <figcaption><h3>Observed workflow</h3><span>Group B · Two independent investigations</span></figcaption>
         <div class="ticket-flow">
           ${tickets}
           ${arrow}${arrow}
@@ -2601,7 +2602,20 @@ function drawTicketFigures(){
           ${replies}
         </div>
       </figure>`;
-  el('design').after(figures);
+  const [single,overlap]=paired.results['Full-run tokens'];
+  const ratio=paired.results['Tokens vs. one ticket'][1];
+  // Size the bars from the recorded counts, before rounding for display.
+  const total=i=>paired.views.reduce((sum,view)=>sum+view.runs[i].fullTokens,0);
+  const cost=document.createElement('figure');
+  cost.id='issue-cost';
+  cost.innerHTML=`
+    <figcaption>Mean tokens per run · Three runs per group · One edit in every run</figcaption>
+    <div class="token-row"><span>Group A · One ticket</span>
+      <span class="token-bar" aria-hidden="true" style="width:${100*total(0)/total(1)}%"></span><strong>${single}</strong></div>
+    <div class="token-row overlap"><span>Group B · Overlapping tickets</span>
+      <span class="token-bar" aria-hidden="true"></span><strong>${overlap}</strong></div>
+    <p><strong>Two overlapping tickets used ${ratio} as many tokens as one ticket.</strong> These totals include verification and replies.</p>`;
+  el('standalone').after(figures,cost);
   el('cost').querySelector('table').id='figures';
 }
 

@@ -380,13 +380,14 @@
 
 .comparison #timing-note { margin:12px 0 0; font-size:13px; color:#526056 }
 
-/* Case 6 · Compare the two workflows before playing the recorded runs. */
-#figures, #workflows { scroll-margin-top:8px }
+/* Case 6 · The results table stays in the replay. The workflows and cost follow the trace. */
+#figures, #workflows, #issue-cost { scroll-margin-top:8px }
 #cost #figures :is(th,td) { padding-block:7px; font-variant-numeric:tabular-nums }
 #figures .token-total > * { font-weight:650; background:#eef3ef }
 #figures :is(th,td):first-child { padding-left:8px }
 #figures :is(th,td):last-child { padding-right:8px }
 #workflows figure {
+  display:flex; flex-direction:column; gap:16px;
   margin:0; padding:16px clamp(16px,2vw,24px); border:1px solid var(--rule);
   background:#fff; border-radius:16px; min-width:0;
 }
@@ -394,7 +395,6 @@
 #workflows figcaption span { font-size:13px; color:var(--tone) }
 #workflows strong { font-weight:600 }
 #workflows { --rule:#dce1dc; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px }
-#workflows figure { display:flex; flex-direction:column; gap:16px }
 #workflows .observed { --tone:#584996; --wash:#f0edfa; --edge:#dfd9f1 }
 #workflows .proposed { --tone:#23634b; --wash:#e7f2ec; --edge:#c9ded2 }
 .ticket-flow {
@@ -438,10 +438,22 @@
 .proposed .ticket-step:last-of-type { position:relative }
 .flow-split::before { left:0; margin-left:-.75px }
 .flow-split::after { left:100%; margin-left:.75px }
+#issue-cost { margin:16px 0; font-size:15px; color:#303833; font-variant-numeric:tabular-nums }
+#issue-cost figcaption { color:#535d59; font-size:14px; margin-bottom:8px }
+#issue-cost .token-row {
+  display:grid; align-items:center; grid-template-columns:15em minmax(0,1fr) 5em;
+  gap:12px; margin-block:5px; color:#28604d;
+}
+#issue-cost .overlap { color:#584996 }
+#issue-cost .token-bar { height:12px; border-radius:3px; background:currentColor }
+#issue-cost .token-row strong { text-align:right }
+#issue-cost p { margin:14px 0 0; font-size:16px; line-height:1.55 }
 @media(max-width:840px) {
   #workflows { grid-template-columns:1fr }
 }
 @media(max-width:610px) {
+  #issue-cost .token-row { grid-template-columns:1fr auto; gap:4px 8px; margin-block:12px; font-size:14px }
+  #issue-cost .token-bar { grid-row:2; grid-column:1/-1; height:9px }
   #workflows figure { padding:15px 13px; border-radius:12px }
   #workflows h3 { font-size:18px }
   #figures :is(th,td):first-child { padding-left:2px }

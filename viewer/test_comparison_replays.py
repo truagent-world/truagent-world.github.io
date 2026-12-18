@@ -50,6 +50,14 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual([r['saves'] for r in rows], ['1'] * 9)
         self.assertEqual({r['id']: r['fullTokens'] for v in tickets['views'] for r in v['runs']},
                          {r['run_id']: int(r['full_run_tokens']) for r in rows})
+        for view in tickets['views']:
+            # The cost chart compares the first two lanes in every round.
+            self.assertEqual([run['id'] for run in view['runs'][:2]],
+                             [r['run_id'] for r in rows if r['condition'] in ('A', 'B')
+                              and view['label'] == 'Round ' + r['round']])
+            checks = view['runs'][1]['marks']
+            self.assertLess(max(checks['readA'], checks['readB']), checks['save'])
+            self.assertLess(checks['save'], checks['check'])
         overlap = tickets['views'][1]['runs'][1]
         sent, = [t for (t, actor, _), (_, op) in zip(overlap['events'], overlap['details'])
                  if actor == 0 and op == 'message.sent']
