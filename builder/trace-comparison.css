@@ -170,7 +170,6 @@
 .study-figure .plot-lanes .trace-paths {
   left:var(--label); width:calc(100% - var(--label) - var(--values)); height:100%;
 }
-.study-figure .plot-focus { background:#f8f6fc; border-radius:6px }
 .study-figure .plot-focus :is(.trace-role,.plot-value) { color:#57368c; font-weight:600 }
 .study-figure .trace-call { z-index:1 }
 .study-figure .trace-point .point-caption {
